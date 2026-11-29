@@ -5,6 +5,7 @@
     {
       "id": "gbarunner3-custom-v0-2-0",
       "version": "custom-v0.2.0",
+      "devNoteUrl": "https://gimoxagros.tistory.com/56",
       "date": "2026-11-29",
       "title": "Seaglass와 Lazarus의 128 KiB 플래시 저장 지원",
       "summary": "FLASH1M_V102·V103 게임의 저장 칩을 에뮬레이션해 Emerald Seaglass v3.0과 Pokémon Lazarus v2.0이 원래 저장 드라이버로 128 KiB .sav 파일을 읽고 씁니다.",
