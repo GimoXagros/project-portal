@@ -316,7 +316,7 @@
     "id": "gbarunner3",
     "demo": false,
     "title": "GBARunner3 Custom",
-    "titleOriginal": "GBARunner3 Custom v0.1.7 (Stable)",
+    "titleOriginal": "GBARunner3 Custom v0.2.0 (Stable)",
     "subtitle": "Nintendo DS 계열에서 GBA 소프트웨어 실행을 지원하는 커스텀 호환 계층",
     "description": "직접 실행, 패치와 에뮬레이션 요소를 결합해 Nintendo DS 계열에서 GBA 소프트웨어 실행을 지원하는 호환 계층입니다.",
     "type": "utility",
@@ -326,12 +326,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "released",
-    "version": "custom-v0.1.7",
+    "version": "custom-v0.2.0",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-11-27",
-    "lastUpdated": "2026-11-27",
+    "releaseDate": "2026-11-29",
+    "lastUpdated": "2026-11-29",
     "repository": "https://github.com/GimoXagros/GBARunner3",
-    "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.1.7",
+    "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.0",
     "issuesUrl": "https://github.com/GimoXagros/GBARunner3/issues",
     "upstream": {
       "name": "Gericom/GBARunner3",
@@ -352,13 +352,13 @@
     },
     "screenshots": [],
     "features": [
-      "재컴파일된 FLASH1M V103 저장 드라이버를 인식해 Pokémon Lazarus v2.0이 타이틀과 초반 플레이까지 진행되도록 수정했습니다.",
+      "FLASH1M_V102·V103 게임의 저장 칩을 에뮬레이션해 Emerald Seaglass v3.0과 Pokémon Lazarus v2.0이 원래 저장 드라이버로 128 KiB .sav 파일을 읽고 씁니다.",
       "Nintendo DS 계열에서 GBA 소프트웨어 실행",
       "RTC BCD 시각 처리 보완과 기존 RTC 파일의 명시적 전환",
       "정상 실행 파일과 게임별 설정 304개 제공"
     ],
     "scope": [
-      "재컴파일된 FLASH1M V103의 저장 함수 8개가 모두 확인될 때만 기존 세이브 파일로 연결합니다.",
+      "플래시 칩의 식별, 쓰기, 지우기와 뱅크 전환을 처리합니다.",
       "RTC BCD 십의 자리 비트 처리, 기존 RTC 파일 보존형 호환 전환과 ARM946 시작 코드 보완",
       "커스텀 런처 배너·투명 아이콘 검증 및 RTC 업그레이드 안내와 전환 도구 제공",
       ".sav 형식은 유지하며 RTC는 별도 파일에 저장; 저장·RTC 오류 시 안전 중단과 자동 재시도 금지 유지"
@@ -369,7 +369,8 @@
       "사용자가 합법적으로 확보한 GBA ROM"
     ],
     "compatibility": [
-      "Nintendo 2DS 실기에서 Lazarus v2.0 부팅, 초반 플레이, 게임 내 저장 및 Continue 화면의 저장 인식을 확인했습니다. Continue 선택 후 플레이 재개, RTC 정확도·유지, DSi 실기는 아직 확인되지 않았습니다.",
+      "Nintendo 2DS에서 Seaglass 타이틀, 마을, 전투, 저장 메뉴까지 확인했습니다.",
+      "별도 수정한 melonDS의 DS 모드에서 두 게임 모두 저장하고 종료한 뒤 다시 실행해 Continue로 진행 상황을 복원했습니다.",
       "이전 RTC 후보 버전은 3DS+DSpico에서 포켓몬스터 에메랄드의 저장·재시작 후 경과 시간 반영을 확인한 사용자 보고가 있습니다.",
       "v0.1.6은 ws-rtc-test의 비교 벡터로 RTC 동작을 검사했습니다.",
       "v0.1.6의 배포 파일 구성과 재현 빌드 검증은 해당 릴리스에 기록되어 있습니다. 자동 검사 수는 실기 게임 수가 아닙니다."
@@ -383,6 +384,7 @@
       "릴리스 문서와 런처 안내에 따라 합법적으로 확보한 게임을 실행합니다."
     ],
     "notes": [
+      "Seaglass는 새 게임 등록 시 카트리지 시계를 초기화해 자정을 표시할 수 있습니다. 2DS 실기에서 두 게임의 저장 후 재시작과 RTC 정확도는 추가 확인이 필요합니다.",
       "중요한 저장과 개인 설정을 먼저 백업하고 복사본으로 저장→정상 종료→재시작→로드를 확인하세요.",
       "SAVE ERROR 화면에서는 SD 카드를 그대로 두고 전원 버튼을 길게 눌러 종료하세요. 자동 복구나 손실 데이터 복원은 제공하지 않습니다.",
       "새 배너·다른 기기·물리 SD 제거·전원 차단과 구형 RTC 전환 실패 시나리오는 실기 미검증입니다. 전체 게임 호환성이나 성능 향상을 보증하지 않습니다.",
@@ -404,11 +406,11 @@
       }
     ],
     "license": "LICENSE.md 및 개별 구성요소 조건 확인",
-    "fileSize": "182410 bytes",
+    "fileSize": "399277 bytes",
     "hashes": [
       {
         "label": "ZIP 내부 GBARunner3.nds SHA-256",
-        "value": "6670db8c8fc1abbde35ab14a91055d43df7a3c26303868cbdeefc8b07ef50cfb"
+        "value": "22bda2b79a8e9a2f2b55314ff786fdfab378c590684bd5fc2885c72581397c70"
       }
     ],
     "tags": [
@@ -421,14 +423,32 @@
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "GBARunner3 v0.1.7 정식 패키지",
+        "label": "GBARunner3 v0.2.0 정식 패키지",
         "filename": "GBARunner3-Custom.zip",
-        "size": "182410 bytes",
-        "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.1.7/GBARunner3-Custom.zip",
-        "sha256": "a17055435aa3fefefaa72190ee83dee25fafbbb77347700e5acd63f3d03cce7e"
+        "size": "399277 bytes",
+        "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.0/GBARunner3-Custom.zip",
+        "sha256": "47251d418439765ace32d080c33151275aae54c2e11d09ffab86c04534f47688"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "custom-v0.2.0",
+        "releaseDate": "2026-11-29",
+        "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.0",
+        "downloads": [
+          {
+            "label": "GBARunner3 v0.2.0 정식 패키지",
+            "filename": "GBARunner3-Custom.zip",
+            "size": "399277 bytes",
+            "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.0/GBARunner3-Custom.zip",
+            "sha256": "47251d418439765ace32d080c33151275aae54c2e11d09ffab86c04534f47688"
+          }
+        ],
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "title": "Seaglass와 Lazarus의 128 KiB 플래시 저장 지원",
+        "summary": "FLASH1M_V102·V103 게임의 저장 칩을 에뮬레이션해 Emerald Seaglass v3.0과 Pokémon Lazarus v2.0이 원래 저장 드라이버로 128 KiB .sav 파일을 읽고 씁니다."
+      },
       {
         "version": "custom-v0.1.7",
         "releaseDate": "2026-11-27",
@@ -527,60 +547,6 @@
         ]
       },
       {
-        "version": "custom-v0.1.3-rc3",
-        "releaseDate": "2026-09-19",
-        "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.1.3-rc3",
-        "releasePolicy": "pinned-prerelease",
-        "pinReason": "정식판 이전의 공개 실기 검증 후보 보존",
-        "title": "GBARunner3 Custom v0.1.3-rc3 (Storage Validation Candidate)",
-        "summary": "저장장치 오류 전달과 저장 signature 경계 검색을 보완한 이전 검증 후보입니다.",
-        "downloads": [
-          {
-            "label": "GBARunner3.zip",
-            "filename": "GBARunner3.zip",
-            "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.1.3-rc3/GBARunner3.zip",
-            "size": "159820 bytes",
-            "sha256": "e9c8e49c34729856b2d0389c26def1176155934ac414393859675db29d780b53"
-          }
-        ]
-      },
-      {
-        "version": "custom-v0.1.3-rc2",
-        "releaseDate": "2026-09-12",
-        "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.1.3-rc2",
-        "releasePolicy": "pinned-prerelease",
-        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
-        "title": "GBARunner3 Custom v0.1.3-rc2 (Settings Diagnostic)",
-        "summary": "이전 버전입니다. 적용 전 해당 버전의 릴리스 노트와 사용 조건을 확인하세요.",
-        "downloads": [
-          {
-            "label": "GBARunner3.zip",
-            "filename": "GBARunner3.zip",
-            "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.1.3-rc2/GBARunner3.zip",
-            "size": "261466 bytes",
-            "sha256": "9f957c79203e90b677016dba7464db38177f6d1f24f9b61c175261a2bf5dbac2"
-          }
-        ]
-      },
-      {
-        "version": "custom-v0.1.3-rc1",
-        "releaseDate": "2026-09-05",
-        "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.1.3-rc1",
-        "releasePolicy": "pinned-prerelease",
-        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
-        "title": "GBARunner3 Custom v0.1.3-rc1 (Configuration & Build Hardening)",
-        "summary": "이전 버전입니다. 적용 전 해당 버전의 릴리스 노트와 사용 조건을 확인하세요.",
-        "downloads": [
-          {
-            "label": "GBARunner3.zip",
-            "filename": "GBARunner3.zip",
-            "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.1.3-rc1/GBARunner3.zip",
-            "size": "163881 bytes",
-            "sha256": "a2cbd9c0a6b70f1409e80e403bae71803b017fc4fc1bb9fd000696cb97dbe394"
-          }
-        ]
-      },
-      {
         "version": "custom-v0.1.2",
         "releaseDate": "2026-09-05",
         "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.1.2",
@@ -638,31 +604,6 @@
             "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.1.0-rc5/GBARunner3.zip",
             "size": "160011 bytes",
             "sha256": "3117fcd4abe9ab547bab000dbb7c1ac1d560cfb26d2b6acf0fbf8b4d9238394f"
-          }
-        ]
-      },
-      {
-        "version": "custom-v0.1.0-rc1",
-        "releaseDate": "2026-08-23",
-        "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.1.0-rc1",
-        "releasePolicy": "pinned-prerelease",
-        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
-        "title": "GBARunner3 RTC + Korean ROM Hack Compatibility v0.1.0-rc1",
-        "summary": "이전 버전입니다. 적용 전 해당 버전의 릴리스 노트와 사용 조건을 확인하세요.",
-        "downloads": [
-          {
-            "label": "GBARunner3-RTC-KR-ROMHack-custom-v0.1.0-rc1.zip",
-            "filename": "GBARunner3-RTC-KR-ROMHack-custom-v0.1.0-rc1.zip",
-            "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.1.0-rc1/GBARunner3-RTC-KR-ROMHack-custom-v0.1.0-rc1.zip",
-            "size": "147634 bytes",
-            "sha256": "ce252c3973212fca7521954412489e8052b3bda2c35d19972a831634ea693e1d"
-          },
-          {
-            "label": "GBARunner3.zip",
-            "filename": "GBARunner3.zip",
-            "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.1.0-rc1/GBARunner3.zip",
-            "size": "158236 bytes",
-            "sha256": "6c2c7e1490ece1eadbc6ebbb4d35153eac1dbd248fe2c85080669e435bc9a3bb"
           }
         ]
       }
