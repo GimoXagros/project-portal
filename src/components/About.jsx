@@ -9,7 +9,7 @@ const principles = [
 
 export default function About({ site }) {
   return <section className="about-section section-pad" id="about" aria-labelledby="about-title">
-    <SectionHeading index="03" eyebrow="ABOUT" title="작업실과 아카이브 사이" description="과장된 쇼케이스보다 프로젝트의 맥락, 지원 범위와 안전한 배포 정보를 분명하게 전달합니다." />
+    <SectionHeading index="03" eyebrow="ABOUT" title="이용 안내와 배포 원칙" />
     <div className="principle-grid">{principles.map(({ icon: Icon, title, text }, index) => <article key={title}><span>{String(index + 1).padStart(2, '0')}</span><Icon size={25} /><h3>{title}</h3><p>{text}</p></article>)}</div>
     <div className="legal-panel"><div><span>LEGAL & DISTRIBUTION POLICY</span><h3>배포 원칙</h3></div><ul>{site.legal.map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul></div>
   </section>

@@ -72,7 +72,7 @@ test('current projects derive the Hero date from the latest release regardless o
   const html = await render('Hero', { site: { description: 'test' }, projects })
   assert.ok(html.includes("최근 업데이트</dt><dd>" + projects.map(project => project.lastUpdated).sort().at(-1)))
   assert.equal(html, await render('Hero', { site: { description: 'test' }, projects: [...projects].reverse() }))
-  assert.ok(html.includes('등록 프로젝트 · ' + projects.length + ' PROJECTS'))
+  assert.ok(html.includes('<dt>공개 프로젝트</dt><dd>' + projects.length + '</dd>'))
   assert.equal(projects.length, 7)
 })
 

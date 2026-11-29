@@ -46,7 +46,6 @@
 .hero-stats div + div { padding-left: 30px; }
 .hero-stats dt { color: var(--muted); font-size: .78rem; }
 .hero-stats dd { margin: 0; font: 900 clamp(1.3rem,2.3vw,2.1rem) var(--mono); }
-.hero-release-label { display: inline-flex; margin-top: 18px; padding: 6px 10px; border: 1px solid color-mix(in srgb,var(--success) 55%,var(--line)); border-radius: 999px; color: var(--success); background: var(--paper-strong); font: 800 .65rem var(--mono); letter-spacing: .06em; box-shadow: 0 2px 0 color-mix(in srgb,var(--success) 25%,transparent); }
 .hero-scrap-decor { position: absolute; inset: 0; pointer-events: none; }.hero-scrap-decor span { position: absolute; width: 9px; height: 9px; border: 2px solid var(--accent); transform: rotate(45deg); }.hero-scrap-decor span:nth-child(1) { left: 5%; top: 19%; }.hero-scrap-decor span:nth-child(2) { right: 42%; bottom: 20%; border-radius: 50%; }.hero-scrap-decor span:nth-child(3) { right: 3%; top: 63%; border-color: var(--signal); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 40px; }
 .section-heading h2 { margin: 8px 0 0; font-size: clamp(1.9rem,3.4vw,3.4rem); line-height: 1; letter-spacing: -.055em; }
