@@ -1496,8 +1496,8 @@
       ]
     },
     "video": {
-      "src": "assets/projects/gba-narikiri2-kor/gallery/battle.mp4",
-      "caption": "v1.1d · 칠흑의 갱도에서 슬라임을 만난 뒤 전투와 대화까지 (mGBA 녹화, 무음)"
+      "src": "assets/projects/gba-narikiri2-kor/gallery/battle-audio.mp4",
+      "caption": "v1.1d · 칠흑의 갱도에서 슬라임을 만난 뒤 전투와 대화까지 (mGBA 녹화, 게임 소리 포함)"
     }
   },
   {
@@ -1758,8 +1758,8 @@
       ]
     },
     "video": {
-      "src": "assets/projects/gba-narikiri3-kor/play/opening-event.mp4",
-      "caption": "v1.3b · 브라운 박사가 두 주인공에게 장치를 소개하는 오프닝 이벤트 (mGBA 녹화, 무음)"
+      "src": "assets/projects/gba-narikiri3-kor/play/opening-event-audio.mp4",
+      "caption": "v1.3b · 브라운 박사가 두 주인공에게 장치를 소개하는 오프닝 이벤트 (mGBA 녹화, 게임 소리 포함)"
     }
   },
   {
