@@ -350,28 +350,7 @@
       "accentSoft": "#e8e3ff",
       "accentDark": "#a99cff"
     },
-    "screenshots": [
-      {
-        "src": "assets/projects/gbarunner3/gallery/title.jpg",
-        "label": "타이틀 화면",
-        "alt": "Nintendo 2DS에서 실행한 Emerald Seaglass · 타이틀 화면"
-      },
-      {
-        "src": "assets/projects/gbarunner3/gallery/littleroot.jpg",
-        "label": "미로마을 대화",
-        "alt": "Nintendo 2DS에서 실행한 Emerald Seaglass · 미로마을 대화"
-      },
-      {
-        "src": "assets/projects/gbarunner3/gallery/battle.jpg",
-        "label": "아차모 전투",
-        "alt": "Nintendo 2DS에서 실행한 Emerald Seaglass · 아차모 전투"
-      },
-      {
-        "src": "assets/projects/gbarunner3/gallery/menu.jpg",
-        "label": "시작 메뉴의 SAVE",
-        "alt": "Nintendo 2DS에서 실행한 Emerald Seaglass · 시작 메뉴의 SAVE"
-      }
-    ],
+    "screenshots": [],
     "features": [
       "FLASH1M_V102·V103 게임의 저장 칩을 에뮬레이션해 Emerald Seaglass v3.0과 Pokémon Lazarus v2.0이 원래 저장 드라이버로 128 KiB .sav 파일을 읽고 씁니다.",
       "Nintendo DS 계열에서 GBA 소프트웨어 실행",
@@ -603,11 +582,7 @@
           }
         ]
       }
-    ],
-    "video": {
-      "src": "assets/projects/gbarunner3/gallery/seaglass.mp4",
-      "caption": "Emerald Seaglass v3.0 · Nintendo 2DS 실기 사진 4장으로 보는 실행 과정"
-    }
+    ]
   },
   {
     "id": "nitroswan",
@@ -1152,7 +1127,28 @@
       "accentSoft": "#e0efda",
       "accentDark": "#a8d891"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "assets/projects/gba-narikiri2-kor/gallery/world-map.png",
+        "label": "세계 지도에서 본 칠흑의 갱도",
+        "alt": "세계 지도에서 본 칠흑의 갱도"
+      },
+      {
+        "src": "assets/projects/gba-narikiri2-kor/gallery/mine.png",
+        "label": "칠흑의 갱도 입구",
+        "alt": "칠흑의 갱도 입구"
+      },
+      {
+        "src": "assets/projects/gba-narikiri2-kor/gallery/battle.png",
+        "label": "슬라임과의 전투",
+        "alt": "슬라임과의 전투"
+      },
+      {
+        "src": "assets/projects/gba-narikiri2-kor/gallery/dialogue.png",
+        "label": "몬스터 도감을 두고 나누는 대화",
+        "alt": "몬스터 도감을 두고 나누는 대화"
+      }
+    ],
     "features": [
       "의뢰 이름과 목표 문구 정리",
       "전투·보상 화면의 TARGET, HIT, BONUS, EXP, GALD, LEVEL UP! 그래픽 복원",
@@ -1498,6 +1494,10 @@
           "prerelease": true
         }
       ]
+    },
+    "video": {
+      "src": "assets/projects/gba-narikiri2-kor/gallery/battle.mp4",
+      "caption": "v1.1d · 칠흑의 갱도에서 슬라임을 만난 뒤 전투와 대화까지 (mGBA 녹화, 무음)"
     }
   },
   {
