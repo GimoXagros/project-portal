@@ -685,5 +685,10 @@
       "In melonDS DSi mode, verified boot, file access, game launch, and 60 seconds of gameplay.",
       "Physical DSi hardware was unavailable at the time, so behavior with different launchers and SD drivers remained untested."
     ]
+  },
+  "nitroswan-v0-7-7-custom-r12": {
+    "title": "RTC status register writes",
+    "summary": "Corrects power-loss flag handling and writable bits. Each of the DS and DSi builds was checked against 512 cases. Hardware testing is still pending.",
+    "changes": []
   }
 }
