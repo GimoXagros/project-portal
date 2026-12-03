@@ -2117,49 +2117,29 @@
     },
     "screenshots": [
       {
-        "src": "assets/projects/gba-dbs1.5-porting/play/opening.png",
-        "alt": "오프닝에서 마주 보는 두 디지몬",
-        "label": "오프닝에서 마주 보는 두 디지몬"
+        "src": "assets/projects/gba-dbs1.5-porting/v104-capture/opening-terriermon.png",
+        "alt": "오프닝에 등장하는 테리어몬",
+        "label": "오프닝에 등장하는 테리어몬"
       },
       {
-        "src": "assets/projects/gba-dbs1.5-porting/play/waterfall.png",
-        "alt": "폭포 양쪽 발판에서 시작하는 대전",
-        "label": "폭포 양쪽 발판에서 시작하는 대전"
+        "src": "assets/projects/gba-dbs1.5-porting/v104-capture/select-guilmon.png",
+        "alt": "캐릭터 선택 화면의 길몬",
+        "label": "캐릭터 선택 화면의 길몬"
       },
       {
-        "src": "assets/projects/gba-dbs1.5-porting/patamon-gatomon.png",
-        "alt": "파닥몬과 가트몬의 대전 준비 화면",
-        "label": "대전 준비"
+        "src": "assets/projects/gba-dbs1.5-porting/v104-capture/guilmon-vs-patamon.png",
+        "alt": "길몬과 파닥몬의 대전 소개",
+        "label": "길몬과 파닥몬의 대전 소개"
       },
       {
-        "src": "assets/projects/gba-dbs1.5-porting/link-battle.png",
-        "alt": "숲속 발판 위에서 싸우는 가트몬",
-        "label": "통신 대전"
+        "src": "assets/projects/gba-dbs1.5-porting/v104-capture/train-fight.png",
+        "alt": "달리는 열차 위에서 맞붙은 길몬과 파닥몬",
+        "label": "달리는 열차 위에서 맞붙은 길몬과 파닥몬"
       },
       {
-        "src": "assets/projects/gba-dbs1.5-porting/issue-4-train-roaming.png",
-        "alt": "열차 스테이지에서 이동하는 디지몬",
-        "label": "열차 스테이지"
-      },
-      {
-        "src": "assets/projects/gba-dbs1.5-porting/digimon-shoot.png",
-        "alt": "디지몬 슈트의 파란 경기장",
-        "label": "디지몬 슈트"
-      },
-      {
-        "src": "assets/projects/gba-dbs1.5-porting/play/d-ark-wait.png",
-        "alt": "테리어몬의 D-ARK 연결 대기 화면 (v1.0.3)",
-        "label": "테리어몬의 D-ARK 연결 대기 화면 (v1.0.3)"
-      },
-      {
-        "src": "assets/projects/gba-dbs1.5-porting/d-ark-dproject-results.png",
-        "alt": "D-ARK로 연결한 GBA와 원더스완 D-Project의 대전 결과",
-        "label": "D-ARK 대전 결과"
-      },
-      {
-        "src": "assets/projects/gba-dbs1.5-porting/zeed-winners.png",
-        "alt": "디지몬 15종이 각각 우승 시상대에 선 모습",
-        "label": "우승 시상대"
+        "src": "assets/projects/gba-dbs1.5-porting/v104-capture/city-jump.png",
+        "alt": "도심으로 들어선 열차 위에서 점프하는 길몬",
+        "label": "도심으로 들어선 열차 위에서 점프하는 길몬"
       }
     ],
     "features": [
@@ -2275,6 +2255,10 @@
           }
         }
       ]
+    },
+    "video": {
+      "src": "assets/projects/gba-dbs1.5-porting/v104-capture/train-battle.mp4",
+      "caption": "v1.0.4 · 달리는 열차 위 길몬 대 파닥몬 (mGBA 녹화, 게임 소리 포함)"
     }
   }
 ]
