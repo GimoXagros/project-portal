@@ -350,7 +350,28 @@
       "accentSoft": "#e8e3ff",
       "accentDark": "#a99cff"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "assets/projects/gbarunner3/gallery/title.jpg",
+        "label": "타이틀 화면",
+        "alt": "Nintendo 2DS에서 실행한 Emerald Seaglass · 타이틀 화면"
+      },
+      {
+        "src": "assets/projects/gbarunner3/gallery/littleroot.jpg",
+        "label": "미로마을 대화",
+        "alt": "Nintendo 2DS에서 실행한 Emerald Seaglass · 미로마을 대화"
+      },
+      {
+        "src": "assets/projects/gbarunner3/gallery/battle.jpg",
+        "label": "아차모 전투",
+        "alt": "Nintendo 2DS에서 실행한 Emerald Seaglass · 아차모 전투"
+      },
+      {
+        "src": "assets/projects/gbarunner3/gallery/menu.jpg",
+        "label": "시작 메뉴의 SAVE",
+        "alt": "Nintendo 2DS에서 실행한 Emerald Seaglass · 시작 메뉴의 SAVE"
+      }
+    ],
     "features": [
       "FLASH1M_V102·V103 게임의 저장 칩을 에뮬레이션해 Emerald Seaglass v3.0과 Pokémon Lazarus v2.0이 원래 저장 드라이버로 128 KiB .sav 파일을 읽고 씁니다.",
       "Nintendo DS 계열에서 GBA 소프트웨어 실행",
@@ -582,7 +603,11 @@
           }
         ]
       }
-    ]
+    ],
+    "video": {
+      "src": "assets/projects/gbarunner3/gallery/seaglass.mp4",
+      "caption": "Emerald Seaglass v3.0 · Nintendo 2DS 실기 사진 4장으로 보는 실행 과정"
+    }
   },
   {
     "id": "nitroswan",
@@ -1506,7 +1531,23 @@
       "accentSoft": "#e0e8f8",
       "accentDark": "#9bbafb"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "assets/projects/gba-narikiri3-kor/gallery/character-selection.png",
+        "label": "캐릭터 선택",
+        "alt": "나리키리 던전 3 한글화 개발판 · 캐릭터 선택"
+      },
+      {
+        "src": "assets/projects/gba-narikiri3-kor/gallery/costume-list.png",
+        "label": "의상 목록",
+        "alt": "나리키리 던전 3 한글화 개발판 · 의상 목록"
+      },
+      {
+        "src": "assets/projects/gba-narikiri3-kor/gallery/change-confirmation.png",
+        "label": "의상 변경 확인",
+        "alt": "나리키리 던전 3 한글화 개발판 · 의상 변경 확인"
+      }
+    ],
     "features": [
       "아이템·도감 설명과 대사의 공백·줄바꿈 보완",
       "목록 타일 슬롯 소진 시 대체 출력과 커서 동작 수정",

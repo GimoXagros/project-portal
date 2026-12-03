@@ -341,5 +341,20 @@
   "오류·오역·사용 후기는 어디에 남기나요?": "Where can I report a bug, suggest a translation or leave feedback?",
   "홈의 ‘제보’ 메뉴에서 프로젝트를 선택하거나 해당 상세 페이지의 ‘제보’로 이동하세요. 양식 작성 후 GitHub에서 로그인하고 최종 등록하면 해당 프로젝트 저장소에 공개 이슈로 접수됩니다. 스크린샷과 댓글은 GitHub에서 추가할 수 있으며 비밀글은 지원하지 않습니다. ‘현황 불러오기’에서 처리 상태를 확인할 수 있습니다.": "Select a project under Reports on the home page or open Reports on a project page. Complete the form, sign in to GitHub and submit the issue there. Issues are public; add screenshots and comments on GitHub. Select Load reports to see their status.",
   "Remotion 스킬 12개 4.0.548, Graphify 0.9.124, HyperFrames 0.10.8, Claude-Mem 17.2.0 적용": "Updates 12 Remotion skills to 4.0.548, Graphify to 0.9.124, HyperFrames to 0.10.8 and Claude-Mem to 17.2.0.",
-  "Remotion·Graphify·HyperFrames·Claude-Mem 갱신": "Remotion, Graphify, HyperFrames and Claude-Mem updates"
+  "Remotion·Graphify·HyperFrames·Claude-Mem 갱신": "Remotion, Graphify, HyperFrames and Claude-Mem updates",
+  "타이틀 화면": "Title screen",
+  "Nintendo 2DS에서 실행한 Emerald Seaglass · 타이틀 화면": "Emerald Seaglass on Nintendo 2DS · Title screen",
+  "미로마을 대화": "Littleroot Town dialogue",
+  "Nintendo 2DS에서 실행한 Emerald Seaglass · 미로마을 대화": "Emerald Seaglass on Nintendo 2DS · Littleroot Town dialogue",
+  "아차모 전투": "Torchic in battle",
+  "Nintendo 2DS에서 실행한 Emerald Seaglass · 아차모 전투": "Emerald Seaglass on Nintendo 2DS · Torchic in battle",
+  "시작 메뉴의 SAVE": "SAVE in the Start menu",
+  "Nintendo 2DS에서 실행한 Emerald Seaglass · 시작 메뉴의 SAVE": "Emerald Seaglass on Nintendo 2DS · SAVE in the Start menu",
+  "Emerald Seaglass v3.0 · Nintendo 2DS 실기 사진 4장으로 보는 실행 과정": "Emerald Seaglass v3.0 · Four photos from a Nintendo 2DS play session",
+  "캐릭터 선택": "Character selection",
+  "나리키리 던전 3 한글화 개발판 · 캐릭터 선택": "Narikiri Dungeon 3 Korean development build · Character selection",
+  "의상 목록": "Costume list",
+  "나리키리 던전 3 한글화 개발판 · 의상 목록": "Narikiri Dungeon 3 Korean development build · Costume list",
+  "의상 변경 확인": "Confirming a costume change",
+  "나리키리 던전 3 한글화 개발판 · 의상 변경 확인": "Narikiri Dungeon 3 Korean development build · Confirming a costume change"
 }

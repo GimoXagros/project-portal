@@ -31,7 +31,7 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
   const hasHashes = project.originalHash || project.patchHash || project.patchedHash || project.hashes?.length
   const hasConditions = ['requirements', 'compatibility', 'scope', 'notes'].some((field) => project[field]?.length)
   const sections = [
-    ['overview', t('개요', 'Overview')], ...(patcher ? [['browser-patcher', t('웹 패처', 'Web patcher')]] : []), ...(patcher && !project.downloadEnabled ? [] : [['download', project.sourceInstall ? t('저장소 설치', 'Install from source') : t('다운로드', 'Downloads')]]),
+    ['overview', t('개요', 'Overview')], ...(project.screenshots?.length || project.video ? [['project-media', t('화면 자료', 'Media')]] : []), ...(patcher ? [['browser-patcher', t('웹 패처', 'Web patcher')]] : []), ...(patcher && !project.downloadEnabled ? [] : [['download', project.sourceInstall ? t('저장소 설치', 'Install from source') : t('다운로드', 'Downloads')]]),
     ...(project.installGuide?.length ? [['installation', t('설치', 'Installation')]] : []),
     ...(hasConditions ? [['conditions', t('검증·제한', 'Compatibility')]] : []), ...(hasHashes ? [['integrity', t('무결성', 'File integrity')]] : []),
     ['project-changelog', t('업데이트', 'Updates')], ['reports', t('제보', 'Reports')], ...(project.credits?.length || project.license ? [['credits', t('Credits·라이선스', 'Credits and license')]] : []),
@@ -61,11 +61,11 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
     <div className="detail-layout section-pad">
       <div className="detail-main">
         <section className="detail-section intro-section" id="overview"><div className="detail-section-title"><h2>{t('프로젝트 개요', 'Project overview')}</h2></div><p className="lead-description">{project.description}</p><ListBlock title={t('핵심 기능', 'Key features')} items={project.features} /></section>
+        <ScreenshotGallery compact screenshots={project.screenshots} video={project.video} />
         <BrowserPatcher project={project} />
         {(!patcher || project.downloadEnabled) && <DownloadSection project={project} />}
         <p><a className="button ghost" href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noreferrer">{t('♡ 소담이 이모티콘으로 응원하기', '♡ Support Sodam with stickers')} <ArrowUpRight size={16} aria-hidden="true" /></a></p>
         {project.installGuide?.length > 0 && <section className="detail-section" id="installation">{patcher ? <details><summary>{t('웹 패처 사용·기기 배치 안내', 'Patching and transferring files to your device')}</summary>{installation}</details> : <><div className="detail-section-title"><h2>{t('설치·사용 안내', 'Installation and usage')}</h2></div>{installation}</>}</section>}
-        <ScreenshotGallery compact={project.id === "gba-dbs1.5-porting"} screenshots={project.screenshots} />
         {hasConditions && <section className="detail-section" id="conditions"><div className="detail-section-title"><h2>{t('지원 및 검증 범위', 'Compatibility and limitations')}</h2></div>
           <div className="condition-group"><h3>{t('사용 조건과 검증 범위', 'Requirements and testing')}</h3><ListBlock headingLevel={4} title={t('준비할 환경·파일', 'What you need')} items={project.requirements} /><ListBlock headingLevel={4} title={t('확인된 환경·사용 범위', 'Tested configurations')} items={project.compatibility} /></div>
           {project.scope?.length > 0 && <details className="technical-scope"><summary>{t('기술적 작업 범위', 'Technical scope')}</summary><ul>{project.scope.map((item) => <li key={item}>{item}</li>)}</ul></details>}

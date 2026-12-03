@@ -103,3 +103,7 @@
 .update-index-grid time,.update-index-grid article > span { color: var(--muted); font-size: .9rem; }
 .project-update-timeline article { box-shadow: none; }
 .update-meta time,.update-meta code,.update-meta b { font: inherit; font-size: .875rem; overflow-wrap: anywhere; }
+
+.gallery-film { margin: 0 0 1rem; }
+.gallery-film video { display: block; width: 100%; max-height: 60vh; background: #181716; border-radius: 8px; }
+.gallery-film figcaption { margin-top: .5rem; color: var(--muted); }
