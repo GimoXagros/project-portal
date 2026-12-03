@@ -180,9 +180,29 @@
 (() => {
   const theme = document.querySelector('#theme-toggle')
   if (!theme) return
-  const pairs = [{ ko: '/52', en: '/53' }]
+  // New English posts carry one Tistory tag: en-of-<Korean post number>.
   const path = location.pathname.replace(/\/$/, '')
-  const pair = pairs.find(item => Object.values(item).includes(path))
+  const postId = /^\/([1-9]\d*)$/.exec(path)?.[1]
+  const legacy = { ko: '/52', en: '/53' }
+  const tags = [...document.querySelectorAll('.post-detail .tag-list a')]
+  const originals = [...new Set(tags.map(a => /^en-of-([1-9]\d*)$/.exec(a.textContent.trim())?.[1]).filter(Boolean))]
+  const pair = Object.values(legacy).includes(path) ? legacy
+    : postId && originals.length === 1 && originals[0] !== postId ? { ko: '/' + originals[0], en: path } : null
+
+  async function findEnglish() {
+    if (!postId) return null
+    const tag = 'en-of-' + postId
+    const response = await fetch('/tag/' + tag, { signal: AbortSignal.timeout(7000) })
+    if (response.status === 404) return null
+    if (!response.ok) throw Error('Tag lookup failed')
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html')
+    const heading = page.querySelector('.list-heading h1')?.textContent.trim()
+    const count = page.querySelector('.list-heading p:last-child')?.textContent.trim()
+    const links = [...page.querySelectorAll('.post-list .post-summary h2 a')]
+    if (heading !== tag || !/^1개의 글$/.test(count) || links.length !== 1) return null
+    const url = new URL(links[0].getAttribute('href'), location.origin)
+    return url.origin === location.origin && /^\/[1-9]\d*$/.test(url.pathname) && url.pathname !== path ? url.pathname : null
+  }
   const articleLang = pair?.en === path ? 'en' : 'ko'
   const key = 'gx-blog-language'
   let saved
@@ -197,9 +217,17 @@
   select.add(new Option('English','en'))
   select.value = language
   theme.before(select)
-  select.onchange = () => {
+  select.onchange = async () => {
     const next = select.value
     try { localStorage.setItem(key,next) } catch {}
+    if (!pair && postId && next === 'en') {
+      select.disabled = true
+      try {
+        const target = await findEnglish()
+        if (target) { location.assign(target); return }
+      } catch { /* Keep the current article readable if the tag index is unavailable. */ }
+      finally { select.disabled = false }
+    }
     if (pair) location.assign(pair[next])
     else {
       // The query also carries the choice when local storage is unavailable.
@@ -245,16 +273,22 @@
   const article = document.querySelector('.post-detail .article-body')
   if (article) {
     article.lang = articleLang
-    if (!pair) {
+    if (!pair && postId) {
       const note = document.createElement('p')
       note.className = 'post-meta'
-      note.textContent = 'This post is available in Korean only.'
+      note.textContent = 'You are reading the Korean original.'
+      findEnglish().then(target => {
+        if (!target) return
+        const link = document.createElement('a')
+        link.href = target
+        link.textContent = 'Read this post in English'
+        note.replaceChildren(link)
+      }).catch(() => {})
       article.before(note)
     }
   }
   document.querySelectorAll('.post-summary a').forEach(link => {
-    const target = pairs.find(item => item.ko === link.pathname)
-    if (target) link.href = target.en
+    if (link.pathname === legacy.ko) link.href = legacy.en
   })
 })()
 </script>
