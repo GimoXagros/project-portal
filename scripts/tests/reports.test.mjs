@@ -73,3 +73,11 @@ test('rate limits, missing repositories, malformed responses and network failure
   await assert.rejects(fetchReportIssues(project.repository, { fetcher: async () => new Response('{}') }))
   await assert.rejects(fetchReportIssues(project.repository, { fetcher: async () => { throw new Error('offline') } }))
 })
+
+test('English drafts preserve the report marker, destination, and original user input', () => {
+  const result = buildReport(project, fields, 'en')
+  assert.equal(result.title, '[Translation or terminology] ' + fields.title)
+  assert.ok(result.body.includes('## Description\n\n' + fields.description))
+  assert.ok(result.body.includes('<!-- portal-project:' + project.id + ' -->'))
+  assert.equal(new URL(result.url).pathname, '/GimoXagros/gba-narikiri3-kor/issues/new')
+})

@@ -1,15 +1,17 @@
+import { useLanguage } from '../hooks/useLanguage'
 import GithubIcon from './icons/GithubIcon'
 import { useEffect, useRef, useState } from 'react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { assetUrl } from '../utils/projectMeta'
 
-const navigation = [['홈', '#top'], ['프로젝트', '#projects'], ['업데이트', '#/updates'], ['제보', '#reports'], ['소개', '#about'], ['FAQ', '#faq']]
+const navigation = [['홈', '#top', 'Home'], ['프로젝트', '#projects', 'Projects'], ['업데이트', '#/updates', 'Updates'], ['제보', '#reports', 'Reports'], ['소개', '#about', 'About'], ['FAQ', '#faq', 'FAQ']]
 const themeKey = 'project-portal-theme'
 function savedTheme() {
   try { const value = localStorage.getItem(themeKey); return ['light', 'dark'].includes(value) ? value : null } catch { return null }
 }
 
 export default function Header({ site, routeType, pageKey, onNavigateHome }) {
+  const { language, changeLanguage, t } = useLanguage()
   const [theme, setTheme] = useState(() => savedTheme() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
   const explicitTheme = useRef(Boolean(savedTheme()))
   const [open, setOpen] = useState(false)
@@ -93,23 +95,27 @@ export default function Header({ site, routeType, pageKey, onNavigateHome }) {
   }
 
   return <header className="topbar" ref={headerRef}>
-    <button className="brand brand-button" type="button" onClick={() => follow('#top')} aria-label={site.name + ' 홈'}>
+    <button className="brand brand-button" type="button" onClick={() => follow('#top')} aria-label={site.name + t(' 홈', ' home')}>
       <img className="archive-icon" src={assetUrl('assets/branding/ICO_rev.1.png')} width="36" height="36" alt="" /><strong>{site.name}</strong><small aria-hidden="true">ARCHIVE NOTE</small>
     </button>
-    <nav className="desktop-nav" aria-label="주요 메뉴">
-      {navigation.map(([label, href]) => <button type="button" className={current(href) ? 'active' : ''} aria-current={current(href)} key={href} onClick={() => follow(href)}>{label}</button>)}
+    <nav className="desktop-nav" aria-label={t('주요 메뉴', 'Main navigation')}>
+      {navigation.map(([label, href, english]) => <button type="button" className={current(href) ? 'active' : ''} aria-current={current(href)} key={href} onClick={() => follow(href)}>{t(label, english)}</button>)}
       {site.githubUrl && <a href={site.githubUrl} target="_blank" rel="noreferrer"><GithubIcon size={16} aria-hidden="true" /> GitHub</a>}
     </nav>
     <div className="header-actions">
-      <button className="icon-button theme-button" type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? '라이트 테마로 변경' : '다크 테마로 변경'}>
+      <select className="language-select" aria-label="언어 / Language" value={language} onChange={event => changeLanguage(event.target.value)}>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="en" lang="en">English</option>
+      </select>
+      <button className="icon-button theme-button" type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? t('라이트 테마로 변경', 'Switch to light theme') : t('다크 테마로 변경', 'Switch to dark theme')}>
         <span key={theme} aria-hidden="true">{theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</span>
       </button>
-      <button ref={menuButton} className="icon-button menu-button" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? '메뉴 닫기' : '메뉴 열기'}>
+      <button ref={menuButton} className="icon-button menu-button" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? t('메뉴 닫기', 'Close menu') : t('메뉴 열기', 'Open menu')}>
         {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
       </button>
     </div>
-    <nav className="mobile-nav" data-open={open} inert={!open} aria-hidden={!open} id="mobile-menu" aria-label="모바일 메뉴">
-      {navigation.map(([label, href]) => <button type="button" aria-current={current(href)} key={href} onClick={() => follow(href)}>{label}<span aria-hidden="true">↘</span></button>)}
+    <nav className="mobile-nav" data-open={open} inert={!open} aria-hidden={!open} id="mobile-menu" aria-label={t('모바일 메뉴', 'Mobile navigation')}>
+      {navigation.map(([label, href, english]) => <button type="button" aria-current={current(href)} key={href} onClick={() => follow(href)}>{t(label, english)}<span aria-hidden="true">↘</span></button>)}
       {site.githubUrl && <a href={site.githubUrl} target="_blank" rel="noreferrer" onClick={() => { setOpen(false); menuButton.current?.focus() }}>GitHub <span aria-hidden="true">↗</span></a>}
     </nav>
     <div className="scroll-progress" aria-hidden="true" />

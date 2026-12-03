@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import useReveal from './hooks/useReveal'
 import './App.css'
-import site from './data/site.json'
-import projects from './data/projects.json'
-import faq from './data/faq.json'
+import { getLocalizedProjects, getLocalizedSite, getLocalizedFaq } from './data/localized'
+import { useLanguage } from './hooks/useLanguage'
 import { getAllLatestUpdates, getProjectChangelog } from './data/changelogs'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -32,13 +31,17 @@ function routeFromHash() {
 }
 
 function App() {
+  const { language, t } = useLanguage()
+  const projects = useMemo(() => getLocalizedProjects(language), [language])
+  const site = getLocalizedSite(language)
+  const faq = getLocalizedFaq(language)
   const [route, setRoute] = useState(routeFromHash)
   const pageKey = route.type === 'home' ? 'home' : `${route.type}/${route.id || ''}`
   const pageRef = useRef(null)
   const previousPage = useRef(pageKey)
   useReveal(pageRef, pageKey)
-  const activeProject = useMemo(() => route.type === 'project' ? projects.find((project) => project.id === route.id) : null, [route])
-  const latestUpdates = useMemo(() => getAllLatestUpdates(), [])
+  const activeProject = useMemo(() => route.type === 'project' ? projects.find((project) => project.id === route.id) : null, [route, projects])
+  const latestUpdates = useMemo(() => getAllLatestUpdates(language), [language])
 
   useEffect(() => {
     const syncRoute = () => setRoute(routeFromHash())
@@ -47,9 +50,14 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (route.type === 'project') document.title = `${activeProject?.title || '프로젝트 없음'} | ${site.name}`
-    else if (route.type.startsWith('updates')) document.title = `${route.id ? (projects.find((item) => item.id === route.id)?.title || '프로젝트 없음') + ' · ' : ''}업데이트 기록 | ${site.name}`
-    else document.title = `${site.name} | 개인 게임 프로젝트 아카이브`
+    document.documentElement.lang = language
+    document.querySelector('meta[name="description"]')?.setAttribute('content', site.description)
+    if (route.type === 'project') document.title = `${activeProject?.title || t('프로젝트 없음', 'Project not found')} | ${site.name}`
+    else if (route.type.startsWith('updates')) document.title = `${route.id ? (projects.find((item) => item.id === route.id)?.title || t('프로젝트 없음', 'Project not found')) + ' · ' : ''}${t('업데이트 기록', 'Release history')} | ${site.name}`
+    else document.title = `${site.name} | ${t('개인 게임 프로젝트 아카이브', 'Game projects and tools')}`
+  }, [language, t, site, activeProject, projects, route])
+
+  useEffect(() => {
     const frame = requestAnimationFrame(() => {
       const anchor = route.type === 'home' && ['#top', '#projects', '#about', '#faq', '#updates', '#reports'].includes(route.anchor) ? document.getElementById(route.anchor.slice(1)) : null
       if (anchor) anchor.scrollIntoView({ behavior: 'instant' })
@@ -62,7 +70,7 @@ function App() {
       previousPage.current = pageKey
     })
     return () => cancelAnimationFrame(frame)
-  }, [activeProject, route, pageKey])
+  }, [route, pageKey])
 
   const openProject = (id) => { window.location.hash = `/project/${encodeURIComponent(id)}` }
   const openUpdates = (id) => { window.location.hash = `/updates/${encodeURIComponent(id)}` }
@@ -74,7 +82,7 @@ function App() {
   }
 
   let content
-  if (route.type === 'project') content = <ProjectDetail project={activeProject} changelog={getProjectChangelog(route.id)} onBack={() => navigateHome('#projects')} onOpenUpdates={openUpdates} />
+  if (route.type === 'project') content = <ProjectDetail project={activeProject} changelog={getProjectChangelog(route.id, language)} onBack={() => navigateHome('#projects')} onOpenUpdates={openUpdates} />
   else if (route.type === 'updates' || route.type === 'updates-project') content = <UpdatesPage projects={projects} projectId={route.type === 'updates-project' ? route.id : null} onHome={navigateHome} onOpenProject={openProject} />
   else content = <main id="main-content">
     <div className="site-notice" role="status"><strong>{site.notice.label}</strong><p>{site.notice.text}</p></div>
@@ -87,7 +95,7 @@ function App() {
   </main>
 
   return <div className="site-shell">
-    <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); const main = document.getElementById('main-content'); main?.setAttribute('tabindex', '-1'); main?.focus(); main?.scrollIntoView() }}>본문으로 건너뛰기</a>
+    <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); const main = document.getElementById('main-content'); main?.setAttribute('tabindex', '-1'); main?.focus(); main?.scrollIntoView() }}>{t('본문으로 건너뛰기', 'Skip to content')}</a>
     <Header site={site} routeType={route.type} pageKey={pageKey} onNavigateHome={navigateHome} />
     <div className="page-frame" ref={pageRef} key={pageKey}>{content}</div>
     <Footer site={site} onNavigate={navigateHome} />

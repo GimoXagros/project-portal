@@ -1,3 +1,4 @@
+import { useLanguage } from '../hooks/useLanguage'
 import { Maximize2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { assetUrl } from '../utils/projectMeta'
@@ -7,6 +8,7 @@ function Preview({ screenshot }) {
 }
 
 export default function ScreenshotGallery({ screenshots = [], compact = false }) {
+  const { t } = useLanguage()
   const [active, setActive] = useState(null)
   const closeButton = useRef(null)
   useEffect(() => {
@@ -23,8 +25,8 @@ export default function ScreenshotGallery({ screenshots = [], compact = false })
   }, [active])
   if (!screenshots.length) return null
   return <section className="detail-section" aria-labelledby="gallery-title">
-    <div className="detail-section-title"><span>GALLERY</span><h2 id="gallery-title">스크린샷</h2></div>
-    <div className={compact ? "screenshot-grid screenshot-grid-compact" : "screenshot-grid"}>{screenshots.map((screenshot, index) => <button type="button" onClick={() => setActive(screenshot)} key={`${screenshot.label}-${index}`} aria-label={`${screenshot.alt} 확대`}><Preview screenshot={screenshot} />{compact && <span className="screenshot-caption">{screenshot.label}</span>}<Maximize2 className="expand-icon" size={19} /></button>)}</div>
-    {active && <div className="lightbox" role="dialog" aria-modal="true" aria-label="스크린샷 확대 보기" onClick={() => setActive(null)}><button ref={closeButton} className="lightbox-close" type="button" onClick={() => setActive(null)} aria-label="확대 보기 닫기"><X size={22} /></button><div className="lightbox-content" onClick={(event) => event.stopPropagation()}><Preview screenshot={active} /><p>{active.alt}</p></div></div>}
+    <div className="detail-section-title"><span>GALLERY</span><h2 id="gallery-title">{t('스크린샷', 'Screenshots')}</h2></div>
+    <div className={compact ? "screenshot-grid screenshot-grid-compact" : "screenshot-grid"}>{screenshots.map((screenshot, index) => <button type="button" onClick={() => setActive(screenshot)} key={`${screenshot.label}-${index}`} aria-label={t(`${screenshot.alt} 확대`, `Enlarge: ${screenshot.alt}`)}><Preview screenshot={screenshot} />{compact && <span className="screenshot-caption">{screenshot.label}</span>}<Maximize2 className="expand-icon" size={19} /></button>)}</div>
+    {active && <div className="lightbox" role="dialog" aria-modal="true" aria-label={t('스크린샷 확대 보기', 'Screenshot viewer')} onClick={() => setActive(null)}><button ref={closeButton} className="lightbox-close" type="button" onClick={() => setActive(null)} aria-label={t('확대 보기 닫기', 'Close screenshot')}><X size={22} /></button><div className="lightbox-content" onClick={(event) => event.stopPropagation()}><Preview screenshot={active} /><p>{active.alt}</p></div></div>}
   </section>
 }

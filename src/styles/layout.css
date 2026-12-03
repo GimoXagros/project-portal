@@ -55,3 +55,5 @@
 .footer-brand { display: flex; align-items: center; gap: 14px; }
 .footer-brand > span { color: #24272c; background: #dedbd3; }
 .footer-brand strong { letter-spacing: .08em; }.footer-brand p,.footer-meta p { margin: 4px 0 0; color: #a5a6a5; font-size: .75rem; }.footer-actions { display: flex; gap: 8px; }.footer-actions a,.footer-actions button { color: #dedbd3; border-color: #54575c; background: transparent; }
+
+.language-select { align-self: center; min-height: 36px; padding: 0 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-strong); color: var(--ink); font: inherit; font-size: .82rem; }

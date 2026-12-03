@@ -1,8 +1,10 @@
+import { useLanguage } from '../hooks/useLanguage'
 import { ExternalLink } from 'lucide-react'
 
 export default function UpdateTimeline({ changelog, compact = false, limit }) {
+  const { t } = useLanguage()
   const entries = (changelog?.entries || []).slice(0, limit)
-  if (!entries.length) return <div className="update-empty"><span aria-hidden="true">∅</span><h3>아직 기록된 업데이트가 없습니다.</h3><p>새 릴리스가 확인되면 이곳에 기록합니다.</p></div>
+  if (!entries.length) return <div className="update-empty"><span aria-hidden="true">∅</span><h3>{t('아직 기록된 업데이트가 없습니다.', 'No updates yet')}</h3><p>{t('새 릴리스가 확인되면 이곳에 기록합니다.', 'New releases will appear here.')}</p></div>
 
   return <ol className={`project-update-timeline ${compact ? 'compact' : ''}`}>
     {entries.map((entry, index) => <li key={entry.id} className={index === 0 ? 'latest' : ''}>
@@ -13,8 +15,8 @@ export default function UpdateTimeline({ changelog, compact = false, limit }) {
         <p>{entry.summary}</p>
         {!compact && entry.changes?.length > 0 && <ul>{entry.changes.map((change) => <li key={change}>{change}</li>)}</ul>}
         {(entry.devNoteUrl || (!compact && entry.releaseUrl)) && <div className="update-source-links">
-          {entry.devNoteUrl && <a href={entry.devNoteUrl} target="_blank" rel="noreferrer">개발노트 읽기 <ExternalLink size={14} /></a>}
-          {!compact && entry.releaseUrl && <a href={entry.releaseUrl} target="_blank" rel="noreferrer">{entry.sourceLabel || 'GitHub 릴리스 보기'} <ExternalLink size={14} /></a>}
+          {entry.devNoteUrl && <a href={entry.devNoteUrl} target="_blank" rel="noreferrer">{t('개발노트 읽기', 'Read the development notes (Korean)')} <ExternalLink size={14} /></a>}
+          {!compact && entry.releaseUrl && <a href={entry.releaseUrl} target="_blank" rel="noreferrer">{entry.sourceLabel || t('GitHub 릴리스 보기', 'View release on GitHub')} <ExternalLink size={14} /></a>}
         </div>}
       </article>
     </li>)}

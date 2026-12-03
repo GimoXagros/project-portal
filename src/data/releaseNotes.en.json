@@ -1,0 +1,679 @@
+{
+  "ai-work-skills-v2026-11-24-3": {
+    "title": "Claude-Mem 16.1.2",
+    "summary": "After backing up the database and retaining existing settings, the team restarted Codex and verified that Claude-Mem responded.",
+    "changes": [
+      "Kept the existing settings, backed up the database, and restarted Codex to verify that Claude-Mem responded."
+    ]
+  },
+  "ai-work-skills-v2026-11-24-2": {
+    "title": "HyperFrames 0.9.88",
+    "summary": "Updated the plugin and CLI to 0.9.88. All seven integration checks passed.",
+    "changes": [
+      "Updated the HyperFrames plugin and CLI to 0.9.88. All seven integration checks passed."
+    ]
+  },
+  "ai-work-skills-v2026-11-24-1": {
+    "title": "Korean editing and code analysis",
+    "summary": "Updated humanize-korean to 2.4.8 and Graphify to 0.9.118.",
+    "changes": [
+      "Updated humanize-korean to 2.4.8 and Graphify to 0.9.118."
+    ]
+  },
+  "ai-work-skills-v2026-11-05-2": {
+    "title": "Runtime and plugin updates",
+    "summary": "Updated GSD, browser and media tools and checked security and basic operation in the managed runtime.",
+    "changes": [
+      "Updated GSD Core to 1.20.0, Agent Browser to 0.41.2, Firecrawl to 1.28.0, HyperFrames to 0.9.14, and Claude-Mem to 15.9.0.",
+      "Pinned undici to 7.30.1. The managed npm production dependencies had no known vulnerabilities at the time of the check.",
+      "The public verification record covers 63 repository checks, a local Firecrawl compatibility check, the managed HyperFrames CLI, and Claude-Mem health and doctor checks.",
+      "Users must authenticate their accounts and decide which hooks to trust. Testing did not cover every plugin workflow or execution on other PCs."
+    ]
+  },
+  "ai-work-skills-v2026-11-05-1": {
+    "title": "Social publishing skills",
+    "summary": "Checked registration and installation for 13 social media skills and updated 19 managed upstream sources.",
+    "changes": [
+      "Retained all 77 managed skills and added Korean social media examples and records of the upstream source review.",
+      "The published results show 62 repository checks and 25 UI checks passing.",
+      "This release does not cover posting to Instagram, sending messages, or updating runtime tools and plugins."
+    ]
+  },
+  "ai-work-skills-security-resolution-20261025": {
+    "title": "49 dependency alerts resolved",
+    "summary": "GitHub reassessed all 49 alerts as fixed. None remained open or had been manually dismissed.",
+    "changes": [
+      "Resolved the affected dependency ranges with Pillow 13.0.0 (41 alerts), fallow 3.35.0 (2), fast-uri 3.1.9 (4), body-parser 2.4.0 (1), and zod 4.6.7 (1).",
+      "After a request to refresh Dependabot alerts at about 02:09 KST on October 25, all 49 alerts were marked fixed between 03:16:14 and 03:16:28 KST. Their status was checked again at 19:01 KST.",
+      "The SBOM export time and the dependency scan time are distinct. The reason for the delay inside GitHub was not established.",
+      "No alert was dismissed or security feature disabled. These results do not constitute a full code security review or testing of every execution path or another PC."
+    ]
+  },
+  "ai-work-skills-v2026-10-21-1": {
+    "title": "Skill catalog and Chrome configuration",
+    "summary": "Added catalog budgeting, Chrome path configuration, approval checks and CLI startup troubleshooting.",
+    "changes": [
+      "configure_codex.py backs up config.toml before setting skills.max_context_tokens=10000 and the absolute path to Chrome MCP.",
+      "Pinned Chrome DevTools MCP to 1.10.1. It runs an isolated browser with usage statistics and CrUX lookups disabled.",
+      "verify_browser.ps1 checks page opening and snapshot approval for the same ID. It suggests -NoDaemon if the CLI fails to start.",
+      "All 59 public release checks passed, with no file hash errors across 64 standalone skills. Testing did not cover a separate physical PC or every model and workflow."
+    ]
+  },
+  "ai-work-skills-v2026-10-19-1": {
+    "title": "Hook dependencies and setup on a second PC",
+    "summary": "Restored ECC SessionStart dependencies and revised Bun, uv and uvx paths and new-PC activation steps.",
+    "changes": [
+      "Installs ECC runtime dependencies from the upstream lockfile without running npm install scripts.",
+      "Pinned the official Bun 1.4.3 ZIP and its SHA-256 and configured paths for Bun, uv, and uvx.",
+      "Prevents reactivating a duplicate plugin on PCs where the official local Claude-Mem runtime is already active.",
+      "Retained 64 standalone skills. Accounts, hook trust, and models must be set up separately. Not all hooks and plugin workflows were tested."
+    ]
+  },
+  "ai-work-skills-v2026-10-18-1": {
+    "title": "External skills and plugins",
+    "summary": "Manages 64 standalone skills, five official plugins and 72 GSD-generated skills through their respective installers.",
+    "changes": [
+      "Added guides for browser, web development, and media tasks and pinned the upstream commits.",
+      "Added a Windows x64 tool installer that checks download SHA-256 hashes and preserves the user PATH.",
+      "The public release record lists 53 passing automated checks and file hash comparisons for 64 standalone skills.",
+      "Authentication, hook trust, model downloads, and the quality of real tasks require separate checks. The installation tests were not rerun for this portal update."
+    ]
+  },
+  "ai-work-skills-v2026-10-11-1": {
+    "title": "Upstream review and Codex adapters",
+    "summary": "Reviewed eight upstream sources for the 30 active skills and updated pinned commits and adapters.",
+    "changes": [
+      "Reviewed eight upstream sources and updated create-kr-patch to 3.4.0, akm-workflow to 1.1.0, and free-llm-apis to 1.0.0-codex.1.",
+      "Updated the upstream pins for deep-interview and frontend-testing-debugging without changing their contents.",
+      "Removed outdated limits and model claims from free-llm-apis and added steps for checking official documentation.",
+      "The public v2026.10.11.1 record covers fresh installation and local file hash comparisons for 30 skills, 49 passing automated tests, and a successful pip check.",
+      "All 29 metadata checks passed. The generic validator still reports one warning about the upstream argument-hint field in deep-interview.",
+      "Testing did not include external API calls, billing setup, or physical gaming hardware. The full installation checks were not rerun for this portal update.",
+      "Updated fonttools to 4.66.1 while keeping the 4.65.0 pin on Python 3.10. Reopen the task or restart Codex if the new skills do not appear."
+    ]
+  },
+  "ai-work-skills-v2026-10-07-1": {
+    "title": "Korean editing skill",
+    "summary": "One installer manages 30 Codex skills, including 13 emulator skills with installation, update and backup support.",
+    "changes": [
+      "Added humanize-korean for Korean copyediting and source preservation checks, retaining the upstream MIT notice.",
+      "Manages all 30 active skills: 27 bundled in the repository and three pinned upstream.",
+      "Added free-llm-apis, a guide to choosing a free LLM API provider, obtaining a key, and configuring an OpenAI-compatible endpoint.",
+      "Updated the pinned create-kr-patch source and included version 1.2.0 of the Codex adaptation of binary-re.",
+      "Integrated 13 emulator analysis and verification skills: eight shared, two for GameYob, one for GBARunner3, and two for NitroSwan.",
+      "log-analyzer v3.0.0 compares passing and failing logs, identifies the first difference, and compares multiple logs and runs.",
+      "The installer backs up files before making changes, skips identical content, supports selective installation and offline reinstallation, and shows managed and selected skill counts.",
+      "The public v2026.10.07.1 record shows 49 passing repository checks, a successful skill validator run, and passing smoke tests for Korean input and preservation checks.",
+      "There were 30 active skills, two retired skills, and no unresolved items. The full installation checks were not rerun for this portal update.",
+      "The release checks do not measure actual LLM copyediting quality or automatic skill selection.",
+      "This is a personal skill configuration repository, independent of official OpenAI distributions."
+    ]
+  },
+  "ai-work-skills-20261002-1": {
+    "title": "Free LLM API setup",
+    "summary": "Added free-llm-apis, bringing the active catalog to 29 skills. Updated reviewed sources for create-kr-patch and binary-re.",
+    "changes": [
+      "Added the CC0 upstream source and reference documents for free-llm-apis to the repository-managed skills.",
+      "Manages 29 active skills: 26 bundled in the repository and three pinned upstream.",
+      "Updated the pinned create-kr-patch commit and its reference material.",
+      "Reviewed upstream binary-re and included version 1.2.0 of its Codex adaptation.",
+      "The public release record shows 49 passing regression checks, 29 active skills, two retired skills, and no unresolved items."
+    ]
+  },
+  "ai-work-skills-20260919-2": {
+    "title": "Emulator skills and log analysis",
+    "summary": "Integrated 13 emulator skills and log-analyzer 3.0.0 and documented installation, updates and backups for all 28 active skills.",
+    "changes": [
+      "Manages 28 active skills: 25 bundled in the repository and three pinned upstream.",
+      "Added eight shared emulator skills, two for GameYob, one for GBARunner3, and two for NitroSwan.",
+      "Improved guidance for comparing passing and failing logs, finding the first difference, classifying recurring patterns, and comparing multiple logs and runs.",
+      "Updated the installation guide and made install.py --list show the total number of managed skills and the number selected.",
+      "The public record shows 49 passing automated checks and verifies installation of all 28 skills from a fresh checkout, source file hashes, and offline reinstallation."
+    ]
+  },
+  "ai-work-skills-20260914-2": {
+    "title": "Installation guide for 15 active skills",
+    "summary": "Aligned the README and review with the installed catalog and documented replacements for retired skills.",
+    "changes": [
+      "Replaced create-plan with exec-plan and code-review with the built-in Codex /review command.",
+      "Clarified bundled and direct installation of create-kr-patch using install.py.",
+      "Installation checks passed for all 15 active skills, with no unresolved items."
+    ]
+  },
+  "gameyob-v0-5-13": {
+    "title": "Rumble driver update",
+    "summary": "EZFlash 3-in-1 rumble now uses the public BlocksDS libnds API. Testing with a physical rumble pack is still pending.",
+    "changes": []
+  },
+  "gameyob-v0-5-12": {
+    "title": "HuC3 clock and display controls",
+    "summary": "Fixed lost seconds on the HuC3 clock and added zoom levels and vertical positioning.",
+    "changes": []
+  },
+  "gameyob-v0-5-11": {
+    "title": "SGB borders and Game Boy Printer",
+    "summary": "Improved repeated ROM launches, separated SGB border lookup and strengthened printer validation and BMP export on DS and DSi.",
+    "changes": [
+      "Retained the work from v0.5.10 and PR #6 and integrated PR #7's border, printer, and optional display diagnostics. The regular build leaves the experimental renderer and instrumentation disabled.",
+      "Updated the launcher banner and Version Info while retaining state file format 8. Back up existing saves, save states, settings, and printed BMP files first.",
+      "A user reported general stability on a 3DS in DS mode with DSpico. White horizontal lines when using L-button fast-forward in Castlevania Legends remain open in issue #8.",
+      "The release discloses that explicit permission documentation for the existing 3in1 code fragment could not be found. Synthetic checks and CI do not establish correct behavior for every game, SD card, or printer."
+    ]
+  },
+  "gameyob-v0-5-10": {
+    "title": "Save states and NiFi transfers",
+    "summary": "Added save-state structure checks, experimental SGB CPU commands and safeguards for fragmented DS NiFi transfers.",
+    "changes": [
+      "Retained state format 8. Before making large changes to memory, the loader checks prefix and tail sizes for versions 1–8, mapper and SGB tails, and truncation.",
+      "Expanded experimental Super Game Boy 65C816 instruction dispatch to 256 of 256 opcodes. This is not a complete or cycle-accurate SNES CPU implementation.",
+      "Hardened DS NiFi handling of invalid sizes, missing, reordered or duplicate fragments, sequence number wraparound, and invalid ACKs.",
+      "Recorded regular, UBSan, ASan, and leak checks, along with the opcode inventory. Hardware wireless tests and further SGB host validation remain open."
+    ]
+  },
+  "gameyob-v0-5-9-ko": {
+    "title": "Touch menu and file browser",
+    "summary": "Refined touch navigation and expanded cartridge handling tests.",
+    "changes": [
+      "Improved DS and DSi touch menus and navigation in the ROM and file choosers.",
+      "Expanded WX and SGB regression coverage and refined MBC7 EEPROM and HuC1 handling."
+    ]
+  },
+  "gameyob-v0-5-8-ko": {
+    "title": "MMM01 and Super Game Boy",
+    "summary": "Added the MMM01 mapper and initial SGB host support.",
+    "changes": [
+      "Added MMM01 mapper support.",
+      "Added initial, limited support for Super Game Boy host execution.",
+      "Includes DS and DSi builds. A complete host SNES implementation and physical hardware testing remain future work."
+    ]
+  },
+  "gameyob-v0-5-7-ko": {
+    "title": "DS and DSi build",
+    "summary": "Custom build targeting Nintendo DS and DSi.",
+    "changes": [
+      "Released gameyob.nds and gameyob_dsi.nds.",
+      "Native 3DSX development was archived and discontinued. This release does not include a 3DSX build."
+    ]
+  },
+  "gameyob-v0-5-5-ko": {
+    "title": "Localization and compatibility",
+    "summary": "Custom release with localization and compatibility updates.",
+    "changes": [
+      "Released unofficial localization and compatibility improvements together.",
+      "The repository README and English, Japanese, and Korean guides document usage and limitations."
+    ]
+  },
+  "gameyob-v0-5-3-ko": {
+    "title": "Korean filenames and SGB borders",
+    "summary": "Added support for Korean filenames, cheat lists and Super Game Boy borders.",
+    "changes": [
+      "Added display support for Korean filenames and cheat list names.",
+      "Improved emulation compatibility and added Super Game Boy border support.",
+      "The release included DS, DSi, and native Nintendo 3DS homebrew builds."
+    ]
+  },
+  "gameyob-v0-5-2-ko-1": {
+    "title": "Korean filename support",
+    "summary": "Based on upstream v0.5.2, with support for Korean filenames.",
+    "changes": [
+      "The first public custom build, based on official v0.5.2, added support for Korean filenames and cheat names."
+    ]
+  },
+  "dbs15-gba-v1-0-4": {
+    "title": "D-ARK battles with WonderSwan D-Project",
+    "summary": "D-ARK Link for Windows connects the GBA port to WonderSwan D-Project for battles. Physical hardware and cables have not been verified.",
+    "changes": [
+      "Emulator tests confirmed matches and result screens with both the original Japanese D-Project and its Korean v1.1 patch.",
+      "Checked two matches against the original US GBA version. Physical hardware, link cables and D-ARK accessories remain unverified."
+    ]
+  },
+  "dbs15-gba-v1-0-0": {
+    "title": "First GBA port release",
+    "summary": "Apply the patch to the US edition of Battle Spirit to play Ver. 1.5 on GBA.",
+    "changes": [
+      "Supports compatible link battles with the US version and extended battles between two copies of the port.",
+      "Added four menu languages including Korean, and single-player battle assistance."
+    ]
+  },
+  "gba-narikiri2-kor-v1-1d": {
+    "title": "Quest text and battle results",
+    "summary": "This cumulative patch produces an 8 MiB file from the Japanese original. It revises quest names and objectives and restores Japanese battle-result graphics, including LEVEL UP! Reapply the replacement patch to the original; its output SHA-256 begins with c3d13c14.",
+    "changes": [
+      "Revised quest names and objective text.",
+      "Restored TARGET, HIT, BONUS, EXP, GALD and LEVEL UP! graphics on the battle and rewards screens.",
+      "Corrected six entries in the costume catalog.",
+      "The public release records checks of three quests in mGBA.",
+      "Fixed a freeze in VBA-M when pressing SELECT in the first town.",
+      "If you downloaded v1.1d earlier, patch the original Japanese ROM again. The replacement output's SHA-256 starts with c3d13c14.",
+      "My Boy! Premium and physical hardware still need testing."
+    ]
+  },
+  "gba-narikiri2-kor-v1-1c": {
+    "title": "Skill settings title spacing",
+    "summary": "An 8 MiB cumulative patch for the Japanese original. Adjusts the title margin while retaining the half-width spacing and list fixes.",
+    "changes": [
+      "This cumulative 8 MiB patch applies directly to the Japanese original. It retains the half-width spacing and list improvements and adjusts the top margin of the skill settings title.",
+      "Apply once to an unmodified Japanese original. Work with backed-up copies of your ROM and save.",
+      "Hardware, every story branch and extended end-to-end play have not been fully tested. See the public release for the exact test scope and limitations.",
+      "Moved the skill settings title 4 pixels vertically without changing its pixels.",
+      "The ROM's sound data and audio code are unchanged. Results from the existing mGBA test core are reported separately from the reference core.",
+      "A black screen on entering skill settings in VBA remains a known limitation; the final build was not tested on hardware."
+    ]
+  },
+  "gba-narikiri2-kor-v1-1b": {
+    "title": "Half-width spaces and compact lists",
+    "summary": "Improves spacing in dialogue and short strings and updates list rendering. The title margin was adjusted in v1.1c.",
+    "changes": [
+      "This pre-release improves spacing and list handling in regular dialogue and supported short strings. v1.1c addresses the title margin.",
+      "Apply once to an unmodified Japanese original. Work with backed-up copies of your ROM and save.",
+      "Hardware, every story branch and extended end-to-end play have not been fully tested. See the public release for the exact test scope and limitations."
+    ]
+  },
+  "gba-narikiri2-kor-webpatch-verification-20261021": {
+    "title": "Browser patch and download verification",
+    "summary": "Verified v1.1a on the Japanese original. The downloaded result matched both the expected 8,388,608 bytes and SHA-256. No new patch was released.",
+    "changes": [
+      "After matching the Japanese original's size and SHA-256, selected it in the public web patcher, applied the patch and saved the result.",
+      "Saved file: 8,388,608 bytes. SHA-256: 8823db1cb72f1328136ccfd8fff1fbdca0c8489cbc7ccf90f7e4ecdbb1c37776",
+      "The download event did not provide the path. The saved file was identified by its new filename and timestamp and checked directly on disk with Python hashlib.",
+      "This check did not cover booting, gameplay, save compatibility, physical hardware or another PC. The scope and limitations of earlier tests still apply."
+    ]
+  },
+  "gba-narikiri2-kor-v1-1a": {
+    "title": "Text spacing and screen clearing",
+    "summary": "Corrected 552 of 597 reviewed bindings and retained 45. Apply to an original Japanese AN9J ROM for an 8 MiB result.",
+    "changes": [
+      "Adjusted 578 spaces and one clear-screen control at 544 original string starts.",
+      "Preserved the pointers and string starts for 10,371 bindings, the 8 MiB size and 52 protected regions.",
+      "User acceptance of the corrections linked to the final build is recorded as USER_ATTESTED. Device, emulator and item-by-item checks are NOT_REPORTED.",
+      "The fixed CPU test is classified as PASS_CPU_FIXTURE_NOT_NORMAL_PLAY. It does not establish normal gameplay, save compatibility or hardware support.",
+      "v1.1 execution and performance results do not carry over to this verification. Issue #4 remains open for unverified areas.",
+      "Apply to the Japanese original, not on top of v1.1. Back up your SAV and do not reuse save states from another ROM version."
+    ]
+  },
+  "gba-narikiri2-kor-v1-1": {
+    "title": "8 MiB output and address preservation",
+    "summary": "Building on the FFR team's Korean translation, Xagros revised fonts, dialogue, menus and battle displays. The patch applies directly to the Japanese original.",
+    "changes": [
+      "Use the browser patcher to apply the cumulative BPS to a Japanese AN9J original.",
+      "Consolidated the resulting ROM into 8 MiB while preserving the original address layout.",
+      "Improved name saving and loading, tile lookup and glyph composition.",
+      "The v1.1 release records matching results from two full builds and an independent BPS application.",
+      "Published checks cover new games with default and mixed names, resaving existing saves, two cold loads and suspend saves.",
+      "The user's report of normal operation is USER_ATTESTED. No separate device, loader, per-item results or independent hash comparison were reported.",
+      "The OLD 2DS review of v1.0 is not a hardware result for v1.1. An uninterrupted full playthrough, every branch and two-device link play remain unverified."
+    ]
+  },
+  "narikiri2-v1-0": {
+    "title": "Korean release for the Japanese original",
+    "summary": "Based on FFR's translation for AN9J, with revisions to the title, credits, place names, descriptions and dialogue.",
+    "changes": [
+      "The final output ROM differs from v0.9d. Updated the numeral 2 and ® marks, the credits' ASCII font, FFR/XAGROS credits and the startup notice.",
+      "Reviewed 22 locations, 17 hints, the CP #44 header, 156 item descriptions and 142 monster descriptions. Corrected 60 dialogue IDs across 98 bindings.",
+      "The release records passing full-chain A/B builds, 166/166 real-data checks, 43/43 public CI checks and 7/7 patcher checks against the Japanese original.",
+      "PC mGBA checks covered a new game with a mixed name, an existing 8 KiB save and resuming a suspend save. The earlier automated new-save path with a default name did not finish.",
+      "A user reported reaching the credits from an existing save on an OLD 2DS with DSPico and GBARunner3. No hardware new game tied to the exact final ROM hash, every naturally reached branch or two-device link play has been verified."
+    ]
+  },
+  "narikiri2-v0-9d": {
+    "title": "Title fonts and graphics",
+    "summary": "Switched to the Japanese original as input and fixed the exchange menu font, Namco splash screen and formation cursor border.",
+    "changes": [
+      "Cumulative BPS patch and Python patcher for the Japanese AN9J original.",
+      "Changed the trade menu to the same Dalmuri font used for New Game, Continue and Resume.",
+      "Restored the Namco startup screen and the selection outline when changing party formation.",
+      "Passed 59 public contract checks. Independent patching and repeat builds produced matching results.",
+      "Actual link trades, physical hardware and extended full-game play remain unverified."
+    ]
+  },
+  "gba-narikiri2-kor-v0-9c": {
+    "title": "PC patcher update",
+    "summary": "Updated the PC patcher and verification notes. ROM output and BPS match v0.9b; existing users need not patch again.",
+    "changes": [
+      "Validates a temporary file before saving it under the final name. A write failure leaves no incomplete final ROM, and existing files are never overwritten.",
+      "Checks every manifest value, including version, size, provenance and nested data types.",
+      "Documented 1,227 short-name fields separately from the 2,077 first-stage absolute pointers.",
+      "Passed 150/150 tests and 49/49 public contract checks, with no failures, skips or errors. Verified repeat builds, matching A/B packages, independent patching from the ZIP and Korean filenames.",
+      "Reproduced 14 paths and 134 screens for both the mGBA baseline and the candidate. The RAM display matrix is a test fixture, separate from normal progression. EEPROM, large fonts and audio were preserved, with no unexplained ROM changes.",
+      "PC verification is complete; hardware verification is pending. Issue #4 remains open for all story branches, an independent full dialogue review, two-device link play and hardware stability.",
+      "The bundled verification/v0.9c.json records a historical prepublication candidate. verification/v0.9c-prerelease.json supplements it with the current release approval and tool provenance. See RIGHTS.md for rights and permissions."
+    ]
+  },
+  "gba-narikiri2-kor-v0-9b": {
+    "title": "FFR BETA3 input",
+    "summary": "Moved to FFR BETA3 (071102) and ported the Korean text and display fixes from v0.9a.",
+    "changes": [
+      "Individually compared 8,037 dialogue and description entries and 1,227 short-name fields against the Japanese text.",
+      "Incorporated two dialogue changes from BETA3 and made further corrections to 285 sentences and 16 short-name fields.",
+      "Restored the costume trade instruction pointer table. Preserved BETA3's existing EEPROM save code and the original font and audio regions.",
+      "mGBA tests covered new games, an existing 8 KiB save, suspend saves, the battle information panel and list displays. Hardware, extended full-game play and link trades remain unverified."
+    ]
+  },
+  "gba-narikiri2-kor-v0-9a": {
+    "title": "Dialogue and enemy information",
+    "summary": "Combined save recovery, Dalmoori fonts, dialogue corrections and enemy information window fixes for FFR BETA2 inputs.",
+    "changes": [
+      "Compared 8,038 unique strings individually and corrected 5,186. Standardized the names of major characters and jobs.",
+      "Fixed the corrupted enemy information window for Spectacles and Inspect Eye, and clipped text in nine item descriptions.",
+      "Verified 102 automated tests, reproducibility from a separate checkout and save, name, suspend/resume and return-to-battle functions in the final ROM.",
+      "Normal unlock progression, all branches, an extended full playthrough and final hardware testing remained criteria for v1.0."
+    ]
+  },
+  "gba-narikiri2-kor-v0-9": {
+    "title": "Combined FFR patch",
+    "summary": "First public test release integrating save recovery, Dalmoori fonts and name, menu and battle display fixes for FFR BETA2 inputs.",
+    "changes": [
+      "Applied the default names Julio and Caro and the supplied character and costume names to lists, detail views, selection screens and dialogue.",
+      "Fixed the yellow menu background display, a freeze when battle names were clipped and text overwriting after spells.",
+      "Passed all 146 development checks and 88 focused checks in the integrated repository. Verified the save and battle flows in mGBA.",
+      "Physical hardware, extended progression, all dynamic branches and a full review of existing Korean dialogue were still outstanding."
+    ]
+  },
+  "gba-narikiri2-kor-v0-5": {
+    "title": "BETA2 save recovery archive",
+    "summary": "Source-only historical tool that restored 79 save-related bytes in the original K_FFR translation. Distribution has ended; the tag and history remain available.",
+    "changes": [
+      "Released a Python tool that checks input size and SHA-256, verifies the output hash and prevents overwriting existing files.",
+      "Restored only the 79 save-related bytes to the original EEPROM path, keeping the existing translation, fonts and ROM size.",
+      "The release contains no ROM, save, translation text, font, game code bytes, BPS or IPS files.",
+      "FFR BETA3 already has the EEPROM save code. Do not apply this recovery tool on top of v0.9b."
+    ]
+  },
+  "gba-narikiri3-kor-v1-3b": {
+    "title": "Spacing, line breaks and lists",
+    "summary": "A cumulative patch for the Japanese original producing a 16 MiB file. Improves spacing, line breaks and list tile rendering.",
+    "changes": [
+      "This cumulative 16 MiB patch applies directly to the Japanese original. It improves spacing and line breaks in descriptions and dialogue, and handles list tiles more reliably.",
+      "Apply once to an unmodified Japanese original. Work with backed-up copies of your ROM and save.",
+      "Hardware, every story branch and extended end-to-end play have not been fully tested. See the public release for the exact test scope and limitations.",
+      "Improved list tile handling, fallback rendering when tile slots run out, and cursor behavior.",
+      "The release records a first save and a load in a separate process in mGBA and VBA-Next. The final build was not tested on physical hardware."
+    ]
+  },
+  "gba-narikiri3-kor-v1-3a": {
+    "title": "Dialogue spacing and menu graphics",
+    "summary": "A 16 MiB prerelease with half-width spacing, wrapping and menu graphic fixes. Some list transitions still differ in timing.",
+    "changes": [
+      "This 16 MiB pre-release improves half-width spacing, line breaks and menu graphics. Some list transitions still have timing differences.",
+      "Apply once to an unmodified Japanese original. Work with backed-up copies of your ROM and save.",
+      "Hardware, every story branch and extended end-to-end play have not been fully tested. See the public release for the exact test scope and limitations."
+    ]
+  },
+  "gba-narikiri3-kor-webpatch-verification-20261021": {
+    "title": "Browser patch and download verification",
+    "summary": "Verified v1.3 on the Japanese original. The downloaded result matched the expected 16,777,216 bytes and SHA-256. No new patch was released.",
+    "changes": [
+      "After matching the Japanese original's size and SHA-256, selected it in the public web patcher, applied the patch and saved the result.",
+      "Saved file: 16,777,216 bytes. SHA-256: d1d27b49dfeb6bbacb77b2112664efbb679f7f30a89f2cd17a1037d64fef1c4b",
+      "The download event did not provide the path. The saved file was identified by its new filename and timestamp and checked directly on disk with Python hashlib.",
+      "This check did not cover booting, gameplay, save compatibility, physical hardware or another PC. The scope and limitations of earlier tests still apply."
+    ]
+  },
+  "gba-narikiri3-kor-v1-3": {
+    "title": "Map lists and screen assets",
+    "summary": "Xagros revised dialogue, terminology and screen assets from the earlier Korean translation 1.1. This cumulative BPS patch produces a 16 MiB file from the Japanese original.",
+    "changes": [
+      "16 MiB cumulative BPS for the Japanese B3TJ original.",
+      "Improved the map list's dedicated 20-tile allocation, position table and links to area names.",
+      "Improved readability of field and system buttons and skill headings.",
+      "The public v1.3 record shows that a clean source build and the cumulative BPS produced the same 16 MiB size and final hash.",
+      "PC tests of the exact candidate recorded a first save and a cold load in a separate run.",
+      "The user reported no further issues after review and approved publication. The device, loader and individual test results for that response are UNKNOWN.",
+      "v1.3 does not guarantee a complete normal playthrough, coverage of every branch or error-free operation on every device. Earlier hardware reports do not directly verify this candidate."
+    ]
+  },
+  "narikiri3-v1-2": {
+    "title": "Cumulative Korean patch for B3TJ",
+    "summary": "Builds on Korean translation 1.1 with revisions to dialogue, locations, names and encyclopedia entries for the original B3TJ ROM.",
+    "changes": [
+      "Compared with v1.1a, dialogue changed at 972 locations: 960 new locations and 12 revised again. The cumulative review records 1,363 correction groups across 1,385 locations.",
+      "The final terminology review compared 250 possible discrepancies with the original text and revised 19 records. These are a subset of the 972 locations.",
+      "mGBA and VBA-Next tests covered a new game's first save, reloading in a separate run, menus, item descriptions and the path to the first battle. The title and credits screens were checked in mGBA.",
+      "A user reported reaching the credits from an existing save on an OLD 2DS with DSPico and GBARunner3. The GBARunner3 version is unknown.",
+      "A full normal playthrough, every revised scene and branch, and every hardware combination remain unverified."
+    ]
+  },
+  "narikiri3-v1-1a": {
+    "title": "Dialogue review prerelease",
+    "summary": "Compared 5,208 dialogue entries and revised 425 locations in a cumulative patch based on Korean translation 1.1 for the Japanese original.",
+    "changes": [
+      "Checked 5,208 identified dialogue locations and 4,788 unique sentence pairs against the Japanese original.",
+      "Applied 403 groups of corrections for mistranslations, omissions, typos and inconsistent names to 425 dialogue locations.",
+      "Restored seven missing wait commands and 14 name-substitution calls.",
+      "Included the small Korean font, character name cards, menus, item descriptions and the supplied logo.",
+      "Checked saving, loading and a limited set of screen paths in mGBA and VBA-Next. A full playthrough and independent review are still pending."
+    ]
+  },
+  "gbarunner3-custom-v0-2-0": {
+    "title": "128 KiB flash saves for Seaglass and Lazarus",
+    "summary": "Emulates FLASH1M_V102 and V103 save chips. Emerald Seaglass v3.0 and Pokémon Lazarus v2.0 can read and write 128 KiB .sav files with their original drivers. Save-and-restart behavior and RTC accuracy still need verification on physical 2DS hardware.",
+    "changes": [
+      "Fixed start menu input and DS clock reads in Seaglass.",
+      "On a Nintendo 2DS, Seaglass reached the title screen, town, battles and the save menu.",
+      "In DS mode on a modified melonDS build, both games saved, quit, restarted and restored progress via Continue.",
+      "Seaglass may initialize the cartridge clock at midnight when registering a new game. Save persistence after restart and RTC accuracy in both games still need testing on physical 2DS hardware."
+    ]
+  },
+  "gbarunner3-custom-v0-1-7": {
+    "title": "Pokémon Lazarus v2.0 boot compatibility",
+    "summary": "Recognizes the recompiled FLASH1M V103 save driver, allowing Lazarus v2.0 to reach the title screen and early gameplay.",
+    "changes": [
+      "Recognizes eight functions in the recompiled FLASH1M V103 driver and connects them to the existing save file.",
+      "A physical Nintendo 2DS booted the game, ran early gameplay, saved in-game and recognized the save on the Continue screen. Progress after Continue, RTC accuracy and persistence, and physical DSi operation remain unverified.",
+      "Retains the v0.1.6 RTC file format. Back up your .sav files, RTC files and previous executable before updating."
+    ]
+  },
+  "gbarunner3-custom-v0-1-6": {
+    "title": "RTC save and restart fixes",
+    "summary": "Corrects second and year transitions and restores sub-second elapsed time after restarting.",
+    "changes": []
+  },
+  "gbarunner3-custom-v0-1-5": {
+    "title": "RTC time handling and migration",
+    "summary": "Adds BCD clock handling, explicit RTC migration that preserves existing files and a custom launcher banner.",
+    "changes": [
+      "Integrates RTC BCD handling, legacy RTC compatibility and ARM946 startup code from PR #16, plus banner and package checks from PR #23.",
+      "A user reported successful play and saves on 3DS with DSpico and a correct time update after restarting Emerald. The release uses the same executable data as that candidate, with a different banner.",
+      "Back up .sav files, all .g3rtc* files and settings, and read RTC-COMPATIBILITY.md. The migration tool defaults to inspection mode and cannot recover previously lost time.",
+      "The new banner, other devices, SD removal, power loss and failed RTC migrations still need hardware testing."
+    ]
+  },
+  "gbarunner3-custom-v0-1-4": {
+    "title": "Save error handling",
+    "summary": "Promotes RC3 storage-error and signature-boundary fixes and adds a stop screen when saving fails.",
+    "changes": [
+      "Checks save initialization, seek/read/write/sync results and transfer lengths. Stops with SAVE ERROR on failure.",
+      "Blocks further save and RTC writes after an error. Previously lost data cannot be recovered automatically.",
+      "Includes the normal NDS executable and 304 game configurations. The 308 files in the published ZIP were verified against their hashes.",
+      "RC3 worked on hardware according to a user report. The new error screen, physical SD failure and resilience to power loss have not been tested on hardware.",
+      "The official release notes also cover RC1 patch address checks, RC2 diagnostics and RC3 save errors."
+    ]
+  },
+  "gbarunner3-custom-v0-1-3-rc3": {
+    "title": "Save verification candidate",
+    "summary": "Retired candidate for testing storage errors and save signatures across logical 4 KiB boundaries. The corresponding stable release was custom-v0.1.3.",
+    "changes": [
+      "Propagates ARM7 storage results to ARM9 diskio/FatFs and the ROM cache. Stops failed ROM fetches before their data can be used.",
+      "Improves detection of 4-byte-aligned save signatures across logical 4 KiB boundaries between noncontiguous physical cache slots.",
+      "Hashes of the published ZIP, NDS, 304 configurations and manifest match the release record.",
+      "Automated storage, FatFs, transport, save-search and regression checks passed. Physical SD faults, removal, power loss and hardware save recovery remain unverified.",
+      "Back up your saves and settings and test a copy under a different filename from the stable release."
+    ]
+  },
+  "gbarunner3-custom-v0-1-3": {
+    "title": "Stable configuration update",
+    "summary": "Promotes RC1 configuration validation. A user reported that restoring default settings cleared a display problem.",
+    "changes": [
+      "Includes the normal executable and 304 existing game configurations. The RC2 diagnostic executable is excluded.",
+      "Verified JSON addresses, linked IRQ C calls and reproducible builds.",
+      "Clarified that enableCenterAndMask=false does not stop capture.",
+      "No specific capture or IRQ fix, or compatibility across all games and hardware, is guaranteed."
+    ]
+  },
+  "gbarunner3-custom-v0-1-3-rc2": {
+    "title": "Configuration diagnostics",
+    "summary": "Retired diagnostic build with boot configuration logs and binary audit data. Superseded by stable v0.1.3.",
+    "changes": [
+      "Provides the same normal binary as RC1 plus a separate configuration diagnostic binary.",
+      "This version does not fix flicker. The description of the capture on/off comparison was subsequently corrected."
+    ]
+  },
+  "gbarunner3-custom-v0-1-3-rc1": {
+    "title": "Configuration and build checks",
+    "summary": "Retired hardware-test candidate with strict JSON patch address validation and reproducible build and distribution checks.",
+    "changes": [
+      "Rejects signs, whitespace, overflow, partial parsing, nonstrings and embedded NULs. Rejects an invalid address array as a whole.",
+      "Expanded linked JIT, address and cache regression checks and release upload safeguards.",
+      "Verified reproducible builds with the pinned toolchain at -j1, -j2 and -j4.",
+      "No new game compatibility, save protocol fixes or completed hardware tests were claimed."
+    ]
+  },
+  "gbarunner3-custom-v0-1-2": {
+    "title": "High-ROM fix",
+    "summary": "Fixes Thumb instruction selection in mapped high ROM and consistency between the JIT and SD cache.",
+    "changes": [
+      "Preserves guest Thumb state on undefined instructions in mapped high-ROM blocks and selects the correct halfword of the instruction-cache word.",
+      "Reads JIT helper bits from the loaded SD-cache backing block and records dynamic Thumb patches there.",
+      "Unmaps the hicode MPU region before invalidating the entire ARM9 instruction cache.",
+      "Kingdom Hearts: Chain of Memories [B8CJ][K] reached Main Menu, New Game and Save Slot on Nintendo 3DS with DSpico. Later gameplay and other game/device combinations need further testing."
+    ]
+  },
+  "gbarunner3-custom-v0-1-1": {
+    "title": "Per-game RTC state",
+    "summary": "Adds per-game RTC save and restore to the RC1 save paths and the RC5 high-ROM fixes.",
+    "changes": [
+      "Improved RTC sidecar save and restore handling.",
+      "Automated ARM7, ARM9, core, app and GoogleTest builds passed."
+    ]
+  },
+  "gbarunner3-custom-v0-1-0-rc5": {
+    "title": "Early gameplay tests",
+    "summary": "Retired candidate. Seven Korean-patched games booted and reached early gameplay on 3DS and DSpico.",
+    "changes": [
+      "Fixed the rc4 white-screen regression by enabling the high-address code cache mapping path.",
+      "Improved ARM PC+8 and high-ROM JIT/MPU paths while retaining the rc1 RTC/GPIO and UTF-8 save paths.",
+      "Seven specified Korean-patched games booted and ran on 3DS with DSpico. Full playthroughs and exhaustive save and RTC scenarios were outside these tests."
+    ]
+  },
+  "gbarunner3-custom-v0-1-0-rc1": {
+    "title": "32 MiB ROM and RTC candidate",
+    "summary": "Retired test build for 32 MiB ROM hacks and RTC/GPIO support.",
+    "changes": [
+      "Integrated upstream rom-gpio RTC support and improved cleanup of stale JIT metadata.",
+      "Preserved Pico Launcher ROM arguments, UTF-8 save paths and creation of new saves filled with 0xFF.",
+      "Automated builds passed. Physical 3DS and RTC persistence tests were still pending at the time."
+    ]
+  },
+  "nitroswan-v0-7-7-custom-r11": {
+    "title": "Cartridge RTC and calendar",
+    "summary": "Corrects minute interrupts, month boundaries, leap years and conversion between 12- and 24-hour time.",
+    "changes": []
+  },
+  "nitroswan-v0-7-7-custom-r10": {
+    "title": "Character frames, palettes and ROM switching",
+    "summary": "Improves frame and tile alignment, 2bpp palettes and switching between ROMs.",
+    "changes": [
+      "Prepares OAM and tiles together for the frame being displayed and stops HBlank DMA before switching ROMs.",
+      "Fixed a Sphinx 2bpp OBJ addressing error and preserved monochrome and color palettes and the per-frame background raster state.",
+      "Recorded 60 linked-ARM cases each for DS and DSi, 80 Python checks, and host C, build, and NDS structure checks.",
+      "User hardware testing covered specific scenes in the preceding test build with the same runtime. The final file named r10 was not retested separately on hardware.",
+      "A call-alignment issue remains in the debug Step Frame function. Avoid using it until the issue is addressed."
+    ]
+  },
+  "nitroswan-v0-7-7-custom-r9": {
+    "title": "Frame updates and initial menu input",
+    "summary": "Hardware retest candidate for OAM, palette, completed-frame display and early menu input. The recommended stable release at the time was r8.",
+    "changes": [
+      "Fixed an ARM/DMA error that overwrote the completed OAM address with a scroll value and a VBlank boundary that overwrote the next frame's OBJ palette work buffer.",
+      "Retains the BG palette on updates with no new WS frame and improves menu input refresh during initial ROM selection and reset.",
+      "Uses the completed frame's colors for gamma and contrast conversion. New diagnostics distinguish actual OAM addresses from missing log data.",
+      "Recorded 80 Python checks, host C vectors, DS and DSi builds, and linked ARM, synthetic ARM, and NDS structure checks.",
+      "melonDS smoke testing covered boot and file browsing. Battle scene comparisons, audio and save round trips, and DSpico hardware were not tested. The release does not establish a complete fix for ghosting in One Piece or Digimon."
+    ]
+  },
+  "nitroswan-v0-7-7-custom-r8": {
+    "title": "Renderer and frame safety",
+    "summary": "Strengthens the renderer callback ABI and completed-frame handling on reset, ROM changes and save-state restore.",
+    "changes": [
+      "Improved AAPCS stack alignment and register preservation in assembly-to-C callbacks for palettes, video registers, frame completion, restore, and VBlank.",
+      "Pauses renderer publication during reset, ROM changes, and save-state restoration, and republishes only fully restored generations.",
+      "Groups OAM, OBJ tiles and palette, the BG bank, and palette raster state for a completed WS frame in one triple-buffered descriptor.",
+      "Copies the 16 KB of OBJ data only for dirty generations and tracks seeding and publication separately.",
+      "Recorded 76 Python regression checks, host C RTC and DSpico cache checks, DS and DSi builds, and ABI and NDS structure verification.",
+      "The character motion fix is incomplete. The r8 melonDS scene matrix and DSpico hardware tests for gameplay, audio, input, saves, and frame pacing were still pending."
+    ]
+  },
+  "nitroswan-v0-7-7-custom-r7": {
+    "title": "WonderSwan Color palettes and backgrounds",
+    "summary": "Removes per-game whitelist dependence and refines completed background and object updates.",
+    "changes": [
+      "Handles WSC palettes and backdrops through the actual color hardware write path without an allowlist of game names or checksums.",
+      "Publishes completed BG character tiles at VBlank and removes the experimental triple-buffered tilemap that caused full-screen corruption.",
+      "Stages 4bpp character tiles in two 16 KB RAM snapshots and copies only completed generations to OBJ VRAM. Unchanged generations skip the copy and buffer swap.",
+      "Recorded 48 Python regression checks, localization and font coverage, DS and DSi builds, and verification of NDS headers and embedded banners.",
+      "User testing on DSpico found much less corruption during character motion, though some remained. Testing did not cover every game or scene."
+    ]
+  },
+  "nitroswan-v0-7-7-custom-r6": {
+    "title": "One Piece ROM compatibility",
+    "summary": "Refines shared compatibility handling for One Piece variants and updates palette changes.",
+    "changes": [
+      "Routes the original Japanese One Piece ROM and its Korean-patched counterpart through the same compatibility path.",
+      "Improved palette change event handling and retained the previous OBJ buffering improvements."
+    ]
+  },
+  "nitroswan-v0-7-7-custom-r5": {
+    "title": "Battle skies and Mahjong timing",
+    "summary": "Adjusts the sky in One Piece battles and timing in Mahjong.",
+    "changes": [
+      "Reproduces the sky colors in One Piece battles with bounded scanline BG palette events.",
+      "Retained the r4 double buffering for 4bpp OBJ and implemented cartridge ROM opcode fetch wait states for Mahjong Touryuumon.",
+      "The original Japanese ROM was tested on hardware. Modified ROMs with different checksums did not qualify for the fix in this version."
+    ]
+  },
+  "nitroswan-v0-7-7-custom-r4": {
+    "title": "Object buffering and palettes",
+    "summary": "Adds double buffering for 4bpp objects and palette replay.",
+    "changes": [
+      "Fixed the incorrect sky palette in One Piece battles.",
+      "Added double buffering for 4bpp OBJ and OAM synchronization to reduce character tile corruption during rapid motion.",
+      "User battle tests passed in melonDS. Display timing still needed to be rechecked on physical hardware at the time."
+    ]
+  },
+  "nitroswan-v0-7-7-custom-r3": {
+    "title": "DSpico ROM bank cache",
+    "summary": "Adds a fixed ROM bank cache for DSpico.",
+    "changes": [
+      "Added a DSpico-only 64 KiB fixed ROM bank cache and fixed slots for 15 visible segments.",
+      "Invalidates the cache when applying IPS patches and reflects flash writes and sector erases in the RAM copy of the ROM.",
+      "Automated checks and builds passed. Long-running hardware tests of the new DSpico cache path remained pending."
+    ]
+  },
+  "nitroswan-v0-7-7-custom-r2": {
+    "title": "DSpico stability",
+    "summary": "Stabilizes 60 Hz operation, saving and multilingual support on DSpico.",
+    "changes": [
+      "Added a 134 MHz DSi mode and a stable 60 Hz path for DSpico. Fixed a freeze when launching directly from Pico Launcher.",
+      "Improved NVRAM autosave and reload, native save format and raw .sav compatibility, and initialization of the RTC, 16 KiB RAM, and Karnak.",
+      "Integrated English, Japanese, and Korean UI, UTF-8 and CP949 filenames, CJK fonts, and cheats. Core workflows were tested on a 3DS with DSpico."
+    ]
+  },
+  "nitroswan-v0-7-7-custom": {
+    "title": "Multilingual custom release",
+    "summary": "Custom release with multilingual support for DSpico and DSi.",
+    "changes": [
+      "Integrated 134 MHz DSi and 60 Hz DSpico profiles with English, Japanese, and Korean UI.",
+      "Added UTF-8 and CP949 filenames, CJK fonts, per-game RAM cheats restricted to safe ranges, and a dynamic tile cache.",
+      "Recorded DS and DSi builds, automated checks, and a Nintendo 3DS hardware test of the final DSi/DSpico file."
+    ]
+  },
+  "nitroswan-v0-7-7": {
+    "title": "First unofficial build",
+    "summary": "Initial unofficial build from upstream source.",
+    "changes": [
+      "Built the upstream NitroSwan 0.7.7 sources and supplied a combined DS/DSi build and a DSi-only build.",
+      "In melonDS DSi mode, verified boot, file access, game launch, and 60 seconds of gameplay.",
+      "Physical DSi hardware was unavailable at the time, so behavior with different launchers and SD drivers remained untested."
+    ]
+  }
+}

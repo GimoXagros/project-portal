@@ -1,20 +1,28 @@
-export const typeLabels = {
-  all: '전체',
-  'korean-patch': '한국어 패치',
-  emulator: '에뮬레이터',
-  port: '포팅',
-  tool: '도구',
-  translation: '번역',
-  utility: '호환 계층',
-  other: '기타',
+const typeLabels = {
+  all: ['전체', 'All'],
+  'korean-patch': ['한국어 패치', 'Korean patches'],
+  emulator: ['에뮬레이터', 'Emulators'],
+  port: ['포팅', 'Ports'],
+  tool: ['도구', 'Tools'],
+  translation: ['번역', 'Translations'],
+  utility: ['호환 계층', 'Compatibility layers'],
+  other: ['기타', 'Other'],
 }
 
-export const statusLabels = {
-  released: '정식 배포',
-  beta: '베타',
-  'work-in-progress': '개발 중',
-  archived: '보관됨',
-  planned: '준비 중',
+const statusLabels = {
+  released: ['정식 배포', 'Released'],
+  beta: ['베타', 'Beta'],
+  'work-in-progress': ['개발 중', 'In development'],
+  archived: ['보관됨', 'Archived'],
+  planned: ['준비 중', 'Planned'],
+}
+
+export function getTypeLabel(type, t) {
+  return t(...(Object.hasOwn(typeLabels, type) ? typeLabels[type] : typeLabels.other))
+}
+
+export function getStatusLabel(status, t) {
+  return Object.hasOwn(statusLabels, status) ? t(...statusLabels[status]) : status
 }
 
 export const filterTypes = ['all', 'korean-patch', 'emulator', 'port', 'tool', 'utility', 'other']

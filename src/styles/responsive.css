@@ -173,3 +173,8 @@
 .screenshot-grid-compact button img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: var(--paper); }
 .screenshot-caption { display: block; padding: 10px; color: var(--ink); font-weight: 700; }
 @media (max-width: 520px) { .screenshot-grid.screenshot-grid-compact { grid-template-columns: 1fr; } }
+
+@media (max-width: 520px) {
+  .topbar .brand { min-width: 0; margin-right: 4px; }
+  .topbar .brand img, .header-actions { flex-shrink: 0; }
+}
