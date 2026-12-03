@@ -176,5 +176,87 @@
 })();
 
 </script>
+<script id="journal-language">
+(() => {
+  const theme = document.querySelector('#theme-toggle')
+  if (!theme) return
+  const pairs = [{ ko: '/52', en: '/53' }]
+  const path = location.pathname.replace(/\/$/, '')
+  const pair = pairs.find(item => Object.values(item).includes(path))
+  const articleLang = pair?.en === path ? 'en' : 'ko'
+  const key = 'gx-blog-language'
+  let saved
+  try { saved = localStorage.getItem(key) } catch {}
+  const preferred = navigator.languages.map(tag => tag.split('-')[0]).find(tag => ['en','ko'].includes(tag))
+  const language = pair ? articleLang : (['en','ko'].includes(saved) ? saved : preferred || 'ko')
+  document.documentElement.lang = language
+  const select = document.createElement('select')
+  select.setAttribute('aria-label', '언어 / Language')
+  select.style.cssText = 'font:inherit;font-size:.85rem;color:inherit;background:var(--paper);border:1px solid currentColor;border-radius:.5rem;padding:.3rem;max-width:6rem'
+  select.add(new Option('한국어','ko'))
+  select.add(new Option('English','en'))
+  select.value = language
+  theme.before(select)
+  select.onchange = () => {
+    const next = select.value
+    try { localStorage.setItem(key,next) } catch {}
+    if (pair) location.assign(pair[next])
+    else {
+      // The query also carries the choice when local storage is unavailable.
+      const url = new URL(location.href)
+      url.searchParams.set('lang',next)
+      location.assign(url)
+    }
+  }
+  const query = new URLSearchParams(location.search).get('lang')
+  const active = !pair && ['en','ko'].includes(query) ? query : language
+  select.value = active
+  document.documentElement.lang = active
+  if (active !== 'en') return
+  const words = {
+    '본문 바로가기':'Skip to content','주요 메뉴':'Main navigation','개발 기록':'Development notes','콘텐츠 제작 기록':'Creative journal','이용 안내':'Guides','프로젝트 안내':'Project guides','설치·사용 가이드':'Setup and usage','글 찾기':'Find articles','처음 오셨나요? 주제별 읽기':'Start here: browse by topic','전체 글':'All posts','블로그 글 검색':'Search the blog','예: 저장 검증, 프롬프트':'Search topics or titles','검색':'Search',
+    '소담의 작업 노트':"Sodam’s notebook",'레트로 게임과':'Retro games and','AI 제작 기록':'AI creations','한국어 패치와 개발 도구, 소담의 AI 이미지 제작 과정을 모았습니다. 사용 방법부터 수정 과정과 확인한 한계까지, 필요한 주제에서 읽어 보세요.':'Explore Korean game patches, development tools and Sodam’s AI artwork. Read how each project took shape, what changed and what still needs testing.',
+    '주제별로 읽기':'Browse by topic','♡ 소담이 이모티콘으로 응원하기':'♡ Support Sodam with stickers','전체 글 보기':'Browse all posts','무엇을 해보고 싶으세요?':'What would you like to explore?',
+    '한국어 패치와 개발':'Game patches and development','패치를 적용하는 방법부터 글자·저장·화면 문제를 추적한 과정까지.':'Learn how to apply a patch and trace text, save and display issues.','웹 패처 사용법 읽기':'Using the web patcher','나리키리 던전2 v1.1a 수정 기록':'Narikiri Dungeon 2 v1.1a patch notes','검증 결과를 읽는 기준':'How to read test results',
+    'AI 도구와 작업 방식':'AI tools and workflows','설치는 끝났는데 실행이 막힌다면, 경로와 의존성부터 확인해 보세요.':'Troubleshoot paths and dependencies when an installed tool fails to run.','설치 후 실행 문제 살펴보기':'Troubleshooting after installation','작업에 맞게 스킬 나누기':'Choosing skills for each task','윤문 도구의 보존 검사와 한계':'What editing checks can verify',
+    '소담의 AI 이미지 제작':'Sodam’s AI art','얼굴과 표정, 의상과 장면을 다듬은 과정을 예시와 프롬프트로.':'See the examples and prompts behind faces, expressions, outfits and scenes.','창가 사진을 다듬은 과정':'Refining a window portrait','루미 프롬프트 3종 보기':'Three Lumi prompts','2D 소담 가을 룩북 보기':'Sodam’s illustrated autumn lookbook',
+    '블로그 글':'Journal posts','작업 기록':'Journal','최근 작업 기록':'Recent posts','개발 과정과 AI 이미지·룩북·가상 여행 제작 기록을 이어서 읽어 보세요.':'Read the latest development notes, AI art experiments, lookbooks and virtual travel journals.','전체 글 보기 →':'All posts →','글 읽기':'Read post','이어서 읽기':'Keep reading','관심 있는 주제에서 다음 기록을 찾아보세요.':'Find another post on a topic that interests you.','다음 읽을거리':'Related reading','자료실 이용 안내':'Archive guide','댓글':'Comments','태그 모아보기':'Browse tags','방명록':'Guestbook','← 이전':'← Previous','다음 →':'Next →','글 목록 페이지':'Post navigation',
+    '만드는 과정까지 함께 남깁니다.':'Behind the projects','이 블로그는 GimoXagros의 개발 기록과 소담의 AI 콘텐츠 제작 과정을 정리합니다. 원본 제작자·번역자와 후속 작업을 구분하며, 프로젝트별 Credits와 라이선스는 포털 및 저장소에서 확인할 수 있습니다. 원본 게임 ROM·BIOS·펌웨어는 제공하지 않습니다.':'This journal documents development by GimoXagros and creative work by Sodam. See the portal and repositories for original authors, translators, subsequent contributions and licenses. Original game ROMs, BIOS files and firmware are not distributed here.',
+    '하단 메뉴':'Footer navigation','레트로 게임과 AI 제작, 만드는 과정의 기록.':'A journal of retro game development and AI art.','프로젝트 포털 ↗':'Project portal ↗','소담이 이모티콘으로 응원하기':'Support Sodam with stickers','개인정보처리방침':'Privacy policy','관리':'Manage','이 글에서 찾기':'On this page','본문 목차':'Table of contents','아직 이 목록에 공개된 글이 없습니다.':'There are no published posts here yet.','보호된 글입니다.':'This post is password protected.','글 비밀번호':'Post password','확인':'Submit'
+  }
+  const root = document.body
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  while (walker.nextNode()) {
+    const node = walker.currentNode
+    if (!node.parentElement || node.parentElement.closest('script,style,textarea,select,.article-body,.comments,.post-summary h2,.post-summary p,.post-detail h1')) continue
+    const value = node.textContent.trim()
+    const translated = words[value] || (/^[\d,]+개의 글$/.test(value) ? value.replace('개의 글',' posts') : null)
+    if (translated) node.textContent = node.textContent.replace(value,translated)
+  }
+  document.querySelectorAll('[aria-label],[placeholder]').forEach(el => {
+    for (const attr of ['aria-label','placeholder']) {
+      const translated = words[el.getAttribute(attr)]
+      if (translated) el.setAttribute(attr,translated)
+    }
+  })
+  function themeLabel() { theme.setAttribute('aria-label',document.documentElement.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme') }
+  themeLabel()
+  theme.addEventListener('click',themeLabel)
+  const article = document.querySelector('.post-detail .article-body')
+  if (article) {
+    article.lang = articleLang
+    if (!pair) {
+      const note = document.createElement('p')
+      note.className = 'post-meta'
+      note.textContent = 'This post is available in Korean only.'
+      article.before(note)
+    }
+  }
+  document.querySelectorAll('.post-summary a').forEach(link => {
+    const target = pairs.find(item => item.ko === link.pathname)
+    if (target) link.href = target.en
+  })
+})()
+</script>
 </body>
 </html>
