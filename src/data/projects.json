@@ -1533,19 +1533,29 @@
     },
     "screenshots": [
       {
-        "src": "assets/projects/gba-narikiri3-kor/gallery/character-selection.png",
-        "label": "캐릭터 선택",
-        "alt": "나리키리 던전 3 한글화 개발판 · 캐릭터 선택"
+        "src": "assets/projects/gba-narikiri3-kor/play/forest-battle.png",
+        "alt": "숲속에서 슬라임을 공격하는 로이드 일행",
+        "label": "숲속에서 슬라임을 공격하는 로이드 일행"
+      },
+      {
+        "src": "assets/projects/gba-narikiri3-kor/play/brown-event.png",
+        "alt": "초고대 문명의 유산을 소개하는 브라운 박사",
+        "label": "초고대 문명의 유산을 소개하는 브라운 박사"
+      },
+      {
+        "src": "assets/projects/gba-narikiri3-kor/play/village-map.png",
+        "alt": "미나클 마을 지도와 이동 경로",
+        "label": "미나클 마을 지도와 이동 경로"
+      },
+      {
+        "src": "assets/projects/gba-narikiri3-kor/play/mission-turn.png",
+        "alt": "숲에서 다섯 번째 턴을 맞은 일행",
+        "label": "숲에서 다섯 번째 턴을 맞은 일행"
       },
       {
         "src": "assets/projects/gba-narikiri3-kor/gallery/costume-list.png",
         "label": "의상 목록",
         "alt": "나리키리 던전 3 한글화 개발판 · 의상 목록"
-      },
-      {
-        "src": "assets/projects/gba-narikiri3-kor/gallery/change-confirmation.png",
-        "label": "의상 변경 확인",
-        "alt": "나리키리 던전 3 한글화 개발판 · 의상 변경 확인"
       }
     ],
     "features": [
@@ -1746,6 +1756,10 @@
           }
         }
       ]
+    },
+    "video": {
+      "src": "assets/projects/gba-narikiri3-kor/play/opening-event.mp4",
+      "caption": "v1.3b · 브라운 박사가 두 주인공에게 장치를 소개하는 오프닝 이벤트 (mGBA 녹화, 무음)"
     }
   },
   {
