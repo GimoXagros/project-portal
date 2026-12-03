@@ -375,5 +375,7 @@
   "길몬과 파닥몬의 대전 소개": "Guilmon and Patamon before the match",
   "달리는 열차 위에서 맞붙은 길몬과 파닥몬": "Guilmon and Patamon clash on the moving train",
   "도심으로 들어선 열차 위에서 점프하는 길몬": "Guilmon jumps as the train reaches the city",
-  "v1.0.4 · 달리는 열차 위 길몬 대 파닥몬 (mGBA 녹화, 게임 소리 포함)": "v1.0.4 · Guilmon vs. Patamon on the moving train (mGBA recording with game audio)"
+  "v1.0.4 · 달리는 열차 위 길몬 대 파닥몬 (mGBA 녹화, 게임 소리 포함)": "v1.0.4 · Guilmon vs. Patamon on the moving train (mGBA recording with game audio)",
+  "RTC 상태 레지스터 쓰기 수정": "RTC status register writes",
+  "전원 손실 플래그와 쓰기 가능한 비트를 바로잡았습니다. DS와 DSi 빌드별로 512개 사례를 검사했으며 실기 확인은 남아 있습니다.": "Corrects power-loss flag handling and writable bits. Each of the DS and DSi builds was checked against 512 cases. Hardware testing is still pending."
 }
