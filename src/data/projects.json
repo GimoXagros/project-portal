@@ -2117,6 +2117,16 @@
     },
     "screenshots": [
       {
+        "src": "assets/projects/gba-dbs1.5-porting/play/opening.png",
+        "alt": "오프닝에서 마주 보는 두 디지몬",
+        "label": "오프닝에서 마주 보는 두 디지몬"
+      },
+      {
+        "src": "assets/projects/gba-dbs1.5-porting/play/waterfall.png",
+        "alt": "폭포 양쪽 발판에서 시작하는 대전",
+        "label": "폭포 양쪽 발판에서 시작하는 대전"
+      },
+      {
         "src": "assets/projects/gba-dbs1.5-porting/patamon-gatomon.png",
         "alt": "파닥몬과 가트몬의 대전 준비 화면",
         "label": "대전 준비"
@@ -2135,6 +2145,11 @@
         "src": "assets/projects/gba-dbs1.5-porting/digimon-shoot.png",
         "alt": "디지몬 슈트의 파란 경기장",
         "label": "디지몬 슈트"
+      },
+      {
+        "src": "assets/projects/gba-dbs1.5-porting/play/d-ark-wait.png",
+        "alt": "테리어몬의 D-ARK 연결 대기 화면 (v1.0.3)",
+        "label": "테리어몬의 D-ARK 연결 대기 화면 (v1.0.3)"
       },
       {
         "src": "assets/projects/gba-dbs1.5-porting/d-ark-dproject-results.png",
