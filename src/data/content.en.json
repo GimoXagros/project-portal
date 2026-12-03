@@ -216,7 +216,6 @@
   "계획 수립, 웹 개발, 한국어 윤문, 미디어 처리와 게임 역공학에 사용하는 독립 스킬 77개를 관리합니다. 공식 플러그인 5개와 GSD 생성 스킬 72개는 별도 설치 체계로 관리하며, 실행 도구 설치와 백업·해시 검증을 지원합니다.": "Manages 77 standalone skills for planning, web development, Korean editing, media processing and game reverse engineering. Five official plugins and 72 generated GSD skills use separate installation flows. Includes runtime setup, backups and hash verification.",
   "AI Work Skills 소스·설치 도구 ZIP": "AI Work Skills source and installation tools ZIP",
   "AI Work Skills 로고": "AI Work Skills logo",
-  "Claude-Mem 16.1.2, HyperFrames 0.9.88, humanize-korean 2.4.8, Graphify 0.9.118 지원": "Supports Claude-Mem 16.1.2, HyperFrames 0.9.88, humanize-korean 2.4.8 and Graphify 0.9.118.",
   "스킬 목록 예산 10000 설정, Chrome DevTools MCP 1.12.0 고정 설치와 새 CLI 페이지·스냅샷 검사 안내": "Sets the skill list budget to 10000, pins Chrome DevTools MCP 1.12.0 and documents CLI page and snapshot checks.",
   "ECC 훅 의존성 자동 설치와 Bun·uv·uvx 경로 설정, 다른 PC 활성화 안내": "Installs ECC hook dependencies, sets Bun/uv/uvx paths and documents activation on another PC.",
   "GSD Core·Agent Browser·Firecrawl·HyperFrames와 Claude-Mem 등 실행 도구 갱신, 원본 커밋·고정 버전 기록": "Updates runtimes including GSD Core, Agent Browser, Firecrawl, HyperFrames and Claude-Mem, recording source commits and pinned versions.",
@@ -340,5 +339,7 @@
   "AI Work Skills는 어디서 설치하나요?": "How do I install AI Work Skills?",
   "AI Work Skills 상세 페이지의 ‘저장소 설치’와 ‘설치’ 안내를 확인하세요. Git과 Python 3.10 이상으로 저장소를 복제해 install.py와 setup_tools.py를 실행합니다. 에뮬레이터·호환 계층의 파일 다운로드나 한글 패치의 웹 패처와는 설치 방식이 다릅니다.": "Open the AI Work Skills project and follow the repository installation steps. Clone the repository with Git, then run install.py and setup_tools.py with Python 3.10 or later.",
   "오류·오역·사용 후기는 어디에 남기나요?": "Where can I report a bug, suggest a translation or leave feedback?",
-  "홈의 ‘제보’ 메뉴에서 프로젝트를 선택하거나 해당 상세 페이지의 ‘제보’로 이동하세요. 양식 작성 후 GitHub에서 로그인하고 최종 등록하면 해당 프로젝트 저장소에 공개 이슈로 접수됩니다. 스크린샷과 댓글은 GitHub에서 추가할 수 있으며 비밀글은 지원하지 않습니다. ‘현황 불러오기’에서 처리 상태를 확인할 수 있습니다.": "Select a project under Reports on the home page or open Reports on a project page. Complete the form, sign in to GitHub and submit the issue there. Issues are public; add screenshots and comments on GitHub. Select Load reports to see their status."
+  "홈의 ‘제보’ 메뉴에서 프로젝트를 선택하거나 해당 상세 페이지의 ‘제보’로 이동하세요. 양식 작성 후 GitHub에서 로그인하고 최종 등록하면 해당 프로젝트 저장소에 공개 이슈로 접수됩니다. 스크린샷과 댓글은 GitHub에서 추가할 수 있으며 비밀글은 지원하지 않습니다. ‘현황 불러오기’에서 처리 상태를 확인할 수 있습니다.": "Select a project under Reports on the home page or open Reports on a project page. Complete the form, sign in to GitHub and submit the issue there. Issues are public; add screenshots and comments on GitHub. Select Load reports to see their status.",
+  "Remotion 스킬 12개 4.0.548, Graphify 0.9.124, HyperFrames 0.10.8, Claude-Mem 17.2.0 적용": "Updates 12 Remotion skills to 4.0.548, Graphify to 0.9.124, HyperFrames to 0.10.8 and Claude-Mem to 17.2.0.",
+  "Remotion·Graphify·HyperFrames·Claude-Mem 갱신": "Remotion, Graphify, HyperFrames and Claude-Mem updates"
 }

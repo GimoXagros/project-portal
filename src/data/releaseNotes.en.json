@@ -1,4 +1,14 @@
 {
+  "ai-work-skills-v2026-12-02-1": {
+    "title": "Remotion, Graphify, HyperFrames and Claude-Mem updates",
+    "summary": "Updated Remotion skills and runtimes and verified Claude-Mem data migration and MCP connectivity.",
+    "changes": [
+      "Updates 12 Remotion skills to 4.0.548, Graphify to 0.9.124, HyperFrames to 0.10.8 and Claude-Mem to 17.2.0.",
+      "Checked the HyperFrames launcher, local Graphify AST graph, Firecrawl fixture and seven integration tests. The production npm audit reported no findings.",
+      "Backed up Claude-Mem settings and SQLite data. An isolated migration passed integrity and core table row-count checks. Verified worker initialization and MCP readiness on port 37742.",
+      "Full hook-event and video-render testing was outside the scope of this release."
+    ]
+  },
   "ai-work-skills-v2026-11-24-3": {
     "title": "Claude-Mem 16.1.2",
     "summary": "After backing up the database and retaining existing settings, the team restarted Codex and verified that Claude-Mem responded.",
