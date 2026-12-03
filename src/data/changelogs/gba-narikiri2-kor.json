@@ -19,6 +19,10 @@
       ],
       "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1d",
       "status": "prerelease",
+      "gameplayNotes": {
+        "ko": "https://gimoxagros.tistory.com/58",
+        "en": "https://gimoxagros.tistory.com/59"
+      },
       "devNoteUrl": "https://gimoxagros.tistory.com/55"
     },
     {

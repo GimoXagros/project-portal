@@ -5,6 +5,10 @@
     {
       "id": "gba-narikiri3-kor-v1-3b",
       "version": "v1.3b",
+      "gameplayNotes": {
+        "ko": "https://gimoxagros.tistory.com/58",
+        "en": "https://gimoxagros.tistory.com/59"
+      },
       "devNoteUrl": "https://gimoxagros.tistory.com/55",
       "date": "2026-10-30",
       "title": "v1.3b — 공백·줄바꿈과 목록 출력 보완",

@@ -5,6 +5,10 @@
     {
       "id": "dbs15-gba-v1-0-4",
       "version": "v1.0.4",
+      "gameplayNotes": {
+        "ko": "https://gimoxagros.tistory.com/58",
+        "en": "https://gimoxagros.tistory.com/59"
+      },
       "devNoteUrl": "https://gimoxagros.tistory.com/55",
       "date": "2026-11-27",
       "title": "D-ARK와 원더스완 D-Project 통신 대전",

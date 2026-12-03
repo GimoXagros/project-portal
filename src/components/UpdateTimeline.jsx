@@ -14,8 +14,12 @@ export default function UpdateTimeline({ changelog, compact = false, limit }) {
         <h3>{entry.title}</h3>
         <p>{entry.summary}</p>
         {!compact && entry.changes?.length > 0 && <ul>{entry.changes.map((change) => <li key={change}>{change}</li>)}</ul>}
-        {(entry.devNoteUrl || (!compact && entry.releaseUrl)) && <div className="update-source-links">
+        {(entry.devNoteUrl || entry.gameplayNotes || (!compact && entry.releaseUrl)) && <div className="update-source-links">
           {entry.devNoteUrl && <a href={entry.devNoteUrl} target="_blank" rel="noreferrer">{t('개발노트 읽기', 'Read the development notes (Korean)')} <ExternalLink size={14} /></a>}
+          {entry.gameplayNotes && <>
+            <a href={entry.gameplayNotes.ko} hrefLang="ko" target="_blank" rel="noreferrer">{t('플레이 촬영 기록 (한국어)', 'Gameplay capture notes (Korean)')} <ExternalLink size={14} /></a>
+            <a href={entry.gameplayNotes.en} hrefLang="en" target="_blank" rel="noreferrer">{t('플레이 촬영 기록 (영어)', 'Gameplay capture notes (English)')} <ExternalLink size={14} /></a>
+          </>}
           {!compact && entry.releaseUrl && <a href={entry.releaseUrl} target="_blank" rel="noreferrer">{entry.sourceLabel || t('GitHub 릴리스 보기', 'View release on GitHub')} <ExternalLink size={14} /></a>}
         </div>}
       </article>
