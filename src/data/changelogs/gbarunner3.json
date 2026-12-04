@@ -3,6 +3,19 @@
   "displayName": "GBARunner3 Custom",
   "entries": [
     {
+      "id": "gbarunner3-custom-v0-2-1",
+      "version": "custom-v0.2.1",
+      "date": "2026-12-03",
+      "title": "저장 중 소리 끊김과 Cloud Burst 진행 개선",
+      "summary": "저장 중 소리 끊김을 줄이고 Pokémon Unbound의 Cloud Burst가 Ready 화면을 지나 진행되도록 수정했습니다. Nintendo 2DS와 DSpico에서 두 문제의 해결을 확인했습니다.",
+      "changes": [
+        "FLASH1M 저장 시 변경된 512바이트 블록을 묶어 쓰고 SD 쓰기를 기다리는 동안 오디오 요청을 처리합니다.",
+        "Pokémon Unbound v2.1.1.1 영어판·한국어판의 Cloud Burst와 일부 Emerald Expansion 개조판의 시작 코드를 지원합니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.1",
+      "status": "release"
+    },
+    {
       "id": "gbarunner3-custom-v0-2-0",
       "version": "custom-v0.2.0",
       "devNoteUrl": "https://gimoxagros.tistory.com/56",

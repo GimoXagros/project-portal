@@ -389,5 +389,8 @@
   "v1.0.5 결과 SHA-256": "v1.0.5 output SHA-256",
   "프랑스어·독일어·스페인어·이탈리아어의 메인 메뉴, 전투 보조, 엔딩과 테이머 태그 화면": "Main menu, battle assist, ending and Tamer Tag screens in French, German, Spanish and Italian",
   "v1.0.5에 추가된 네 언어": "Four languages added in v1.0.5",
-  "Digimon – Battle Spirit (Europe) 유럽판 원본": "Original Digimon – Battle Spirit (Europe)"
+  "Digimon – Battle Spirit (Europe) 유럽판 원본": "Original Digimon – Battle Spirit (Europe)",
+  "저장 중 소리 끊김과 Cloud Burst 진행 개선": "Saving audio and Cloud Burst progression",
+  "저장 중 소리 끊김을 줄이고 Pokémon Unbound의 Cloud Burst가 Ready 화면을 지나 진행되도록 수정했습니다. Nintendo 2DS와 DSpico에서 두 문제의 해결을 확인했습니다.": "Reduces audio interruptions when saving and lets Cloud Burst in Pokémon Unbound progress past Ready. Both fixes were confirmed on a Nintendo 2DS with DSpico.",
+  "GBARunner3 v0.2.1 정식 패키지": "GBARunner3 v0.2.1 stable package"
 }

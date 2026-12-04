@@ -698,5 +698,13 @@
       "Added French, German, Spanish and Italian to menus, battle assist, endings and Tamer Tags.",
       "The web patcher identifies the US or European original by SHA-256. Both patches produce the same 16 MiB game."
     ]
+  },
+  "gbarunner3-custom-v0-2-1": {
+    "title": "Saving audio and Cloud Burst progression",
+    "summary": "Reduces audio interruptions when saving and lets Cloud Burst in Pokémon Unbound progress past Ready. Both fixes were confirmed on a Nintendo 2DS with DSpico.",
+    "changes": [
+      "Combines writes to modified 512-byte FLASH1M blocks and services audio requests while waiting for storage.",
+      "Supports Cloud Burst in the English and Korean versions of Pokémon Unbound v2.1.1.1 and recognizes startup code in supported Emerald Expansion builds."
+    ]
   }
 }

@@ -316,7 +316,7 @@
     "id": "gbarunner3",
     "demo": false,
     "title": "GBARunner3 Custom",
-    "titleOriginal": "GBARunner3 Custom v0.2.0 (Stable)",
+    "titleOriginal": "GBARunner3 Custom v0.2.1 (Stable)",
     "subtitle": "Nintendo DS 계열에서 GBA 소프트웨어 실행을 지원하는 커스텀 호환 계층",
     "description": "직접 실행, 패치와 에뮬레이션 요소를 결합해 Nintendo DS 계열에서 GBA 소프트웨어 실행을 지원하는 호환 계층입니다.",
     "type": "utility",
@@ -326,12 +326,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "released",
-    "version": "custom-v0.2.0",
+    "version": "custom-v0.2.1",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-11-29",
-    "lastUpdated": "2026-11-29",
+    "releaseDate": "2026-12-03",
+    "lastUpdated": "2026-12-03",
     "repository": "https://github.com/GimoXagros/GBARunner3",
-    "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.0",
+    "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.1",
     "issuesUrl": "https://github.com/GimoXagros/GBARunner3/issues",
     "upstream": {
       "name": "Gericom/GBARunner3",
@@ -369,6 +369,7 @@
       "사용자가 합법적으로 확보한 GBA ROM"
     ],
     "compatibility": [
+      "저장 중 소리 끊김을 줄이고 Pokémon Unbound의 Cloud Burst가 Ready 화면을 지나 진행되도록 수정했습니다. Nintendo 2DS와 DSpico에서 두 문제의 해결을 확인했습니다.",
       "Nintendo 2DS에서 Seaglass 타이틀, 마을, 전투, 저장 메뉴까지 확인했습니다.",
       "별도 수정한 melonDS의 DS 모드에서 두 게임 모두 저장하고 종료한 뒤 다시 실행해 Continue로 진행 상황을 복원했습니다.",
       "이전 RTC 후보 버전은 3DS+DSpico에서 포켓몬스터 에메랄드의 저장·재시작 후 경과 시간 반영을 확인한 사용자 보고가 있습니다.",
@@ -406,11 +407,11 @@
       }
     ],
     "license": "LICENSE.md 및 개별 구성요소 조건 확인",
-    "fileSize": "399277 bytes",
+    "fileSize": "401789 bytes",
     "hashes": [
       {
         "label": "ZIP 내부 GBARunner3.nds SHA-256",
-        "value": "22bda2b79a8e9a2f2b55314ff786fdfab378c590684bd5fc2885c72581397c70"
+        "value": "6582803ec223f71573989ce9a8d15c0277d88d467e253c968ad9be12a3752b67"
       }
     ],
     "tags": [
@@ -423,14 +424,32 @@
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "GBARunner3 v0.2.0 정식 패키지",
+        "label": "GBARunner3 v0.2.1 정식 패키지",
         "filename": "GBARunner3-Custom.zip",
-        "size": "399277 bytes",
-        "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.0/GBARunner3-Custom.zip",
-        "sha256": "47251d418439765ace32d080c33151275aae54c2e11d09ffab86c04534f47688"
+        "size": "401789 bytes",
+        "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.1/GBARunner3-Custom.zip",
+        "sha256": "061256ae8de20b573c62a562fc0d9a7e94742efe0ed3ee1d84fdf71329dcf11e"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "custom-v0.2.1",
+        "releaseDate": "2026-12-03",
+        "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.1",
+        "downloads": [
+          {
+            "label": "GBARunner3 v0.2.1 정식 패키지",
+            "filename": "GBARunner3-Custom.zip",
+            "size": "401789 bytes",
+            "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.1/GBARunner3-Custom.zip",
+            "sha256": "061256ae8de20b573c62a562fc0d9a7e94742efe0ed3ee1d84fdf71329dcf11e"
+          }
+        ],
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "title": "저장 중 소리 끊김과 Cloud Burst 진행 개선",
+        "summary": "저장 중 소리 끊김을 줄이고 Pokémon Unbound의 Cloud Burst가 Ready 화면을 지나 진행되도록 수정했습니다. Nintendo 2DS와 DSpico에서 두 문제의 해결을 확인했습니다."
+      },
       {
         "version": "custom-v0.2.0",
         "releaseDate": "2026-11-29",
