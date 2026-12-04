@@ -8,6 +8,11 @@ export default function LanguageProvider({ children }) {
     t: (korean, english) => language === 'en' ? english : korean,
     changeLanguage(next) {
       setLanguage(next)
+      const url = new URL(window.location.href)
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', next)
+        window.history.replaceState(window.history.state, '', url)
+      }
       try { localStorage.setItem('project-portal-language', next) } catch { /* Keep the choice for this visit. */ }
     },
   }), [language])

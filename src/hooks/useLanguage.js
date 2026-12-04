@@ -7,6 +7,8 @@ export function useLanguage() {
 }
 
 export function preferredLanguage() {
+  const linked = new URLSearchParams(window.location.search).get('lang')
+  if (linked === 'en' || linked === 'ko') return linked
   try {
     const saved = localStorage.getItem('project-portal-language')
     if (saved === 'en' || saved === 'ko') return saved
