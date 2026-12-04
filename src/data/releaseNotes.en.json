@@ -690,5 +690,13 @@
     "title": "RTC status register writes",
     "summary": "Corrects power-loss flag handling and writable bits. Each of the DS and DSi builds was checked against 512 cases. Hardware testing is still pending.",
     "changes": []
+  },
+  "dbs15-gba-v1-0-5": {
+    "title": "US and European originals and eight language options",
+    "summary": "Patch either the US or European Battle Spirit to play the same v1.0.5 game. Choose one of eight languages in OPTIONS.",
+    "changes": [
+      "Added French, German, Spanish and Italian to menus, battle assist, endings and Tamer Tags.",
+      "The web patcher identifies the US or European original by SHA-256. Both patches produce the same 16 MiB game."
+    ]
   }
 }

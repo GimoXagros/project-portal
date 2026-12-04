@@ -30,6 +30,8 @@ export default function BrowserPatcher({ project }) {
 
   if (!config || !selected) return null
 
+  const variants = selected.variants || [selected]
+
   const resetOutput = () => {
     if (outputUrl.current) URL.revokeObjectURL(outputUrl.current)
     outputUrl.current = ''
@@ -57,13 +59,18 @@ export default function BrowserPatcher({ project }) {
 
     setState({ kind: 'working', message: '원본 ROM의 크기와 SHA-256을 확인하고 있습니다.', en: 'Checking the ROM size and SHA-256.' })
     try {
-      if (file.size !== selected.source.size) throw patchError(`파일 크기가 다릅니다. 필요한 크기: ${formatByteSize(selected.source.size)}`, `Wrong file size. Expected ${formatByteSize(selected.source.size)}.`)
+      const candidates = variants.filter(({ source }) => source.size === file.size)
+      if (!candidates.length) {
+        const sizes = [...new Set(variants.map(({ source }) => formatByteSize(source.size)))].join(' / ')
+        throw patchError(`파일 크기가 다릅니다. 필요한 크기: ${sizes}`, `Wrong file size. Expected ${sizes}.`)
+      }
       const buffer = await file.arrayBuffer()
       const digest = await sha256Hex(buffer)
       if (operation !== operationId.current) return
-      if (digest !== selected.source.sha256) throw patchError('SHA-256이 지원 원본과 일치하지 않습니다. 다른 수정본에는 적용할 수 없습니다.', 'The SHA-256 does not match the supported original. Choose an unmodified ROM.')
+      const variant = candidates.find(({ source }) => source.sha256 === digest)
+      if (!variant) throw patchError('SHA-256이 지원 원본과 일치하지 않습니다. 다른 수정본에는 적용할 수 없습니다.', 'The SHA-256 does not match the supported original. Choose an unmodified ROM.')
       sourceBuffer.current = buffer
-      setSourceInfo({ name: file.name, size: file.size, sha256: digest })
+      setSourceInfo({ name: file.name, sha256: digest, patch: variant.patch })
       setState({ kind: 'ready', message: '지원 원본 확인 완료. 이제 브라우저에서 패치를 적용할 수 있습니다.', en: 'Original ROM verified. You can now apply the patch.' })
     } catch (error) {
       if (operation !== operationId.current) return
@@ -72,17 +79,17 @@ export default function BrowserPatcher({ project }) {
   }
 
   const applyPatch = async () => {
-    if (!sourceBuffer.current || state.kind === 'working') return
+    if (!sourceBuffer.current || !sourceInfo || state.kind === 'working') return
     const operation = ++operationId.current
     const inputBuffer = sourceBuffer.current
     resetOutput()
     setState({ kind: 'working', message: 'BPS 패치를 확인하고 브라우저 메모리에서 적용하고 있습니다.', en: 'Verifying and applying the BPS patch in your browser.' })
     try {
-      const response = await fetch(assetUrl(selected.patch.path), { cache: 'no-cache' })
+      const response = await fetch(assetUrl(sourceInfo.patch.path), { cache: 'no-cache' })
       if (!response.ok) throw patchError(`패치 파일을 불러오지 못했습니다. HTTP ${response.status}`, `Could not download the patch (HTTP ${response.status}).`)
       const patchBuffer = await response.arrayBuffer()
-      if (patchBuffer.byteLength !== selected.patch.size) throw patchError('내장 패치 파일의 크기가 등록 정보와 다릅니다.', 'The bundled patch has an unexpected file size.')
-      if (await sha256Hex(patchBuffer) !== selected.patch.sha256) throw patchError('내장 패치 파일의 SHA-256 검증에 실패했습니다.', 'The bundled patch failed SHA-256 verification.')
+      if (patchBuffer.byteLength !== sourceInfo.patch.size) throw patchError('내장 패치 파일의 크기가 등록 정보와 다릅니다.', 'The bundled patch has an unexpected file size.')
+      if (await sha256Hex(patchBuffer) !== sourceInfo.patch.sha256) throw patchError('내장 패치 파일의 SHA-256 검증에 실패했습니다.', 'The bundled patch failed SHA-256 verification.')
 
       const engine = window.NarikiriRomPatcher
       if (engine?.version !== config.engineVersion) throw patchError('RomPatcher.js 엔진을 불러오지 못했거나 버전이 다릅니다.', 'The RomPatcher.js engine is missing or its version does not match.')
@@ -111,7 +118,7 @@ export default function BrowserPatcher({ project }) {
     <div className="patcher-grid">
       <div className="patcher-step">
         <span className="patcher-step-number">01</span>
-        <div><h3>{t('지원 원본 선택', 'Choose the original ROM')}</h3><p>{selected.source.label} · {formatByteSize(selected.source.size)}</p></div>
+        <div><h3>{t('지원 원본 선택', 'Choose the original ROM')}</h3>{variants.map(({ source }) => <p key={source.sha256}>{source.label} · {formatByteSize(source.size)}</p>)}</div>
         <label className="button ghost patcher-file"><Upload size={17} /> {t('ROM 선택', 'Choose ROM')}<input ref={fileInput} type="file" accept=".gba,.bin,application/octet-stream" onChange={selectSource} /></label>
       </div>
       <div className="patcher-step">
@@ -126,7 +133,7 @@ export default function BrowserPatcher({ project }) {
       </div>
     </div>
     <div className={`patcher-status ${state.kind}`} role="status" aria-live="polite">{state.kind === 'done' && <CheckCircle2 size={18} />}<span>{t(state.message, state.en)}</span></div>
-    {sourceInfo && <dl className="patcher-file-info"><div><dt>{t('선택 파일', 'Selected file')}</dt><dd>{sourceInfo.name}</dd></div><div><dt>{t('원본 SHA-256', 'Original SHA-256')}</dt><dd><code>{sourceInfo.sha256}</code></dd></div></dl>}
+    {sourceInfo && <dl className="patcher-file-info"><div><dt>{t('선택 파일', 'Selected file')}</dt><dd>{sourceInfo.name}</dd></div>{variants.length > 1 && <div><dt>{t('확인된 원본', 'Verified original')}</dt><dd>{variants.find(({ source }) => source.sha256 === sourceInfo.sha256)?.source.label}</dd></div>}<div><dt>{t('원본 SHA-256', 'Original SHA-256')}</dt><dd><code>{sourceInfo.sha256}</code></dd></div></dl>}
     {result && <dl className="patcher-file-info result"><div><dt>{t('결과 SHA-256', 'Output SHA-256')}</dt><dd><code>{result.sha256}</code></dd></div></dl>}
     <p className="patcher-legal">{t('합법적으로 확보한 선택 버전의 정확한 지원 원본만 사용하세요. 선택한 패치를 다른 수정본에 중복 적용하지 마세요.', 'Use a legally obtained original that matches the selected version. Do not apply the patch to a modified ROM.')} <a href="https://github.com/marcrobledo/RomPatcher.js" target="_blank" rel="noreferrer">RomPatcher.js</a> v3.2.1 {t('기반(MIT).', '(MIT license).')}</p>
   </section>

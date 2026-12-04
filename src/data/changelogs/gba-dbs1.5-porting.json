@@ -3,6 +3,19 @@
   "displayName": "디지몬 테이머즈 배틀 스피릿 Ver. 1.5",
   "entries": [
     {
+      "id": "dbs15-gba-v1-0-5",
+      "version": "v1.0.5",
+      "date": "2026-12-04",
+      "title": "미국판·유럽판 원본 지원과 여덟 가지 언어",
+      "summary": "미국판 또는 유럽판 배틀 스피릿으로 같은 v1.0.5를 만들 수 있습니다. OPTIONS에서 여덟 가지 언어 중 하나를 고르세요.",
+      "changes": [
+        "프랑스어·독일어·스페인어·이탈리아어를 추가해 메뉴, 전투 보조, 엔딩과 테이머 태그에 반영했습니다.",
+        "원본의 SHA-256으로 미국판과 유럽판을 구별하며, 두 패치 모두 같은 16 MiB 게임을 생성합니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/gba-dbs1.5-porting/releases/tag/v1.0.5",
+      "status": "release"
+    },
+    {
       "id": "dbs15-gba-v1-0-4",
       "version": "v1.0.4",
       "gameplayNotes": {

@@ -148,35 +148,49 @@ export function validateData(projectsOverride) {
               if (version.releaseDate > project.lastUpdated) fieldError(`${base}.releaseDate`, version.releaseDate, `<= lastUpdated (${project.lastUpdated})`)
               const releaseRecord = { repository: project.repository, version: version.version, releaseUrl: version.releaseUrl }
               try { releaseIdentity(releaseRecord) } catch (error) { fieldError(`${base}.releaseUrl`, version.releaseUrl, error.message) }
-              for (const part of ['source', 'patch', 'output']) {
-                const descriptor = version[part]
+              const checkDescriptor = (descriptor, field) => {
                 if (!descriptor || typeof descriptor !== 'object' || Array.isArray(descriptor)) {
-                  fieldError(`${base}.${part}`, descriptor, 'object')
-                  continue
+                  fieldError(field, descriptor, 'object')
+                  return
                 }
-                if (!Number.isSafeInteger(descriptor.size) || descriptor.size <= 0) fieldError(`${base}.${part}.size`, descriptor.size, 'positive safe integer')
-                if (!sha256.test(descriptor.sha256 || '')) fieldError(`${base}.${part}.sha256`, descriptor.sha256, '64 hexadecimal characters')
+                if (!Number.isSafeInteger(descriptor.size) || descriptor.size <= 0) fieldError(field + '.size', descriptor.size, 'positive safe integer')
+                if (!sha256.test(descriptor.sha256 || '')) fieldError(field + '.sha256', descriptor.sha256, '64 hexadecimal characters')
               }
-              if (!version.source?.label?.trim()) fieldError(`${base}.source.label`, version.source?.label, 'non-empty string')
-              for (const part of ['patch', 'output']) if (!/^[^\\/]+$/.test(version[part]?.filename || '')) fieldError(`${base}.${part}.filename`, version[part]?.filename, 'plain filename without path separators')
-              if (!/\.bps$/i.test(version.patch?.filename || '')) fieldError(`${base}.patch.filename`, version.patch?.filename, '*.bps')
-              if (!/\.gba$/i.test(version.output?.filename || '')) fieldError(`${base}.output.filename`, version.output?.filename, '*.gba')
-              try {
-                const expected = expectedAssetUrl(releaseRecord, version.patch?.filename)
-                if (version.patch?.url !== expected) fieldError(`${base}.patch.url`, version.patch?.url, expected)
-              } catch (error) { fieldError(`${base}.patch.url`, version.patch?.url, error.message) }
-              const patchPath = version.patch?.path
-              if (typeof patchPath !== 'string' || !/^patches\/[A-Za-z0-9._/-]+\.bps$/.test(patchPath) || patchPath.includes('..')) fieldError(`${base}.patch.path`, patchPath, 'safe public patches/*.bps path')
-              else if (patchPaths.has(patchPath)) fieldError(`${base}.patch.path`, patchPath, 'unique patch path')
-              else {
-                patchPaths.add(patchPath)
-                const localPatch = join(root, 'public', ...patchPath.split('/'))
-                if (!existsSync(localPatch)) fieldError(`${base}.patch.path`, patchPath, 'existing local patch file')
+              checkDescriptor(version.output, base + '.output')
+              if (!/^[^\\/]+\.gba$/i.test(version.output?.filename || '')) fieldError(base + '.output.filename', version.output?.filename, 'plain *.gba filename')
+              const variants = version.variants === undefined ? [version] : version.variants
+              if (!Array.isArray(variants) || !variants.length) {
+                fieldError(base + '.variants', variants, 'non-empty array')
+                continue
+              }
+              const sourceHashes = new Set()
+              for (const [index, variant] of variants.entries()) {
+                const variantBase = version.variants ? `${base}.variants[${index}]` : base
+                const source = variant?.source
+                const patch = variant?.patch
+                checkDescriptor(source, variantBase + '.source')
+                checkDescriptor(patch, variantBase + '.patch')
+                if (typeof source?.label !== 'string' || !source.label.trim()) fieldError(variantBase + '.source.label', source?.label, 'non-empty string')
+                if (sourceHashes.has(source?.sha256)) fieldError(variantBase + '.source.sha256', source?.sha256, 'unique source for this version')
+                sourceHashes.add(source?.sha256)
+                if (!/^[^\\/]+\.bps$/i.test(patch?.filename || '')) fieldError(variantBase + '.patch.filename', patch?.filename, 'plain *.bps filename')
+                try {
+                  const expected = expectedAssetUrl(releaseRecord, patch?.filename)
+                  if (patch?.url !== expected) fieldError(`${variantBase}.patch.url`, patch?.url, expected)
+                } catch (error) { fieldError(`${variantBase}.patch.url`, patch?.url, error.message) }
+                const patchPath = patch?.path
+                if (typeof patchPath !== 'string' || !/^patches\/[A-Za-z0-9._/-]+\.bps$/.test(patchPath) || patchPath.includes('..')) fieldError(`${variantBase}.patch.path`, patchPath, 'safe public patches/*.bps path')
+                else if (patchPaths.has(patchPath)) fieldError(`${variantBase}.patch.path`, patchPath, 'unique patch path')
                 else {
-                  const contents = readFileSync(localPatch)
-                  const digest = createHash('sha256').update(contents).digest('hex')
-                  if (contents.byteLength !== version.patch.size) fieldError(`${base}.patch.size`, version.patch.size, contents.byteLength)
-                  if (digest !== version.patch.sha256) fieldError(`${base}.patch.sha256`, version.patch.sha256, digest)
+                  patchPaths.add(patchPath)
+                  const localPatch = join(root, 'public', ...patchPath.split('/'))
+                  if (!existsSync(localPatch)) fieldError(`${variantBase}.patch.path`, patchPath, 'existing local patch file')
+                  else {
+                    const contents = readFileSync(localPatch)
+                    const digest = createHash('sha256').update(contents).digest('hex')
+                    if (contents.byteLength !== patch.size) fieldError(`${variantBase}.patch.size`, patch.size, contents.byteLength)
+                    if (digest !== patch.sha256) fieldError(`${variantBase}.patch.sha256`, patch.sha256, digest)
+                  }
                 }
               }
             }

@@ -47,3 +47,21 @@ test('remote checks include historical selected downloads', async () => {
   assert.equal(calls.length, project.downloadVersions.length)
   assert.ok(result.errors.some(error => /DIGEST_MISMATCH/.test(error)))
 })
+
+test('regional patches require distinct originals and every regional release asset', async () => {
+  const data = structuredClone(projects)
+  const project = data.find(item => item.id === 'gba-dbs1.5-porting')
+  const version = project.webPatcher.versions.find(item => item.version === 'v1.0.5')
+  const [usa, eur] = version.variants
+  eur.source.sha256 = usa.source.sha256
+  assert.ok(validateData(data).errors.some(error => error.includes('unique source for this version')))
+
+  const { filename, size, url, sha256 } = usa.patch
+  const fetcher = async () => new Response(JSON.stringify({
+    tag_name: version.version, html_url: version.releaseUrl, published_at: version.releaseDate + 'T00:00:00Z',
+    draft: false, prerelease: false, assets: [{ name: filename, size, browser_download_url: url, digest: 'sha256:' + sha256 }],
+  }))
+  const { errors } = await verifyProject({ ...project, webPatcher: { versions: [version] } }, { fetcher })
+  assert.equal(errors.length, 1)
+  assert.ok(errors[0].includes('ASSET_NOT_FOUND') && errors[0].includes(eur.patch.filename))
+})

@@ -377,5 +377,17 @@
   "도심으로 들어선 열차 위에서 점프하는 길몬": "Guilmon jumps as the train reaches the city",
   "v1.0.4 · 달리는 열차 위 길몬 대 파닥몬 (mGBA 녹화, 게임 소리 포함)": "v1.0.4 · Guilmon vs. Patamon on the moving train (mGBA recording with game audio)",
   "RTC 상태 레지스터 쓰기 수정": "RTC status register writes",
-  "전원 손실 플래그와 쓰기 가능한 비트를 바로잡았습니다. DS와 DSi 빌드별로 512개 사례를 검사했으며 실기 확인은 남아 있습니다.": "Corrects power-loss flag handling and writable bits. Each of the DS and DSi builds was checked against 512 cases. Hardware testing is still pending."
+  "전원 손실 플래그와 쓰기 가능한 비트를 바로잡았습니다. DS와 DSi 빌드별로 512개 사례를 검사했으며 실기 확인은 남아 있습니다.": "Corrects power-loss flag handling and writable bits. Each of the DS and DSi builds was checked against 512 cases. Hardware testing is still pending.",
+  "미국판·유럽판 원본 지원과 여덟 가지 언어": "US and European originals and eight language options",
+  "미국판 또는 유럽판 배틀 스피릿으로 같은 v1.0.5를 만들 수 있습니다. OPTIONS에서 여덟 가지 언어 중 하나를 고르세요.": "Patch either the US or European Battle Spirit to play the same v1.0.5 game. Choose one of eight languages in OPTIONS.",
+  "영어·일본어·한국어·디지코드와 프랑스어·독일어·스페인어·이탈리아어 중에서 고를 수 있습니다.": "Choose English, Japanese, Korean, DigiCode, French, German, Spanish or Italian.",
+  "Windows용 D-ARK Link로 원더스완 D-Project와 대전할 수 있습니다.": "Play against WonderSwan D-Project using D-ARK Link for Windows.",
+  "수정하지 않은 Digimon – Battle Spirit 미국판 또는 유럽판 원본 4 MiB와 기존 세이브 백업": "An unmodified 4 MiB US or European copy of Digimon – Battle Spirit and a backup of your existing save",
+  "미국판 또는 유럽판 원본을 웹 패처에서 선택하세요. 지역을 자동으로 확인하면 패치를 적용하고 결과 파일을 새 이름으로 저장하세요.": "Select your US or European original in the web patcher. Once it identifies the region, apply the patch and save the result under a new name.",
+  "D-Project 대전은 v1.0.5 릴리스에서 D-ARK-Link-Windows-x64-v1.0.5.zip을 받아 압축을 풀고 D-ARK-Link.exe를 실행하세요. 패치한 GBA 게임과 보유한 D-Project를 고른 뒤, GBA에서는 D-ARK를, 원더스완에서는 VS SWAN (CABLE)을 선택하세요. OK를 누르고 CONNECTION 화면에서 Z를 누르면 대전이 시작됩니다.": "For D-Project battles, extract D-ARK-Link-Windows-x64-v1.0.5.zip from the v1.0.5 release and run D-ARK-Link.exe. Select the patched GBA game and your own D-Project copy. Choose D-ARK on GBA and VS SWAN (CABLE) on WonderSwan. Select OK, then press Z at CONNECTION to start.",
+  "유럽판 원본 SHA-256": "European original SHA-256",
+  "v1.0.5 결과 SHA-256": "v1.0.5 output SHA-256",
+  "프랑스어·독일어·스페인어·이탈리아어의 메인 메뉴, 전투 보조, 엔딩과 테이머 태그 화면": "Main menu, battle assist, ending and Tamer Tag screens in French, German, Spanish and Italian",
+  "v1.0.5에 추가된 네 언어": "Four languages added in v1.0.5",
+  "Digimon – Battle Spirit (Europe) 유럽판 원본": "Original Digimon – Battle Spirit (Europe)"
 }

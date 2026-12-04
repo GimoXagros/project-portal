@@ -105,10 +105,12 @@ test('all registered public patches parse with their declared ROM sizes', () => 
   const projects = JSON.parse(readFileSync(new URL('../../src/data/projects.json', import.meta.url), 'utf8'))
   for (const project of projects.filter(item => item.webPatcher)) {
     for (const version of project.webPatcher.versions) {
-      const context = loadEngine()
-      context.publishedPatch = Uint8Array.from(readFileSync(new URL('../../public/' + version.patch.path, import.meta.url)))
-      const info = runInContext(`(() => { const patch = BPS.fromFile(new BinFile(publishedPatch)); return { sourceSize: patch.sourceSize, targetSize: patch.targetSize } })()`, context)
-      assert.deepEqual({ ...info }, { sourceSize: version.source.size, targetSize: version.output.size })
+      for (const { source, patch } of version.variants || [version]) {
+        const context = loadEngine()
+        context.publishedPatch = Uint8Array.from(readFileSync(new URL('../../public/' + patch.path, import.meta.url)))
+        const info = runInContext(`(() => { const patch = BPS.fromFile(new BinFile(publishedPatch)); return { sourceSize: patch.sourceSize, targetSize: patch.targetSize } })()`, context)
+        assert.deepEqual({ ...info }, { sourceSize: source.size, targetSize: version.output.size })
+      }
     }
   }
 })

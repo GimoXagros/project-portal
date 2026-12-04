@@ -82,8 +82,10 @@ async function verifyReleaseRecord(record, { expectedPrerelease, token, fetcher,
 export async function verifyProject(project, { token, fetcher = fetch, ...requestOptions } = {}) {
   const patchVersions = project.webPatcher?.versions || []
   const withPatch = (record) => {
-    const patch = patchVersions.find(item => item.version === record.version)?.patch
-    return patch ? { ...record, downloads: [{ ...patch, size: `${patch.size} bytes` }] } : record
+    const version = patchVersions.find(item => item.version === record.version)
+    if (!version) return record
+    const downloads = (version.variants || [version]).map(({ patch }) => ({ ...patch, size: `${patch.size} bytes` }))
+    return { ...record, downloads }
   }
   const records = [withPatch(project)]
   const preview = prereleaseRecord(project)
