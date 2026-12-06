@@ -3,6 +3,20 @@
   "displayName": "테일즈 오브 더 월드 나리키리 던전2",
   "entries": [
     {
+      "id": "gba-narikiri2-kor-v1-1e",
+      "version": "v1.1e",
+      "date": "2026-12-06",
+      "title": "v1.1e — NPC 이름과 지력 수치 정렬 수정",
+      "summary": "일본어 원본에 직접 적용하는 8MiB 누적 패치입니다. 대화창의 NPC 이름 5개를 복구하고 상태창과 도감의 지력 수치를 다른 능력치와 같은 열에 맞췄습니다.",
+      "changes": [
+        "가디언·파수꾼 도적·정보상·행상인·탑의 파수꾼 이름 복구",
+        "상태창·의상 도감·몬스터 도감의 지력 수치 정렬",
+        "가상 mGBA와 VBA-M에서 중단 저장을 불러와 세 NPC 대화 확인"
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1e",
+      "status": "prerelease"
+    },
+    {
       "id": "gba-narikiri2-kor-v1-1d",
       "version": "v1.1d",
       "date": "2026-11-27",

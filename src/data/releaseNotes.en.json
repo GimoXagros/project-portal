@@ -706,5 +706,14 @@
       "Combines writes to modified 512-byte FLASH1M blocks and services audio requests while waiting for storage.",
       "Supports Cloud Burst in the English and Korean versions of Pokémon Unbound v2.1.1.1 and recognizes startup code in supported Emerald Expansion builds."
     ]
+  },
+  "gba-narikiri2-kor-v1-1e": {
+    "title": "NPC nameplates and Intelligence stat alignment",
+    "summary": "This cumulative patch applies directly to the Japanese original and produces an 8 MiB ROM. It restores five NPC names in dialogue and aligns Intelligence values with the other stats on status and catalog screens.",
+    "changes": [
+      "Restored the dialogue names for the Guardian, bandit lookout, informant, peddler, and tower guard.",
+      "Aligned Intelligence values on the status screen and in the costume and monster catalogs.",
+      "Loaded suspend saves on mGBA and VBA-M to check three NPC conversations."
+    ]
   }
 }

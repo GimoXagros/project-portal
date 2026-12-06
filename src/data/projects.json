@@ -1151,20 +1151,20 @@
     "id": "gba-narikiri2-kor",
     "demo": false,
     "title": "테일즈 오브 더 월드 나리키리 던전2",
-    "titleOriginal": "Tales of the World: Narikiri Dungeon 2 · v1.1d",
+    "titleOriginal": "Tales of the World: Narikiri Dungeon 2 · v1.1e",
     "subtitle": "일본판 AN9J 원본용 누적 한국어화 프리릴리즈",
-    "description": "FFR 팀의 기존 한국어 번역을 바탕으로 Xagros가 보완하는 GBA 한국어화 프로젝트입니다. 일본어 원본에 직접 적용하는 8MiB 누적 패치입니다. 의뢰 이름과 목표를 다듬고 전투 결과의 LEVEL UP! 등 그래픽을 일본판 원본에서 복원했습니다.",
+    "description": "FFR 팀의 기존 한국어 번역을 바탕으로 Xagros가 보완하는 GBA 한국어화 프로젝트입니다. 일본어 원본에 직접 적용하는 8MiB 누적 패치입니다. 대화창의 NPC 이름 5개를 복구하고 상태창과 도감의 지력 수치를 다른 능력치와 같은 열에 맞췄습니다.",
     "type": "korean-patch",
     "platform": [
       "Game Boy Advance"
     ],
     "status": "beta",
-    "version": "v1.1d",
+    "version": "v1.1e",
     "releasePolicy": "latest-prerelease",
-    "releaseDate": "2026-11-27",
-    "lastUpdated": "2026-11-27",
+    "releaseDate": "2026-12-06",
+    "lastUpdated": "2026-12-06",
     "repository": "https://github.com/GimoXagros/gba-narikiri2-kor",
-    "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1d",
+    "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1e",
     "issuesUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/issues",
     "homepage": "",
     "coverImage": "",
@@ -1201,6 +1201,8 @@
       }
     ],
     "features": [
+      "가디언·파수꾼 도적·정보상·행상인·탑의 파수꾼 이름 복구",
+      "상태창·의상 도감·몬스터 도감의 지력 수치 정렬",
       "의뢰 이름과 목표 문구 정리",
       "전투·보상 화면의 TARGET, HIT, BONUS, EXP, GALD, LEVEL UP! 그래픽 복원",
       "의상 도감 표기 6곳 수정"
@@ -1224,7 +1226,6 @@
       "사용할 에뮬레이터 또는 기기에 결과 ROM을 배치하고, 세이브 파일명과 프로젝트의 호환성 안내를 확인합니다."
     ],
     "notes": [
-      "이전에 받은 v1.1d도 일본판 원본에서 다시 패치하세요. 교체본 결과의 SHA-256은 c3d13c14로 시작합니다.",
       "My Boy! Premium과 실기에서의 동작은 추가 확인이 필요합니다.",
       "다른 한국어판에 덧붙이지 말고 일본판 원본에 적용하세요. 기존 ROM과 저장파일을 보존하고 별도 복사본으로 시험하세요.",
       "ROM·BIOS·저장파일·전체 대사집은 제공하지 않습니다."
@@ -1250,8 +1251,8 @@
         "value": "a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7"
       },
       {
-        "label": "v1.1d 결과 (8388608 bytes) SHA-256",
-        "value": "c3d13c1418e5958c31cd11b835c3102de0a0fb7a072f696a2bb831e36e83b79d"
+        "label": "v1.1e 결과 (8388608 bytes) SHA-256",
+        "value": "1f94b00a10fb2e52a3c4d0e6e70fa5e29b9ba343b915cef8c61c40b7c0cc83c0"
       }
     ],
     "tags": [
@@ -1267,8 +1268,33 @@
       "engine": "RomPatcher.js",
       "engineVersion": "v3.2.1",
       "format": "BPS",
-      "defaultVersion": "v1.1d",
+      "defaultVersion": "v1.1e",
       "versions": [
+        {
+          "version": "v1.1e",
+          "title": "v1.1e — NPC 이름과 지력 수치 정렬 수정",
+          "summary": "일본어 원본에 직접 적용하는 8MiB 누적 패치입니다. 대화창의 NPC 이름 5개를 복구하고 상태창과 도감의 지력 수치를 다른 능력치와 같은 열에 맞췄습니다.",
+          "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1e",
+          "releaseDate": "2026-12-06",
+          "prerelease": true,
+          "source": {
+            "label": "AN9J 일본판 원본",
+            "size": 8388608,
+            "sha256": "a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7"
+          },
+          "patch": {
+            "filename": "Xagros_Narikiri2_KOR_v1.1e.bps",
+            "path": "patches/gba-narikiri2-kor/v1.1e/Xagros_Narikiri2_KOR_v1.1e.bps",
+            "url": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/download/v1.1e/Xagros_Narikiri2_KOR_v1.1e.bps",
+            "size": 381498,
+            "sha256": "052ac90f0beeb00f98945d91bff55eeae0e0650738bb007ec37a68537e82c6a7"
+          },
+          "output": {
+            "filename": "Xagros_Narikiri2_KOR_v1.1e.gba",
+            "size": 8388608,
+            "sha256": "1f94b00a10fb2e52a3c4d0e6e70fa5e29b9ba343b915cef8c61c40b7c0cc83c0"
+          }
+        },
         {
           "version": "v1.1d",
           "title": "v1.1d — 의뢰 문구와 전투 결과 화면 수정",
