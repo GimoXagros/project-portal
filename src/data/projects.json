@@ -316,7 +316,7 @@
     "id": "gbarunner3",
     "demo": false,
     "title": "GBARunner3 Custom",
-    "titleOriginal": "GBARunner3 Custom v0.2.1 (Stable)",
+    "titleOriginal": "GBARunner3 Custom v0.2.2 (Stable)",
     "subtitle": "Nintendo DS 계열에서 GBA 소프트웨어 실행을 지원하는 커스텀 호환 계층",
     "description": "직접 실행, 패치와 에뮬레이션 요소를 결합해 Nintendo DS 계열에서 GBA 소프트웨어 실행을 지원하는 호환 계층입니다.",
     "type": "utility",
@@ -326,12 +326,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "released",
-    "version": "custom-v0.2.1",
+    "version": "custom-v0.2.2",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-03",
-    "lastUpdated": "2026-12-03",
+    "releaseDate": "2026-12-14",
+    "lastUpdated": "2026-12-14",
     "repository": "https://github.com/GimoXagros/GBARunner3",
-    "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.1",
+    "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.2",
     "issuesUrl": "https://github.com/GimoXagros/GBARunner3/issues",
     "upstream": {
       "name": "Gericom/GBARunner3",
@@ -407,7 +407,7 @@
       }
     ],
     "license": "LICENSE.md 및 개별 구성요소 조건 확인",
-    "fileSize": "401789 bytes",
+    "fileSize": "403043 bytes",
     "hashes": [
       {
         "label": "ZIP 내부 GBARunner3.nds SHA-256",
@@ -424,14 +424,32 @@
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "GBARunner3 v0.2.1 정식 패키지",
+        "label": "GBARunner3 v0.2.2 정식 패키지",
         "filename": "GBARunner3-Custom.zip",
-        "size": "401789 bytes",
-        "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.1/GBARunner3-Custom.zip",
-        "sha256": "061256ae8de20b573c62a562fc0d9a7e94742efe0ed3ee1d84fdf71329dcf11e"
+        "size": "403043 bytes",
+        "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.2/GBARunner3-Custom.zip",
+        "sha256": "47280e75378fdc56cf939867da224934a08b04e099f3e1f46ebef41b90bec546"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "custom-v0.2.2",
+        "releaseDate": "2026-12-14",
+        "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.2",
+        "downloads": [
+          {
+            "label": "GBARunner3 v0.2.2 정식 패키지",
+            "filename": "GBARunner3-Custom.zip",
+            "size": "403043 bytes",
+            "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.2/GBARunner3-Custom.zip",
+            "sha256": "47280e75378fdc56cf939867da224934a08b04e099f3e1f46ebef41b90bec546"
+          }
+        ],
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "title": "FLASH 저장 중 오디오 처리와 화면 전환 개선",
+        "summary": "Pokémon Lazarus의 도시 이름 배너와 Unbound의 Ace 전투 도입부가 더 빨리 지나갑니다. 저장 확인 시점에 따라 잡음이 생길 수 있어 실기 재검증이 필요합니다."
+      },
       {
         "version": "custom-v0.2.1",
         "releaseDate": "2026-12-03",

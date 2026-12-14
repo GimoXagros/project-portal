@@ -730,5 +730,13 @@
     "changes": [
       "Updated 12 Remotion skills to 4.0.549, Graphify to 0.9.130, HyperFrames to 0.10.42 and Claude-Mem to 17.4.1."
     ]
+  },
+  "gbarunner3-custom-v0-2-2": {
+    "title": "FLASH save audio and faster transitions",
+    "summary": "The city banner in Pokémon Lazarus and the Ace battle intro in Unbound finish sooner. Save timing can still affect audio crackle. Hardware retesting is pending.",
+    "changes": [
+      "In melonDS DS mode, the banner dropped from 520 to 205 frames and the Ace intro at High audio quality from 1,166 to 221 frames.",
+      "From v0.2.1, back up saves, RTC sidecars and personal settings, then replace only GBARunner3.nds. All 304 configurations are unchanged."
+    ]
   }
 }

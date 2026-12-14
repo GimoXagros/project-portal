@@ -408,5 +408,8 @@
   "기존 문자열 시작 위치와 포인터 10,371개 유지": "Preserved all 10,371 text pointers and string start positions.",
   "한국어 윤문 도구와 플러그인 갱신": "Korean editing tool and plugin updates",
   "humanize-korean과 Graphify를 갱신하고 Claude-Mem의 데이터 이전을 점검했습니다.": "Updated humanize-korean and Graphify and checked the Claude-Mem data migration.",
-  "Remotion 스킬 12개 4.0.549, Graphify 0.9.130, HyperFrames 0.10.42, Claude-Mem 17.4.1 적용": "Updated 12 Remotion skills to 4.0.549, Graphify to 0.9.130, HyperFrames to 0.10.42 and Claude-Mem to 17.4.1."
+  "Remotion 스킬 12개 4.0.549, Graphify 0.9.130, HyperFrames 0.10.42, Claude-Mem 17.4.1 적용": "Updated 12 Remotion skills to 4.0.549, Graphify to 0.9.130, HyperFrames to 0.10.42 and Claude-Mem to 17.4.1.",
+  "FLASH 저장 중 오디오 처리와 화면 전환 개선": "FLASH save audio and faster transitions",
+  "Pokémon Lazarus의 도시 이름 배너와 Unbound의 Ace 전투 도입부가 더 빨리 지나갑니다. 저장 확인 시점에 따라 잡음이 생길 수 있어 실기 재검증이 필요합니다.": "The city banner in Pokémon Lazarus and the Ace battle intro in Unbound finish sooner. Save timing can still affect audio crackle. Hardware retesting is pending.",
+  "GBARunner3 v0.2.2 정식 패키지": "GBARunner3 v0.2.2 stable package"
 }

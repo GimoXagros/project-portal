@@ -3,6 +3,19 @@
   "displayName": "GBARunner3 Custom",
   "entries": [
     {
+      "id": "gbarunner3-custom-v0-2-2",
+      "version": "custom-v0.2.2",
+      "date": "2026-12-14",
+      "title": "FLASH 저장 중 오디오 처리와 화면 전환 개선",
+      "summary": "Pokémon Lazarus의 도시 이름 배너와 Unbound의 Ace 전투 도입부가 더 빨리 지나갑니다. 저장 확인 시점에 따라 잡음이 생길 수 있어 실기 재검증이 필요합니다.",
+      "changes": [
+        "melonDS DS 모드에서 도시 배너는 520→205프레임, Ace 등장 연출은 음질 High에서 1,166→221프레임으로 줄었습니다.",
+        "v0.2.1 사용자는 저장 파일과 RTC 파일, 개인 설정을 백업한 뒤 GBARunner3.nds만 교체하세요. 설정 304개는 동일합니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.2",
+      "status": "release"
+    },
+    {
       "id": "gbarunner3-custom-v0-2-1",
       "version": "custom-v0.2.1",
       "date": "2026-12-03",
