@@ -399,5 +399,14 @@
   "v1.1e 결과 (8388608 bytes) SHA-256": "v1.1e output (8388608 bytes) SHA-256",
   "가디언·파수꾼 도적·정보상·행상인·탑의 파수꾼 이름 복구": "Restored the dialogue names for the Guardian, bandit lookout, informant, peddler, and tower guard.",
   "상태창·의상 도감·몬스터 도감의 지력 수치 정렬": "Aligned Intelligence values on the status screen and in the costume and monster catalogs.",
-  "가상 mGBA와 VBA-M에서 중단 저장을 불러와 세 NPC 대화 확인": "Loaded suspend saves on mGBA and VBA-M to check three NPC conversations."
+  "가상 mGBA와 VBA-M에서 중단 저장을 불러와 세 NPC 대화 확인": "Loaded suspend saves on mGBA and VBA-M to check three NPC conversations.",
+  "FFR 팀의 기존 한국어 번역을 바탕으로 Xagros가 보완하는 GBA 한국어화 프로젝트입니다. 셀시우스·다오스·왈큐레와 대화할 때 이름이 깨지던 문제를 고쳤습니다. 일본어 원본에 직접 적용하는 8MiB 누적 패치입니다.": "A GBA Korean localization by Xagros based on the FFR team’s translation. This update fixes garbled names in conversations with Celsius, Dhaos and Valkyrie. Apply this cumulative patch to the Japanese original to produce an 8 MiB ROM.",
+  "v1.1f — 셀시우스·다오스·왈큐레 이름 복구": "v1.1f — Celsius, Dhaos and Valkyrie dialogue names",
+  "셀시우스·다오스·왈큐레와 대화할 때 이름이 깨지던 문제를 고쳤습니다. 일본어 원본에 직접 적용하는 8MiB 누적 패치입니다.": "This update fixes garbled names in conversations with Celsius, Dhaos and Valkyrie. Apply this cumulative patch to the Japanese original to produce an 8 MiB ROM.",
+  "v1.1f 결과 (8388608 bytes) SHA-256": "v1.1f output (8388608 bytes) SHA-256",
+  "셀시우스·다오스·왈큐레의 대화창 이름 복구": "Restored the dialogue names for Celsius, Dhaos and Valkyrie.",
+  "기존 문자열 시작 위치와 포인터 10,371개 유지": "Preserved all 10,371 text pointers and string start positions.",
+  "한국어 윤문 도구와 플러그인 갱신": "Korean editing tool and plugin updates",
+  "humanize-korean과 Graphify를 갱신하고 Claude-Mem의 데이터 이전을 점검했습니다.": "Updated humanize-korean and Graphify and checked the Claude-Mem data migration.",
+  "Remotion 스킬 12개 4.0.549, Graphify 0.9.130, HyperFrames 0.10.42, Claude-Mem 17.4.1 적용": "Updated 12 Remotion skills to 4.0.549, Graphify to 0.9.130, HyperFrames to 0.10.42 and Claude-Mem to 17.4.1."
 }

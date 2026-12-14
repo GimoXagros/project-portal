@@ -3,6 +3,18 @@
   "displayName": "AI Work Skills",
   "entries": [
     {
+      "id": "ai-work-skills-v2026-12-14-1",
+      "version": "v2026.12.14.1",
+      "date": "2026-12-14",
+      "title": "한국어 윤문 도구와 플러그인 갱신",
+      "summary": "humanize-korean과 Graphify를 갱신하고 Claude-Mem의 데이터 이전을 점검했습니다.",
+      "changes": [
+        "Remotion 스킬 12개 4.0.549, Graphify 0.9.130, HyperFrames 0.10.42, Claude-Mem 17.4.1 적용"
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.14.1",
+      "status": "release"
+    },
+    {
       "id": "ai-work-skills-v2026-12-02-1",
       "version": "v2026.12.02.1",
       "date": "2026-12-02",
