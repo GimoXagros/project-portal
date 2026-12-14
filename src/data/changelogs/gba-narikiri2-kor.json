@@ -3,6 +3,19 @@
   "displayName": "테일즈 오브 더 월드 나리키리 던전2",
   "entries": [
     {
+      "id": "gba-narikiri2-kor-v1-1f",
+      "version": "v1.1f",
+      "date": "2026-12-14",
+      "title": "v1.1f — 셀시우스·다오스·왈큐레 이름 복구",
+      "summary": "셀시우스·다오스·왈큐레와 대화할 때 이름이 깨지던 문제를 고쳤습니다. 일본어 원본에 직접 적용하는 8MiB 누적 패치입니다.",
+      "changes": [
+        "셀시우스·다오스·왈큐레의 대화창 이름 복구",
+        "기존 문자열 시작 위치와 포인터 10,371개 유지"
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1f",
+      "status": "prerelease"
+    },
+    {
       "id": "gba-narikiri2-kor-v1-1e",
       "version": "v1.1e",
       "date": "2026-12-06",

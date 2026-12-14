@@ -715,5 +715,20 @@
       "Aligned Intelligence values on the status screen and in the costume and monster catalogs.",
       "Loaded suspend saves on mGBA and VBA-M to check three NPC conversations."
     ]
+  },
+  "gba-narikiri2-kor-v1-1f": {
+    "title": "Celsius, Dhaos and Valkyrie dialogue names",
+    "summary": "This update fixes garbled names in conversations with Celsius, Dhaos and Valkyrie. Apply this cumulative patch to the Japanese original to produce an 8 MiB ROM.",
+    "changes": [
+      "Restored the dialogue names for Celsius, Dhaos and Valkyrie.",
+      "Preserved all 10,371 text pointers and string start positions."
+    ]
+  },
+  "ai-work-skills-v2026-12-14-1": {
+    "title": "Korean editing tool and plugin updates",
+    "summary": "Updated humanize-korean and Graphify and checked the Claude-Mem data migration.",
+    "changes": [
+      "Updated 12 Remotion skills to 4.0.549, Graphify to 0.9.130, HyperFrames to 0.10.42 and Claude-Mem to 17.4.1."
+    ]
   }
 }
