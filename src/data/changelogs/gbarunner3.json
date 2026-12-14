@@ -5,6 +5,8 @@
     {
       "id": "gbarunner3-custom-v0-2-2",
       "version": "custom-v0.2.2",
+      "devNoteUrl": "https://gimoxagros.tistory.com/60",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/61",
       "date": "2026-12-14",
       "title": "FLASH 저장 중 오디오 처리와 화면 전환 개선",
       "summary": "Pokémon Lazarus의 도시 이름 배너와 Unbound의 Ace 전투 도입부가 더 빨리 지나갑니다. 저장 확인 시점에 따라 잡음이 생길 수 있어 실기 재검증이 필요합니다.",
