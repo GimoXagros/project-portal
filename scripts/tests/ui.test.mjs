@@ -2,7 +2,7 @@ import { after, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
+import { renderToReadableStream, renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 
 // Vite compiles the real JSX. No duplicate hand-written component fixtures.
@@ -10,7 +10,9 @@ const server = await createServer({ server: { middlewareMode: true, hmr: false, 
 after(() => server.close())
 const render = async (name, props) => {
   const { default: Component } = await server.ssrLoadModule(`/src/components/${name}.jsx`)
-  return renderToStaticMarkup(createElement(Component, props))
+  const stream = await renderToReadableStream(createElement(Component, props))
+  // Streaming SSR separates adjacent text nodes with hydration comments.
+  return (await new Response(stream).text()).replaceAll('<!-- -->', '')
 }
 test('empty catalog renders safely', async () => {
   assert.match(await render('ProjectGrid', { projects: [] }), /아직 공개된 프로젝트가 없습니다/)
@@ -290,4 +292,22 @@ test('source-only release exposes installation and release notes without unavail
   assert.match(html, /저장소에서 설치/)
   assert.match(html, /python -X utf8 install.py/)
   assert.doesNotMatch(html, /배포 준비 중|NOT YET AVAILABLE|id="download-version"|SHA-256 복사/)
+})
+
+test('catalog previews match the current release history in both languages', async () => {
+  const catalog = await server.ssrLoadModule('/src/data/localized.js')
+  const history = await server.ssrLoadModule('/src/data/changelogs/index.js')
+  for (const language of ['ko', 'en']) {
+    const previews = catalog.getLatestUpdates(language)
+    const full = history.getAllLatestUpdates(language)
+    assert.deepEqual(previews.map(entry => entry.id), full.map(entry => entry.id))
+    for (const [index, preview] of previews.entries()) {
+      for (const key of ['title', 'summary', 'date', 'version', 'status', 'devNoteUrl', 'devNoteEnUrl', 'gameplayNotes']) {
+        assert.deepEqual(preview[key], full[index][key])
+      }
+    }
+    for (const card of catalog.getLocalizedProjects(language)) {
+      assert.ok(!card.downloadVersions && !card.webPatcher && !card.installGuide)
+    }
+  }
 })

@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createContext, runInContext } from 'node:vm'
+import { loadPatchEngine, patcherScripts } from '../../src/utils/patchEngine.js'
 
 const vendor = new URL('../../public/vendor/rom-patcher-js/v3.2.1/', import.meta.url)
 
@@ -14,11 +15,7 @@ function loadEngine() {
     HTMLElement: class HTMLElement {},
   })
   context.window = context
-  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
-  const scripts = [...html.matchAll(/<script\b([^>]*)src="\.\/vendor\/rom-patcher-js\/v3\.2\.1\/([^"]+)"([^>]*)><\/script>/g)]
-  assert.equal(scripts.length, 4)
-  for (const [, before, file, after] of scripts) {
-    assert.doesNotMatch(before + after, /\b(?:type|async|defer)\b/, 'patcher scripts must retain ordered classic execution')
+  for (const file of patcherScripts) {
     runInContext(readFileSync(new URL(file, vendor), 'utf8'), context, { filename: file })
   }
   return context
@@ -113,4 +110,34 @@ test('all registered public patches parse with their declared ROM sizes', () => 
       }
     }
   }
+})
+
+test('patch engine loads classic scripts once in order and retries a failed download', async t => {
+  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
+  assert.doesNotMatch(html, /vendor\/rom-patcher-js/)
+  const requested = []
+  const context = createContext({ document: { documentElement: { dataset: {} } } })
+  context.window = context
+  const previous = { window: globalThis.window, document: globalThis.document }
+  t.after(() => Object.assign(globalThis, previous))
+  globalThis.window = context
+  globalThis.document = {
+    createElement: () => ({ remove() {} }),
+    head: {
+      append(script) {
+        assert.equal(script.type, undefined)
+        requested.push(script.src)
+        if (requested.length === 2) return queueMicrotask(() => script.onerror())
+        const file = new URL('../../public/' + script.src, import.meta.url)
+        runInContext(readFileSync(file, 'utf8'), context)
+        queueMicrotask(() => script.onload())
+      },
+    },
+  }
+  await assert.rejects(loadPatchEngine())
+  const [first, second] = await Promise.all([loadPatchEngine(), loadPatchEngine()])
+  assert.equal(first.version, 'v3.2.1')
+  assert.equal(first, second)
+  assert.deepEqual(requested, [patcherScripts[0], patcherScripts[1], ...patcherScripts.slice(1)]
+    .map(file => './vendor/rom-patcher-js/v3.2.1/' + file))
 })

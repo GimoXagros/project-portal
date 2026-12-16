@@ -1,6 +1,7 @@
 import { useLanguage } from '../hooks/useLanguage'
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Download, ExternalLink, FileCheck2, LoaderCircle, ShieldCheck, Upload } from 'lucide-react'
+import { loadPatchEngine } from '../utils/patchEngine'
 import { assetUrl } from '../utils/projectMeta'
 import { formatByteSize, sha256Hex } from '../utils/fileIntegrity'
 
@@ -91,7 +92,8 @@ export default function BrowserPatcher({ project }) {
       if (patchBuffer.byteLength !== sourceInfo.patch.size) throw patchError('내장 패치 파일의 크기가 등록 정보와 다릅니다.', 'The bundled patch has an unexpected file size.')
       if (await sha256Hex(patchBuffer) !== sourceInfo.patch.sha256) throw patchError('내장 패치 파일의 SHA-256 검증에 실패했습니다.', 'The bundled patch failed SHA-256 verification.')
 
-      const engine = window.NarikiriRomPatcher
+      const engine = await loadPatchEngine()
+      if (operation !== operationId.current) return
       if (engine?.version !== config.engineVersion) throw patchError('RomPatcher.js 엔진을 불러오지 못했거나 버전이 다릅니다.', 'The RomPatcher.js engine is missing or its version does not match.')
       const output = engine.applyBps(inputBuffer, patchBuffer)
       if (output.byteLength !== selected.output.size) throw patchError('패치 결과의 크기가 예상과 다릅니다.', 'The patched file has an unexpected size.')
