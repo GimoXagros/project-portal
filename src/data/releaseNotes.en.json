@@ -738,5 +738,29 @@
       "In melonDS DS mode, the banner dropped from 520 to 205 frames and the Ace intro at High audio quality from 1,166 to 221 frames.",
       "From v0.2.1, back up saves, RTC sidecars and personal settings, then replace only GBARunner3.nds. All 304 configurations are unchanged."
     ]
+  },
+  "gameyob-v0-5-14": {
+    "title": "Display and menu fixes in the FF8A reissue",
+    "summary": "If you installed the first v0.5.14 build (dd1e213f2230), download it again. The filenames and version are identical. Check the revision or SHA-256 to identify the reissue.",
+    "changes": [
+      "The reporter confirmed that FF8A eliminated the white line during L fast-forward in Castlevania Legends on a 3DS in DS mode with DSpico.",
+      "Fixed a freeze when opening the menu and improved handling of pending saves across resets."
+    ]
+  },
+  "gbarunner3-custom-v0-2-3": {
+    "title": "Audio during saves and faster wild encounters",
+    "summary": "Sound DMA stays active during FLASH saves. Grass encounters start faster in Pokémon Lazarus and Emerald Seaglass.",
+    "changes": [
+      "When upgrading from v0.2.2, back up your files and replace only GBARunner3.nds. All 304 game configurations are unchanged.",
+      "Reduced repeated audio reads in Pokémon Unbound at High quality. Comparisons used a modified melonDS build. Hardware timing and listening tests are pending."
+    ]
+  },
+  "nitroswan-v0-7-7-custom-r13": {
+    "title": "Background tile protection and RAM cheat fixes",
+    "summary": "Fixed overwrites of visible background tiles and a Data abort error when using RAM cheats.",
+    "changes": [
+      "NitroSwan looks for a matching .cht file beside the ROM, then in /nitroswan and /data/nitroswan. Back it up first because enabled cheats are saved to that file.",
+      "Cartridge saves are isolated when switching ROMs. The final r13 build passed DS and DSi ARM checks and a melonDS battle comparison. Hardware retesting and a Final Lap graphics fix are pending."
+    ]
   }
 }

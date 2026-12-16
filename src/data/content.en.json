@@ -411,5 +411,21 @@
   "Remotion 스킬 12개 4.0.549, Graphify 0.9.130, HyperFrames 0.10.42, Claude-Mem 17.4.1 적용": "Updated 12 Remotion skills to 4.0.549, Graphify to 0.9.130, HyperFrames to 0.10.42 and Claude-Mem to 17.4.1.",
   "FLASH 저장 중 오디오 처리와 화면 전환 개선": "FLASH save audio and faster transitions",
   "Pokémon Lazarus의 도시 이름 배너와 Unbound의 Ace 전투 도입부가 더 빨리 지나갑니다. 저장 확인 시점에 따라 잡음이 생길 수 있어 실기 재검증이 필요합니다.": "The city banner in Pokémon Lazarus and the Ace battle intro in Unbound finish sooner. Save timing can still affect audio crackle. Hardware retesting is pending.",
-  "GBARunner3 v0.2.2 정식 패키지": "GBARunner3 v0.2.2 stable package"
+  "GBARunner3 v0.2.2 정식 패키지": "GBARunner3 v0.2.2 stable package",
+  "화면 전환과 메뉴 멈춤 수정 · FF8A 재배포": "Display and menu fixes in the FF8A reissue",
+  "v0.5.14 초기판(dd1e213f2230)을 설치했다면 다시 받으세요. 버전과 파일명이 같으므로 리비전이나 SHA-256으로 수정본을 확인하세요.": "If you installed the first v0.5.14 build (dd1e213f2230), download it again. The filenames and version are identical. Check the revision or SHA-256 to identify the reissue.",
+  "3DS의 DS 모드에서 DSpico로 Castlevania Legends를 실행한 제보자가 L 배속 중 흰 가로줄이 사라진 것을 확인했습니다.": "The reporter confirmed that FF8A eliminated the white line during L fast-forward in Castlevania Legends on a 3DS in DS mode with DSpico.",
+  "메뉴를 열 때 기기가 멈추던 문제를 고치고 재시작 직전의 저장 처리를 보완했습니다.": "Fixed a freeze when opening the menu and improved handling of pending saves across resets.",
+  "GBARunner3 v0.2.3 정식 패키지": "GBARunner3 v0.2.3 stable package",
+  "저장 중 사운드 처리와 풀숲 전투 전환 개선": "Audio during saves and faster wild encounters",
+  "FLASH 저장 중에도 사운드 DMA가 동작합니다. Pokémon Lazarus와 Emerald Seaglass에서 풀숲 전투로 더 빨리 전환됩니다.": "Sound DMA stays active during FLASH saves. Grass encounters start faster in Pokémon Lazarus and Emerald Seaglass.",
+  "v0.2.2에서 업데이트할 때는 백업 후 GBARunner3.nds만 교체하세요. 게임별 설정 304개는 그대로입니다.": "When upgrading from v0.2.2, back up your files and replace only GBARunner3.nds. All 304 game configurations are unchanged.",
+  "Pokémon Unbound의 High 음질 설정에서 오디오 데이터를 반복해서 읽는 횟수를 줄였습니다. 비교 시험은 수정한 melonDS에서 진행했으며 실기 속도와 음질은 추가 확인이 필요합니다.": "Reduced repeated audio reads in Pokémon Unbound at High quality. Comparisons used a modified melonDS build. Hardware timing and listening tests are pending.",
+  "배경 타일 보호와 RAM 치트 오류 수정": "Background tile protection and RAM cheat fixes",
+  "화면에 표시 중인 배경 타일이 덮이는 문제와 RAM 치트를 사용할 때 발생하던 Data abort 오류를 수정했습니다.": "Fixed overwrites of visible background tiles and a Data abort error when using RAM cheats.",
+  "ROM 옆의 같은 이름을 가진 .cht 파일을 먼저 찾고 /nitroswan, /data/nitroswan 순으로 확인합니다. 치트 설정이 파일에 저장되므로 변경 전에 백업하세요.": "NitroSwan looks for a matching .cht file beside the ROM, then in /nitroswan and /data/nitroswan. Back it up first because enabled cheats are saved to that file.",
+  "ROM 전환 시 저장 데이터를 분리합니다. 최종 r13은 DS·DSi ARM 검사와 melonDS 전투 비교를 거쳤습니다. 최종 빌드의 실기 재검사와 Final Lap 그래픽 수정은 남아 있습니다.": "Cartridge saves are isolated when switching ROMs. The final r13 build passed DS and DSi ARM checks and a melonDS battle comparison. Hardware retesting and a Final Lap graphics fix are pending.",
+  "Nintendo DS·DS Lite 또는 일반 DS-mode: NitroSwan-DS-0.7.7-custom.r13.nds 사용": "DS, DS Lite or standard DS mode: use NitroSwan-DS-0.7.7-custom.r13.nds.",
+  "Nintendo DSi 또는 Nintendo 3DS의 DSpico/Pico Loader: NitroSwan-DSi-0.7.7-custom.r13.nds 권장": "DSi or DSpico/Pico Loader on a Nintendo 3DS: use NitroSwan-DSi-0.7.7-custom.r13.nds.",
+  "GameYob v0.5.14는 파일명이 같은 두 빌드가 있습니다. 초기판(dd1e213f2230)을 받았다면 FF8A 수정본으로 교체하세요.": "Two GameYob v0.5.14 builds share the same filenames. Replace the initial build (dd1e213f2230) with the FF8A reissue."
 }

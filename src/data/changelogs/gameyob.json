@@ -3,6 +3,19 @@
   "displayName": "GameYob Custom",
   "entries": [
     {
+      "id": "gameyob-v0-5-14",
+      "version": "v0.5.14",
+      "date": "2026-12-16",
+      "title": "화면 전환과 메뉴 멈춤 수정 · FF8A 재배포",
+      "summary": "v0.5.14 초기판(dd1e213f2230)을 설치했다면 다시 받으세요. 버전과 파일명이 같으므로 리비전이나 SHA-256으로 수정본을 확인하세요.",
+      "changes": [
+        "3DS의 DS 모드에서 DSpico로 Castlevania Legends를 실행한 제보자가 L 배속 중 흰 가로줄이 사라진 것을 확인했습니다.",
+        "메뉴를 열 때 기기가 멈추던 문제를 고치고 재시작 직전의 저장 처리를 보완했습니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.14",
+      "status": "release"
+    },
+    {
       "id": "gameyob-v0-5-13",
       "version": "v0.5.13",
       "devNoteUrl": "https://gimoxagros.tistory.com/55",

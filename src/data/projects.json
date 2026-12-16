@@ -3,7 +3,7 @@
     "id": "gameyob",
     "demo": false,
     "title": "GameYob Custom",
-    "titleOriginal": "GameYob Custom v0.5.13",
+    "titleOriginal": "GameYob Custom v0.5.14",
     "subtitle": "Nintendo DS·DSi용 Game Boy 계열 에뮬레이터 커스텀 빌드",
     "description": "Game Boy, Game Boy Color와 Super Game Boy 계열을 Nintendo DS·DSi에서 실행하는 에뮬레이터입니다.",
     "type": "emulator",
@@ -13,12 +13,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "work-in-progress",
-    "version": "v0.5.13",
+    "version": "v0.5.14",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-11-25",
-    "lastUpdated": "2026-11-25",
+    "releaseDate": "2026-12-16",
+    "lastUpdated": "2026-12-16",
     "repository": "https://github.com/GimoXagros/GameYob",
-    "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.13",
+    "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.14",
     "issuesUrl": "https://github.com/GimoXagros/GameYob/issues",
     "upstream": {
       "name": "Stewmath/GameYob",
@@ -39,6 +39,7 @@
     },
     "screenshots": [],
     "features": [
+      "메뉴를 열 때 기기가 멈추던 문제를 고치고 재시작 직전의 저장 처리를 보완했습니다.",
       "EZFlash 3-in-1 진동 처리를 BlocksDS의 공개 libnds API로 교체했습니다. 실물 진동 팩 검수는 남아 있습니다.",
       "Game Boy·Game Boy Color·Super Game Boy 계열 실행",
       "ROM 반복 실행 안정화와 SGB 보더 탐색 분리",
@@ -55,6 +56,7 @@
       "사용자가 합법적으로 확보한 게임 ROM"
     ],
     "compatibility": [
+      "3DS의 DS 모드에서 DSpico로 Castlevania Legends를 실행한 제보자가 L 배속 중 흰 가로줄이 사라진 것을 확인했습니다.",
       "배포 ZIP에 gameyob.nds·gameyob_dsi.nds와 영어·일본어·한국어 안내 포함",
       "Nintendo 3DS DS 모드+DSpico에서 전반적인 안정성·성능에 만족한다는 사용자 보고가 있으나 모든 게임·기기 검증은 아닙니다.",
       "고정 BlocksDS 1.22.2 DS/DSi 빌드와 합성 회귀·패키지 검사는 실제 게임·SD 경로 전체를 보증하지 않습니다."
@@ -66,7 +68,7 @@
       "합법적으로 확보한 게임 ROM을 사용해 실행하고 릴리스 주의사항을 확인합니다."
     ],
     "notes": [
-      "Castlevania Legends에서 L 배속 중 간헐적인 얇은 흰 가로줄은 미해결 이슈 #8입니다. 화면 문제 전체가 수정됐다고 보증하지 않습니다.",
+      "GameYob v0.5.14는 파일명이 같은 두 빌드가 있습니다. 초기판(dd1e213f2230)을 받았다면 FF8A 수정본으로 교체하세요.",
       "프린터 BMP는 ROM 옆에 임시 .tmp 파일을 거쳐 번호형으로 저장됩니다. SD 여유 공간을 확보하고 기존 출력물을 보존하세요. 실제 종이·다중 인쇄·여백·노출 표현은 보증하지 않습니다.",
       "진동 드라이버 교체 후 DS·DSi 빌드와 회귀 검사를 통과했습니다. 두 ZIP의 실행 파일명은 다르지만 설정과 저장 파일은 공유할 수 있으니 백업하세요.",
       "상태 로딩은 구조를 먼저 검사하지만 완전한 트랜잭션 방식은 아니므로 특히 구버전 상태 파일은 백업 권장",
@@ -90,7 +92,7 @@
       }
     ],
     "license": "저장소 라이선스 및 구성요소 조건 확인",
-    "fileSize": "838169 bytes",
+    "fileSize": "862502 bytes",
     "tags": [
       "Game Boy",
       "Game Boy Color",
@@ -102,20 +104,45 @@
     "downloads": [
       {
         "label": "통합 패키지",
-        "filename": "gameyob-v0.5.13.zip",
-        "size": "838169 bytes",
-        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.13/gameyob-v0.5.13.zip",
-        "sha256": "aff7cd972b92cb841cb80beda258eba2724b72248d49b607db906e97ccebaa26"
+        "filename": "gameyob-v0.5.14.zip",
+        "size": "862502 bytes",
+        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.14/gameyob-v0.5.14.zip",
+        "sha256": "55aad58d5c1ec9bf9ae5a3c76e0b13abe1f708548406953273c1e022ca064c0e"
       },
       {
         "label": "별도 실행 파일명 패키지",
-        "filename": "gameyob-custom-v0.5.13.zip",
-        "size": "838393 bytes",
-        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.13/gameyob-custom-v0.5.13.zip",
-        "sha256": "5f5732b216a07f1507fec98b22598bbb2703abb0012c0d1f66f6b0ad9847d91a"
+        "filename": "gameyob-custom-v0.5.14.zip",
+        "size": "839892 bytes",
+        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.14/gameyob-custom-v0.5.14.zip",
+        "sha256": "c621600a1732711bf0a33fe112370dab7509caccb1012a6c73ce86479dbf42b0"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "v0.5.14",
+        "releaseDate": "2026-12-16",
+        "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.14",
+        "downloads": [
+          {
+            "label": "통합 패키지",
+            "filename": "gameyob-v0.5.14.zip",
+            "size": "862502 bytes",
+            "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.14/gameyob-v0.5.14.zip",
+            "sha256": "55aad58d5c1ec9bf9ae5a3c76e0b13abe1f708548406953273c1e022ca064c0e"
+          },
+          {
+            "label": "별도 실행 파일명 패키지",
+            "filename": "gameyob-custom-v0.5.14.zip",
+            "size": "839892 bytes",
+            "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.14/gameyob-custom-v0.5.14.zip",
+            "sha256": "c621600a1732711bf0a33fe112370dab7509caccb1012a6c73ce86479dbf42b0"
+          }
+        ],
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "title": "화면 전환과 메뉴 멈춤 수정 · FF8A 재배포",
+        "summary": "v0.5.14 초기판(dd1e213f2230)을 설치했다면 다시 받으세요. 버전과 파일명이 같으므로 리비전이나 SHA-256으로 수정본을 확인하세요."
+      },
       {
         "version": "v0.5.13",
         "releaseDate": "2026-11-25",
@@ -316,7 +343,7 @@
     "id": "gbarunner3",
     "demo": false,
     "title": "GBARunner3 Custom",
-    "titleOriginal": "GBARunner3 Custom v0.2.2 (Stable)",
+    "titleOriginal": "GBARunner3 Custom v0.2.3 (Stable)",
     "subtitle": "Nintendo DS 계열에서 GBA 소프트웨어 실행을 지원하는 커스텀 호환 계층",
     "description": "직접 실행, 패치와 에뮬레이션 요소를 결합해 Nintendo DS 계열에서 GBA 소프트웨어 실행을 지원하는 호환 계층입니다.",
     "type": "utility",
@@ -326,12 +353,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "released",
-    "version": "custom-v0.2.2",
+    "version": "custom-v0.2.3",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-14",
-    "lastUpdated": "2026-12-14",
+    "releaseDate": "2026-12-16",
+    "lastUpdated": "2026-12-16",
     "repository": "https://github.com/GimoXagros/GBARunner3",
-    "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.2",
+    "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.3",
     "issuesUrl": "https://github.com/GimoXagros/GBARunner3/issues",
     "upstream": {
       "name": "Gericom/GBARunner3",
@@ -352,6 +379,7 @@
     },
     "screenshots": [],
     "features": [
+      "FLASH 저장 중에도 사운드 DMA가 동작합니다. Pokémon Lazarus와 Emerald Seaglass에서 풀숲 전투로 더 빨리 전환됩니다.",
       "FLASH1M_V102·V103 게임의 저장 칩을 에뮬레이션해 Emerald Seaglass v3.0과 Pokémon Lazarus v2.0이 원래 저장 드라이버로 128 KiB .sav 파일을 읽고 씁니다.",
       "Nintendo DS 계열에서 GBA 소프트웨어 실행",
       "RTC BCD 시각 처리 보완과 기존 RTC 파일의 명시적 전환",
@@ -369,6 +397,7 @@
       "사용자가 합법적으로 확보한 GBA ROM"
     ],
     "compatibility": [
+      "Pokémon Unbound의 High 음질 설정에서 오디오 데이터를 반복해서 읽는 횟수를 줄였습니다. 비교 시험은 수정한 melonDS에서 진행했으며 실기 속도와 음질은 추가 확인이 필요합니다.",
       "저장 중 소리 끊김을 줄이고 Pokémon Unbound의 Cloud Burst가 Ready 화면을 지나 진행되도록 수정했습니다. Nintendo 2DS와 DSpico에서 두 문제의 해결을 확인했습니다.",
       "Nintendo 2DS에서 Seaglass 타이틀, 마을, 전투, 저장 메뉴까지 확인했습니다.",
       "별도 수정한 melonDS의 DS 모드에서 두 게임 모두 저장하고 종료한 뒤 다시 실행해 Continue로 진행 상황을 복원했습니다.",
@@ -385,6 +414,7 @@
       "릴리스 문서와 런처 안내에 따라 합법적으로 확보한 게임을 실행합니다."
     ],
     "notes": [
+      "v0.2.2에서 업데이트할 때는 백업 후 GBARunner3.nds만 교체하세요. 게임별 설정 304개는 그대로입니다.",
       "Seaglass는 새 게임 등록 시 카트리지 시계를 초기화해 자정을 표시할 수 있습니다. 2DS 실기에서 두 게임의 저장 후 재시작과 RTC 정확도는 추가 확인이 필요합니다.",
       "중요한 저장과 개인 설정을 먼저 백업하고 복사본으로 저장→정상 종료→재시작→로드를 확인하세요.",
       "SAVE ERROR 화면에서는 SD 카드를 그대로 두고 전원 버튼을 길게 눌러 종료하세요. 자동 복구나 손실 데이터 복원은 제공하지 않습니다.",
@@ -407,7 +437,7 @@
       }
     ],
     "license": "LICENSE.md 및 개별 구성요소 조건 확인",
-    "fileSize": "403043 bytes",
+    "fileSize": "405088 bytes",
     "hashes": [
       {
         "label": "ZIP 내부 GBARunner3.nds SHA-256",
@@ -424,14 +454,32 @@
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "GBARunner3 v0.2.2 정식 패키지",
+        "label": "GBARunner3 v0.2.3 정식 패키지",
         "filename": "GBARunner3-Custom.zip",
-        "size": "403043 bytes",
-        "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.2/GBARunner3-Custom.zip",
-        "sha256": "47280e75378fdc56cf939867da224934a08b04e099f3e1f46ebef41b90bec546"
+        "size": "405088 bytes",
+        "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.3/GBARunner3-Custom.zip",
+        "sha256": "eb86b0e1f9dbebd875d8ba298448e2ff96721a477cead35f6c65889d77b7389c"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "custom-v0.2.3",
+        "releaseDate": "2026-12-16",
+        "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.3",
+        "downloads": [
+          {
+            "label": "GBARunner3 v0.2.3 정식 패키지",
+            "filename": "GBARunner3-Custom.zip",
+            "size": "405088 bytes",
+            "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.3/GBARunner3-Custom.zip",
+            "sha256": "eb86b0e1f9dbebd875d8ba298448e2ff96721a477cead35f6c65889d77b7389c"
+          }
+        ],
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "title": "저장 중 사운드 처리와 풀숲 전투 전환 개선",
+        "summary": "FLASH 저장 중에도 사운드 DMA가 동작합니다. Pokémon Lazarus와 Emerald Seaglass에서 풀숲 전투로 더 빨리 전환됩니다."
+      },
       {
         "version": "custom-v0.2.2",
         "releaseDate": "2026-12-14",
@@ -625,7 +673,7 @@
     "id": "nitroswan",
     "demo": false,
     "title": "NitroSwan Custom",
-    "titleOriginal": "NitroSwan Custom v0.7.7-custom.r12",
+    "titleOriginal": "NitroSwan Custom v0.7.7-custom.r13",
     "subtitle": "Nintendo DS·DSi 및 호환 런처용 WonderSwan 계열 에뮬레이터",
     "description": "Bandai WonderSwan, WonderSwan Color, SwanCrystal과 PocketChallenge V2에 대응하는 에뮬레이터입니다.",
     "type": "emulator",
@@ -635,12 +683,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "work-in-progress",
-    "version": "v0.7.7-custom.r12",
+    "version": "v0.7.7-custom.r13",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-03",
-    "lastUpdated": "2026-12-03",
+    "releaseDate": "2026-12-16",
+    "lastUpdated": "2026-12-16",
     "repository": "https://github.com/GimoXagros/NitroSwan",
-    "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r12",
+    "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r13",
     "issuesUrl": "https://github.com/GimoXagros/NitroSwan/issues",
     "upstream": {
       "name": "FluBBaOfWard/NitroSwan",
@@ -661,6 +709,7 @@
     },
     "screenshots": [],
     "features": [
+      "화면에 표시 중인 배경 타일이 덮이는 문제와 RAM 치트를 사용할 때 발생하던 Data abort 오류를 수정했습니다.",
       "카트리지 RTC의 분 주기 신호와 월말·윤년 처리, 12시간·24시간 변환을 바로잡았습니다.",
       "WonderSwan 계열·PocketChallenge V2 실행",
       "DS·DSi 빌드 분리 제공",
@@ -677,9 +726,9 @@
       "사용자가 합법적으로 확보한 게임 ROM"
     ],
     "compatibility": [
-      "Nintendo DS·DS Lite 또는 일반 DS-mode: NitroSwan-DS-0.7.7-custom.r12.nds 사용",
-      "Nintendo DSi 또는 Nintendo 3DS의 DSpico/Pico Loader: NitroSwan-DSi-0.7.7-custom.r12.nds 권장",
-      "DS·DSi 각각 linked-ARM 60건, ABI 8개 심볼·10개 경로와 Python 검사 80건, host C 검사·전체 빌드·NDS 구조 검증 통과 기록"
+      "Nintendo DS·DS Lite 또는 일반 DS-mode: NitroSwan-DS-0.7.7-custom.r13.nds 사용",
+      "Nintendo DSi 또는 Nintendo 3DS의 DSpico/Pico Loader: NitroSwan-DSi-0.7.7-custom.r13.nds 권장",
+      "ROM 전환 시 저장 데이터를 분리합니다. 최종 r13은 DS·DSi ARM 검사와 melonDS 전투 비교를 거쳤습니다. 최종 빌드의 실기 재검사와 Final Lap 그래픽 수정은 남아 있습니다."
     ],
     "installGuide": [
       "기기에 맞는 통합 패키지 또는 개별 NDS 빌드를 선택합니다.",
@@ -687,6 +736,7 @@
       "위의 확인된 환경·사용 범위에서 선택한 빌드를 런처 안내에 따라 복사하고 게임을 실행합니다."
     ],
     "notes": [
+      "ROM 옆의 같은 이름을 가진 .cht 파일을 먼저 찾고 /nitroswan, /data/nitroswan 순으로 확인합니다. 치트 설정이 파일에 저장되므로 변경 전에 백업하세요.",
       "One Piece·Digimon 캐릭터 잔상과 록맨&포르테·배경 팔레트 수정은 직전 crystal-mono 테스트판의 사용자 실기 확인에 근거합니다.",
       "r11은 CI에서 DS·DSi 프로필의 RTC 동작을 검사했습니다. 최종 파일명의 별도 실기 재검사는 하지 않았습니다.",
       "여러 프레임 사이 BG bank 수명, 중간 표시 모드 전환, 전체 저장·실패 로드 조합과 native WonderSwan timing 검증은 남아 있습니다.",
@@ -707,7 +757,7 @@
       }
     ],
     "license": "저장소 라이선스 및 구성요소 조건 확인",
-    "fileSize": "666249 bytes",
+    "fileSize": "667866 bytes",
     "tags": [
       "WonderSwan",
       "SwanCrystal",
@@ -719,27 +769,59 @@
     "downloads": [
       {
         "label": "통합 패키지",
-        "filename": "NitroSwan-v0.7.7-custom.r12.zip",
-        "size": "666249 bytes",
-        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r12/NitroSwan-v0.7.7-custom.r12.zip",
-        "sha256": "b922d9cb67da48a79ff08efde5669b7a5ade2bc699c1947d8c1c17e8af6f7316"
+        "filename": "NitroSwan-v0.7.7-custom.r13.zip",
+        "size": "667866 bytes",
+        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r13/NitroSwan-v0.7.7-custom.r13.zip",
+        "sha256": "7325a9af752c3094506e4c20776bfbe6ab789f96af5d2baa41574e2f243505d4"
       },
       {
         "label": "Nintendo DS 빌드",
-        "filename": "NitroSwan-DS-0.7.7-custom.r12.nds",
-        "size": "568320 bytes",
-        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r12/NitroSwan-DS-0.7.7-custom.r12.nds",
-        "sha256": "d3abd862c34fdf58f56934b3628fd05170079113647c0f0f8a79d56fc7b5d672"
+        "filename": "NitroSwan-DS-0.7.7-custom.r13.nds",
+        "size": "569344 bytes",
+        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r13/NitroSwan-DS-0.7.7-custom.r13.nds",
+        "sha256": "b6750ae1fcbb71814c50a9a70f80ec242c780ab0d6cf9a67c648a8fd3de471db"
       },
       {
         "label": "Nintendo DSi 빌드",
-        "filename": "NitroSwan-DSi-0.7.7-custom.r12.nds",
+        "filename": "NitroSwan-DSi-0.7.7-custom.r13.nds",
         "size": "569344 bytes",
-        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r12/NitroSwan-DSi-0.7.7-custom.r12.nds",
-        "sha256": "54b2db7fc6d0afd41f708377b43b4fd20a0cc5f7f489768a5cd28701768a4d9c"
+        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r13/NitroSwan-DSi-0.7.7-custom.r13.nds",
+        "sha256": "5338d17d24f84e81810e54f6466aa0e0b7eae2e3d0c1bf6d5b643806a6769692"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "v0.7.7-custom.r13",
+        "releaseDate": "2026-12-16",
+        "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r13",
+        "downloads": [
+          {
+            "label": "통합 패키지",
+            "filename": "NitroSwan-v0.7.7-custom.r13.zip",
+            "size": "667866 bytes",
+            "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r13/NitroSwan-v0.7.7-custom.r13.zip",
+            "sha256": "7325a9af752c3094506e4c20776bfbe6ab789f96af5d2baa41574e2f243505d4"
+          },
+          {
+            "label": "Nintendo DS 빌드",
+            "filename": "NitroSwan-DS-0.7.7-custom.r13.nds",
+            "size": "569344 bytes",
+            "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r13/NitroSwan-DS-0.7.7-custom.r13.nds",
+            "sha256": "b6750ae1fcbb71814c50a9a70f80ec242c780ab0d6cf9a67c648a8fd3de471db"
+          },
+          {
+            "label": "Nintendo DSi 빌드",
+            "filename": "NitroSwan-DSi-0.7.7-custom.r13.nds",
+            "size": "569344 bytes",
+            "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r13/NitroSwan-DSi-0.7.7-custom.r13.nds",
+            "sha256": "5338d17d24f84e81810e54f6466aa0e0b7eae2e3d0c1bf6d5b643806a6769692"
+          }
+        ],
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "title": "배경 타일 보호와 RAM 치트 오류 수정",
+        "summary": "화면에 표시 중인 배경 타일이 덮이는 문제와 RAM 치트를 사용할 때 발생하던 Data abort 오류를 수정했습니다."
+      },
       {
         "version": "v0.7.7-custom.r12",
         "releaseDate": "2026-12-03",

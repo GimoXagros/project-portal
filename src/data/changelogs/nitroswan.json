@@ -3,6 +3,19 @@
   "displayName": "NitroSwan Custom",
   "entries": [
     {
+      "id": "nitroswan-v0-7-7-custom-r13",
+      "version": "v0.7.7-custom.r13",
+      "date": "2026-12-16",
+      "title": "배경 타일 보호와 RAM 치트 오류 수정",
+      "summary": "화면에 표시 중인 배경 타일이 덮이는 문제와 RAM 치트를 사용할 때 발생하던 Data abort 오류를 수정했습니다.",
+      "changes": [
+        "ROM 옆의 같은 이름을 가진 .cht 파일을 먼저 찾고 /nitroswan, /data/nitroswan 순으로 확인합니다. 치트 설정이 파일에 저장되므로 변경 전에 백업하세요.",
+        "ROM 전환 시 저장 데이터를 분리합니다. 최종 r13은 DS·DSi ARM 검사와 melonDS 전투 비교를 거쳤습니다. 최종 빌드의 실기 재검사와 Final Lap 그래픽 수정은 남아 있습니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r13",
+      "status": "release"
+    },
+    {
       "id": "nitroswan-v0-7-7-custom-r12",
       "version": "v0.7.7-custom.r12",
       "date": "2026-12-03",

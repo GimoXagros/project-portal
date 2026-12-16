@@ -3,6 +3,19 @@
   "displayName": "GBARunner3 Custom",
   "entries": [
     {
+      "id": "gbarunner3-custom-v0-2-3",
+      "version": "custom-v0.2.3",
+      "date": "2026-12-16",
+      "title": "저장 중 사운드 처리와 풀숲 전투 전환 개선",
+      "summary": "FLASH 저장 중에도 사운드 DMA가 동작합니다. Pokémon Lazarus와 Emerald Seaglass에서 풀숲 전투로 더 빨리 전환됩니다.",
+      "changes": [
+        "v0.2.2에서 업데이트할 때는 백업 후 GBARunner3.nds만 교체하세요. 게임별 설정 304개는 그대로입니다.",
+        "Pokémon Unbound의 High 음질 설정에서 오디오 데이터를 반복해서 읽는 횟수를 줄였습니다. 비교 시험은 수정한 melonDS에서 진행했으며 실기 속도와 음질은 추가 확인이 필요합니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.3",
+      "status": "release"
+    },
+    {
       "id": "gbarunner3-custom-v0-2-2",
       "version": "custom-v0.2.2",
       "devNoteUrl": "https://gimoxagros.tistory.com/60",
