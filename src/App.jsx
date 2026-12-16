@@ -1,19 +1,19 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import useReveal from './hooks/useReveal'
 import './App.css'
-import { getLocalizedProjects, getLocalizedSite, getLocalizedFaq } from './data/localized'
+import { getLocalizedProjects, getLocalizedSite, getLocalizedFaq, getLatestUpdates } from './data/localized'
 import { useLanguage } from './hooks/useLanguage'
-import { getAllLatestUpdates, getProjectChangelog } from './data/changelogs'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import ProjectGrid from './components/ProjectGrid'
-import ProjectDetail from './components/ProjectDetail'
 import Timeline from './components/Timeline'
-import UpdatesPage from './components/UpdatesPage'
 import About from './components/About'
 import FAQ from './components/FAQ'
 import Footer from './components/Footer'
 import ReportCenter from './components/ReportCenter'
+
+const ProjectPage = lazy(() => import('./components/ProjectPage'))
+const UpdatesPage = lazy(() => import('./components/UpdatesPage'))
 
 function routeFromHash() {
   let hash = window.location.hash
@@ -30,6 +30,43 @@ function routeFromHash() {
   return { type: 'home', anchor: hash || '#top' }
 }
 
+class PageBoundary extends Component {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children
+    const { t } = this.props
+    return <main id="main-content" className="section-pad">
+      <p role="alert">{t('페이지를 불러오지 못했습니다.', 'Could not load this page.')}</p>
+      <button className="button primary" onClick={() => window.location.reload()}>{t('새로고침', 'Reload')}</button>
+    </main>
+  }
+}
+
+// Move focus after the requested page has mounted, even on a cold chunk load.
+function PageContent({ route, pageKey, previousPage, children }) {
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const anchor = route.type === 'home' && ['#top', '#projects', '#about', '#faq', '#updates', '#reports'].includes(route.anchor) ? document.getElementById(route.anchor.slice(1)) : null
+      if (anchor) anchor.scrollIntoView({ behavior: 'instant' })
+      else window.scrollTo({ top: 0, behavior: 'instant' })
+      if (previousPage.current !== pageKey) {
+        const main = document.getElementById('main-content')
+        main?.setAttribute('tabindex', '-1')
+        main?.focus({ preventScroll: true })
+      }
+      previousPage.current = pageKey
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [route, pageKey, previousPage])
+
+  return children
+}
+
 function App() {
   const { language, t } = useLanguage()
   const projects = useMemo(() => getLocalizedProjects(language), [language])
@@ -41,7 +78,7 @@ function App() {
   const previousPage = useRef(pageKey)
   useReveal(pageRef, pageKey)
   const activeProject = useMemo(() => route.type === 'project' ? projects.find((project) => project.id === route.id) : null, [route, projects])
-  const latestUpdates = useMemo(() => getAllLatestUpdates(language), [language])
+  const latestUpdates = useMemo(() => getLatestUpdates(language), [language])
 
   useEffect(() => {
     const syncRoute = () => setRoute(routeFromHash())
@@ -57,21 +94,6 @@ function App() {
     else document.title = `${site.name} | ${t('개인 게임 프로젝트 아카이브', 'Game projects and tools')}`
   }, [language, t, site, activeProject, projects, route])
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const anchor = route.type === 'home' && ['#top', '#projects', '#about', '#faq', '#updates', '#reports'].includes(route.anchor) ? document.getElementById(route.anchor.slice(1)) : null
-      if (anchor) anchor.scrollIntoView({ behavior: 'instant' })
-      else window.scrollTo({ top: 0, behavior: 'instant' })
-      if (previousPage.current !== pageKey) {
-        const main = document.getElementById('main-content')
-        main?.setAttribute('tabindex', '-1')
-        main?.focus({ preventScroll: true })
-      }
-      previousPage.current = pageKey
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [route, pageKey])
-
   const openProject = (id) => { window.location.hash = `/project/${encodeURIComponent(id)}` }
   const openUpdates = (id) => { window.location.hash = `/updates/${encodeURIComponent(id)}` }
   const navigateHome = (anchor = '#projects') => {
@@ -82,7 +104,7 @@ function App() {
   }
 
   let content
-  if (route.type === 'project') content = <ProjectDetail project={activeProject} changelog={getProjectChangelog(route.id, language)} onBack={() => navigateHome('#projects')} onOpenUpdates={openUpdates} />
+  if (route.type === 'project') content = <ProjectPage projectId={route.id} latest={latestUpdates.find(entry => entry.projectId === route.id)} onBack={() => navigateHome('#projects')} onOpenUpdates={openUpdates} />
   else if (route.type === 'updates' || route.type === 'updates-project') content = <UpdatesPage projects={projects} projectId={route.type === 'updates-project' ? route.id : null} onHome={navigateHome} onOpenProject={openProject} />
   else content = <main id="main-content">
     <div className="site-notice" role="status"><strong>{site.notice.label}</strong><p>{site.notice.text}</p></div>
@@ -97,7 +119,13 @@ function App() {
   return <div className="site-shell">
     <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); const main = document.getElementById('main-content'); main?.setAttribute('tabindex', '-1'); main?.focus(); main?.scrollIntoView() }}>{t('본문으로 건너뛰기', 'Skip to content')}</a>
     <Header site={site} routeType={route.type} pageKey={pageKey} onNavigateHome={navigateHome} />
-    <div className="page-frame" ref={pageRef} key={pageKey}>{content}</div>
+    <div className="page-frame" ref={pageRef} key={pageKey}>
+      <PageBoundary t={t}>
+        <Suspense fallback={<p className="section-pad" role="status">{t('불러오는 중…', 'Loading…')}</p>}>
+          <PageContent route={route} pageKey={pageKey} previousPage={previousPage}>{content}</PageContent>
+        </Suspense>
+      </PageBoundary>
+    </div>
     <Footer site={site} onNavigate={navigateHome} />
   </div>
 }

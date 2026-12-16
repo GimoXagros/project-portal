@@ -2,13 +2,15 @@ import { useLanguage } from '../hooks/useLanguage'
 import GithubIcon from './icons/GithubIcon'
 import { ArrowLeft, ArrowUpRight, CalendarDays } from 'lucide-react'
 import DownloadSection from './DownloadSection'
-import BrowserPatcher from './BrowserPatcher'
+import { lazy } from 'react'
 import HashInfo from './HashInfo'
 import ProjectLogo from './ProjectLogo'
 import ScreenshotGallery from './ScreenshotGallery'
 import UpdateTimeline from './UpdateTimeline'
 import ReportCenter from './ReportCenter'
 import { projectBrandStyle, getStatusLabel, getTypeLabel } from '../utils/projectMeta'
+
+const BrowserPatcher = lazy(() => import('./BrowserPatcher'))
 
 function ListBlock({ title, items, emphasis = false, headingLevel = 3 }) {
   if (!items?.length) return null
@@ -62,7 +64,7 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
       <div className="detail-main">
         <section className="detail-section intro-section" id="overview"><div className="detail-section-title"><h2>{t('프로젝트 개요', 'Project overview')}</h2></div><p className="lead-description">{project.description}</p><ListBlock title={t('핵심 기능', 'Key features')} items={project.features} /></section>
         <ScreenshotGallery compact screenshots={project.screenshots} video={project.video} />
-        <BrowserPatcher project={project} />
+        {patcher && <BrowserPatcher project={project} />}
         {(!patcher || project.downloadEnabled) && <DownloadSection project={project} />}
         <p><a className="button ghost" href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noreferrer">{t('♡ 소담이 이모티콘으로 응원하기', '♡ Support Sodam with stickers')} <ArrowUpRight size={16} aria-hidden="true" /></a></p>
         {project.installGuide?.length > 0 && <section className="detail-section" id="installation">{patcher ? <details><summary>{t('웹 패처 사용·기기 배치 안내', 'Patching and transferring files to your device')}</summary>{installation}</details> : <><div className="detail-section-title"><h2>{t('설치·사용 안내', 'Installation and usage')}</h2></div>{installation}</>}</section>}

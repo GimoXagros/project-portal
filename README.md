@@ -70,6 +70,8 @@ npm run preview
 
 대표 배포의 `releasePolicy`는 `latest-stable`(생략 시 기본값), `latest-prerelease`, `pinned` 또는 `pinned-prerelease`입니다. 정식판과 별도로 시험판을 병행할 때는 선택적인 `prerelease` 객체에 프리릴리즈 정책을 사용합니다. 최신 정책에서 구성 태그가 실제 최신 채널 태그와 다르면 각각 `LATEST_RELEASE_DRIFT` 또는 `LATEST_PRERELEASE_DRIFT`로 실패합니다. draft는 항상 거부하고 정식·프리릴리즈 표식이 서로 바뀐 경우도 실패합니다. 의도적으로 이전 버전을 유지하는 `pinned` 계열 정책에는 비어 있지 않은 `pinReason`이 필요합니다. 검증기는 버전을 자동 선택하거나 데이터를 수정하지 않습니다.
 
+홈 화면의 검색 목록과 최근 업데이트는 빌드할 때 `vite.config.js`가 프로젝트와 변경 이력 JSON에서 추려 냅니다. 상세 정보와 전체 변경 이력은 각 화면을 처음 열 때 불러옵니다. 웹 패처가 있는 프로젝트에서만 패처 화면을 불러오며, RomPatcher.js 엔진은 패치 적용 시 처음 실행합니다.
+
 날짜는 API `published_at`의 YYYY-MM-DD 부분(UTC 기준)을 보존합니다. 화면에서 다시 시간대 변환하지 않습니다. Hero는 유효한 `lastUpdated`의 최댓값을 계산하고 타임라인도 날짜로 정렬하므로 프로젝트 배열 순서에 의존하지 않습니다. 나리키리2 v1.1f의 공개일은 **2026-12-14**입니다.
 
 ## 폴더 구조

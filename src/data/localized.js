@@ -1,22 +1,16 @@
-import projects from './projects.json'
-import site from './site.json'
-import faq from './faq.json'
-import english from './content.en.json'
+import { catalog, englishCatalog, latest } from 'virtual:catalog'
 
-// Match exact source text so an updated release never shows an outdated translation.
-function translate(value) {
-  if (typeof value === 'string') return Object.hasOwn(english, value) ? english[value] : value
-  if (Array.isArray(value)) return value.map(translate)
-  if (value && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, translate(item)]))
-  }
-  return value
+const home = language => language === 'en' ? englishCatalog : catalog
+
+export const getLocalizedProjects = language => home(language).projects
+export const getLocalizedSite = language => home(language).site
+export const getLocalizedFaq = language => home(language).faq
+
+export function getLatestUpdates(language) {
+  const cards = getLocalizedProjects(language)
+  return latest.map(entry => {
+    if (language !== 'en') return entry
+    const card = cards.find(project => project.id === entry.projectId)
+    return { ...entry, ...entry.english, projectTitle: card?.title || entry.projectTitle }
+  }).sort((a, b) => b.date.localeCompare(a.date) || a.projectTitle.localeCompare(b.projectTitle, language))
 }
-
-const englishProjects = translate(projects)
-const englishSite = translate(site)
-const englishFaq = translate(faq)
-
-export const getLocalizedProjects = (language) => language === 'en' ? englishProjects : projects
-export const getLocalizedSite = (language) => language === 'en' ? englishSite : site
-export const getLocalizedFaq = (language) => language === 'en' ? englishFaq : faq
