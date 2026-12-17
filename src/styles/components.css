@@ -97,3 +97,4 @@
 .feed-heading span { font-size: .875rem; color: var(--muted); overflow-wrap: anywhere; }
 .update-feed p,.update-index-grid p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 8px 0 0; color: var(--muted); line-height: 1.7; }
 .all-updates-link { font-size: 1rem; }
+.update-feed .dev-note-link,.update-index-grid .dev-note-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--project-accent); font-size: .88rem; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }

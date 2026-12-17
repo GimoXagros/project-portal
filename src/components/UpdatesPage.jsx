@@ -1,3 +1,4 @@
+import DevNoteLink from './DevNoteLink'
 import { useLanguage } from '../hooks/useLanguage'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import UpdateTimeline from './UpdateTimeline'
@@ -23,7 +24,7 @@ export default function UpdatesPage({ projects, projectId, onHome, onOpenProject
         <section className="selected-update-project project-branded" style={projectBrandStyle(project)} aria-label={t(`${project.title} 전체 업데이트`, `All updates for ${project.title}`)}><UpdateTimeline changelog={getProjectChangelog(project.id, language)} /></section>
       </> : <section className="update-index" aria-label={t('업데이트 프로젝트 선택', 'Choose a project')}><div className="update-index-grid">{projects.map((item) => {
         const latest = getLatestProjectUpdate(item.id, language)
-        return <article className="project-branded" style={projectBrandStyle(item)} key={item.id}><time dateTime={latest?.date}>{latest?.date || '—'}</time><h2><a href={`#/updates/${item.id}`}>{item.title} <ArrowUpRight size={17} /></a></h2><span>{latest?.version || t('업데이트 없음', 'No updates')}</span><p>{latest?.summary || t('아직 기록된 업데이트가 없습니다.', 'No updates yet')}</p></article>
+        return <article className="project-branded" style={projectBrandStyle(item)} key={item.id}><time dateTime={latest?.date}>{latest?.date || '—'}</time><h2><a href={`#/updates/${item.id}`}>{item.title} <ArrowUpRight size={17} /></a></h2><span>{latest?.version || t('업데이트 없음', 'No updates')}</span><p>{latest?.summary || t('아직 기록된 업데이트가 없습니다.', 'No updates yet')}</p><DevNoteLink entry={latest} /></article>
       })}</div></section>}
     </div>
   </main>

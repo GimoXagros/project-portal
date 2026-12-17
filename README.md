@@ -296,6 +296,16 @@ Get-FileHash .\release.zip -Algorithm SHA256
 
 프로젝트 상세는 `#/project/<id>` hash route를 사용합니다. URL fragment는 HTTP 요청과 소셜 크롤러에 전달되지 않으므로 현재 Open Graph는 사이트 전체에 공통인 미리보기 한 장만 제공합니다. 프로젝트별 미리보기를 지원한다고 간주하면 안 됩니다. 프로젝트별 OG가 필요하면 향후 정적 상세 HTML 또는 프리렌더링 구조로 전환해야 합니다.
 
+## 티스토리 개발 기록 자동 연결
+
+1. 한국어 글은 티스토리 **개발 기록** 카테고리에 공개합니다. 제목에는 한글을 넣고, 본문에는 포털에 등록된 해당 버전의 GitHub 릴리스 주소(`releaseUrl`)를 링크합니다.
+2. 영문판도 같은 카테고리에 공개하고 `en-of-한국어글번호` 태그를 하나 붙입니다. 예를 들어 한국어 글이 66번이면 영문판 태그는 `en-of-66`입니다. 영문판 글 번호는 자동으로 확인합니다.
+3. GitHub Actions의 **Sync development notes**가 매시 23분에 [티스토리 공개 RSS](https://gimoxagros.tistory.com/rss)를 확인합니다. 새 연결이 있으면 해당 버전의 변경 기록에 저장하고 Pages 검증과 배포를 실행합니다. 바로 확인하려면 Actions에서 **Run workflow**를 누릅니다.
+
+홈과 업데이트 목록에는 각 최신 버전의 글만 표시합니다. 이전 글은 해당 버전의 기록에 남습니다. 번역이 아직 없으면 원문의 언어를 표시합니다. 원문이 RSS에서 빠진 뒤에도 포털에 연결돼 있다면 나중에 공개한 번역을 추가할 수 있습니다.
+
+기존 링크를 덮어쓰지 않습니다. 여러 릴리스를 다룬 원문, 중복된 번역 태그 등 연결이 모호하거나 RSS에서 이미 빠진 미등록 글은 `src/data/changelogs/<프로젝트 ID>.json`의 해당 버전에 `devNoteUrl`과 `devNoteEnUrl`을 직접 지정할 수 있습니다. 로컬에서 `node scripts/sync-dev-notes.mjs`를 실행하면 배포 없이 변경 사항을 검토할 수 있습니다.
+
 ## GitHub Pages 배포
 
 저장소 생성과 GitHub Pages 공개 배포가 완료된 사이트입니다. `.github/workflows/deploy.yml`은 `main` push 또는 수동 `workflow_dispatch` 시 실행됩니다.

@@ -1,0 +1,44 @@
+name: Sync development notes
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-dev-notes
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Match published Tistory posts to releases
+        run: node scripts/sync-dev-notes.mjs
+      - name: Validate and commit new links
+        id: links
+        run: |
+          git add -- 'src/data/changelogs/*.json'
+          if git diff --cached --quiet; then exit 0; fi
+          node scripts/validate-data.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync published Tistory development notes'
+          git push origin HEAD:main
+          echo 'updated=true' >> "$GITHUB_OUTPUT"
+      # A push made by GITHUB_TOKEN does not start the normal push workflow.
+      - name: Run the full Pages checks and deployment
+        if: steps.links.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

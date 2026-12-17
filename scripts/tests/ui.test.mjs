@@ -311,3 +311,19 @@ test('catalog previews match the current release history in both languages', asy
     }
   }
 })
+test('development note links follow language on the home feed and timeline, and label fallbacks', async () => {
+  const { LanguageContext } = await server.ssrLoadModule('/src/hooks/useLanguage.js')
+  const entry = { ...changelogFor('gameyob').entries[0], projectId: 'gameyob', devNoteUrl: 'https://gimoxagros.tistory.com/62', devNoteEnUrl: 'https://gimoxagros.tistory.com/63' }
+  for (const [name, props] of [['Timeline', { projects, updates: [entry] }], ['UpdateTimeline', { changelog: { entries: [entry] } }]]) {
+    const { default: Component } = await server.ssrLoadModule('/src/components/' + name + '.jsx')
+    const english = () => renderToStaticMarkup(createElement(LanguageContext.Provider, { value: { language: 'en', t: (_, en) => en } }, createElement(Component, props)))
+    const ko = await render(name, props)
+    assert.ok(ko.includes(entry.devNoteUrl) && !ko.includes(entry.devNoteEnUrl))
+    const en = english()
+    assert.ok(en.includes(entry.devNoteEnUrl) && !en.includes(entry.devNoteUrl))
+    const saved = entry.devNoteEnUrl
+    delete entry.devNoteEnUrl
+    assert.match(english(), /Read development notes \(Korean\)/)
+    entry.devNoteEnUrl = saved
+  }
+})

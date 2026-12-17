@@ -1,3 +1,4 @@
+import DevNoteLink from './DevNoteLink'
 import { useLanguage } from '../hooks/useLanguage'
 import { ArrowUpRight } from 'lucide-react'
 import { projectBrandStyle } from '../utils/projectMeta'
@@ -14,7 +15,7 @@ export default function Timeline({ updates, projects }) {
       const project = projects.find((item) => item.id === update.projectId)
       return <li className="project-branded" style={projectBrandStyle(project)} key={update.projectId}>
         <time dateTime={update.date}>{update.date}</time>
-        <div><div className="feed-heading"><h3><a href={`#/updates/${project.id}`}>{project.title}</a></h3><span>{update.version}</span><span>{update.status === 'prerelease' ? t('프리릴리즈', 'Pre-release') : t('정식', 'Stable')}</span></div><p>{update.summary}</p></div>
+        <div><div className="feed-heading"><h3><a href={`#/updates/${project.id}`}>{project.title}</a></h3><span>{update.version}</span><span>{update.status === 'prerelease' ? t('프리릴리즈', 'Pre-release') : t('정식', 'Stable')}</span></div><p>{update.summary}</p><DevNoteLink entry={update} /></div>
       </li>
     })}</ol>
     <a className="all-updates-link" href="#/updates">{t('전체 업데이트 보기', 'View all updates')} <ArrowUpRight size={17} /></a>
