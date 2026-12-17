@@ -13,7 +13,8 @@
         "ROM 전환 시 저장 데이터를 분리합니다. 최종 r13은 DS·DSi ARM 검사와 melonDS 전투 비교를 거쳤습니다. 최종 빌드의 실기 재검사와 Final Lap 그래픽 수정은 남아 있습니다."
       ],
       "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r13",
-      "status": "release"
+      "status": "release",
+      "devNoteUrl": "https://gimoxagros.tistory.com/66"
     },
     {
       "id": "nitroswan-v0-7-7-custom-r12",

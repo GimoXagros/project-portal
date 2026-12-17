@@ -13,7 +13,9 @@
         "메뉴를 열 때 기기가 멈추던 문제를 고치고 재시작 직전의 저장 처리를 보완했습니다."
       ],
       "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.14",
-      "status": "release"
+      "status": "release",
+      "devNoteUrl": "https://gimoxagros.tistory.com/62",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/63"
     },
     {
       "id": "gameyob-v0-5-13",
