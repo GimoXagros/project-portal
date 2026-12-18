@@ -151,7 +151,8 @@
       ],
       "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.0",
       "devNoteUrl": "https://gimoxagros.tistory.com/7",
-      "status": "release"
+      "status": "release",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/71"
     },
     {
       "id": "narikiri2-v0-9d",
