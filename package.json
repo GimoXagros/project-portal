@@ -8,6 +8,9 @@
     "build": "vite build",
     "lint": "oxlint",
     "validate:data": "node scripts/validate-data.mjs",
+    "releases:scan": "node scripts/scan-releases.mjs",
+    "test:pages": "node scripts/check-release-pages.mjs",
+    "check:publish": "npm run releases:scan && npm run check && npm run test:pages",
     "verify:releases": "node scripts/verify-releases.mjs",
     "test": "node --test scripts/tests/*.test.mjs",
     "check": "npm run validate:data && npm test && npm run verify:releases && npm run lint && npm run build",
@@ -23,6 +26,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
+    "playwright-core": "1.65.1",
     "vite": "^8.4.2"
   }
 }

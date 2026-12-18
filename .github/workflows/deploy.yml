@@ -37,7 +37,9 @@ jobs:
         run: npm test
 
       - name: Verify GitHub Release metadata
-        run: npm run verify:releases
+        run: |
+          npm run releases:scan
+          npm run verify:releases
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -46,6 +48,9 @@ jobs:
 
       - name: Build static site
         run: npm run build
+
+      - name: Test Korean and English release pages on desktop and mobile
+        run: npm run test:pages
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6

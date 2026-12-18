@@ -29,6 +29,26 @@ export async function fetchRelease(url, token, fetcher = fetch, { wait = (ms) =>
   }
 }
 
+// Compare the whole feed, including older backfills. Never follow links supplied in release bodies.
+export async function publicReleases(root, get) {
+  const releases = []
+  const seen = new Set()
+  for (let page = 1; ; page++) {
+    const rows = await get(root + '?per_page=100' + (page > 1 ? '&page=' + page : ''))
+    if (!Array.isArray(rows)) throw new Error('Invalid GitHub release list')
+    for (const r of rows) {
+      if (r?.draft === true) continue
+      if (r?.draft !== false || typeof r.prerelease !== 'boolean' || !r.tag_name ||
+          !r.published_at || !r.html_url || !Array.isArray(r.assets) || seen.has(r.tag_name)) {
+        throw new Error('Invalid or repeated public release. Retry the scan.')
+      }
+      seen.add(r.tag_name)
+      releases.push(r)
+    }
+    if (rows.length < 100) return releases
+  }
+}
+
 async function verifyReleaseRecord(record, { expectedPrerelease, token, fetcher, requestOptions }) {
   const errors = [], notices = []
   const compare = (field, actual, expected, code = 'MISMATCH') => {
@@ -45,12 +65,11 @@ async function verifyReleaseRecord(record, { expectedPrerelease, token, fetcher,
     ? `tags/${encodeURIComponent(tag)}`
     : 'latest'
   const apiRoot = `https://api.github.com/repos/${owner}/${repo}/releases`
-  const url = policy === 'latest-prerelease' ? `${apiRoot}?per_page=100` : `${apiRoot}/${endpoint}`
+  const get = url => fetchRelease(url, token, fetcher, requestOptions)
   let release
-  try { release = await fetchRelease(url, token, fetcher, requestOptions) }
+  try { release = policy === 'latest-prerelease' ? await publicReleases(apiRoot, get) : await get(`${apiRoot}/${endpoint}`) }
   catch (error) { return { errors: [error.message], notices } }
   if (policy === 'latest-prerelease') {
-    if (!Array.isArray(release)) return { errors: ['INVALID_RESPONSE: GitHub prerelease 목록 형식 오류'], notices }
     release = release
       .filter((candidate) => candidate && candidate.draft === false && candidate.prerelease === true && typeof candidate.published_at === 'string')
       .sort((a, b) => b.published_at.localeCompare(a.published_at))[0]
