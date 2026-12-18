@@ -8,6 +8,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "validate:data": "node scripts/validate-data.mjs",
+    "releases:sync": "node scripts/sync-releases.mjs",
     "releases:scan": "node scripts/scan-releases.mjs",
     "test:pages": "node scripts/check-release-pages.mjs",
     "check:publish": "npm run releases:scan && npm run check && npm run test:pages",

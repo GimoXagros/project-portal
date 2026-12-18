@@ -254,7 +254,17 @@ export function validateData(projectsOverride) {
     if (project?.version && !latest) fail(relativeFile, project.id, 'entries[0]: actual=missing expected=current project release')
     if (project && latest) {
       const projectIsPrerelease = typeof project.releasePolicy === 'string' && project.releasePolicy.endsWith('prerelease')
-      const current = project.prerelease
+      // A newer preview or source-only release can precede the default download.
+      const alternate = (project.downloadVersions || project.webPatcher?.versions || []).find(v => v.version === latest.version)
+      const alternatePreview = alternate?.prerelease || alternate?.releasePolicy === 'pinned-prerelease'
+      const separate = latest.version !== project.version && !project.prerelease &&
+        ((alternate && Boolean(alternatePreview) !== projectIsPrerelease) || latest.sourceOnly === true)
+      if (separate && (!changelog.entries.some(e => e.version === project.version && e.releaseUrl === project.releaseUrl) ||
+          latest.date !== project.lastUpdated || latest.date < project.releaseDate)) fail(relativeFile, project.id, 'Invalid alternate release history')
+      const current = separate ? {
+        version: latest.version, releaseUrl: alternate?.releaseUrl || project.repository + '/releases/tag/' + latest.version,
+        date: alternate?.releaseDate || project.lastUpdated, status: alternate ? (alternatePreview ? 'prerelease' : 'release') : latest.status,
+      } : project.prerelease
         ? { version: project.prerelease.version, releaseUrl: project.prerelease.releaseUrl, date: project.prerelease.releaseDate, status: 'prerelease' }
         : { version: project.version, releaseUrl: project.releaseUrl, date: project.lastUpdated, ...(projectIsPrerelease ? { status: 'prerelease' } : {}) }
       for (const field of ['version', 'releaseUrl', 'date']) {

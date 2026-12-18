@@ -90,7 +90,7 @@ test('all projects expose their full public release history from the first recor
   }
   for (const [id, versions] of Object.entries(expected)) {
     const changelog = JSON.parse(readFileSync(new URL(`../../src/data/changelogs/${id}.json`, import.meta.url), 'utf8'))
-    assert.deepEqual([...new Set(changelog.entries.map((entry) => entry.version))], versions)
+    assert.deepEqual([...new Set(changelog.entries.map((entry) => entry.version).filter(version => versions.includes(version)))], versions)
   }
   const project = projects.find((item) => item.id === 'nitroswan')
   const changelog = JSON.parse(readFileSync(new URL('../../src/data/changelogs/nitroswan.json', import.meta.url), 'utf8'))
@@ -98,7 +98,7 @@ test('all projects expose their full public release history from the first recor
   assert.match(html, /최종 파일명의 별도 실기 재검사는 하지 않았습니다/)
   assert.match(html, /모든 게임·BIOS·표시 모드의 완전한 호환성이나 속도 향상을 보증하지 않습니다/)
   for (const download of project.downloads) {
-    assert.match(download.url, /custom\.r13\//)
+    assert.ok(download.url.startsWith(project.repository + '/releases/download/' + project.version + '/'))
     assert.ok(html.includes(download.url))
     assert.ok(html.includes(download.sha256))
   }
@@ -107,22 +107,25 @@ test('all projects expose their full public release history from the first recor
   assert.ok(timeline.indexOf('v0.7.7-custom.r7') < timeline.indexOf('v0.7.7-custom.r6'))
 })
 
-test('Narikiri renders v1.1f as latest prerelease with all selectable patch versions', async () => {
+test('Narikiri renders its current prerelease with all selectable patch versions', async () => {
   const projects = JSON.parse(readFileSync(new URL('../../src/data/projects.json', import.meta.url), 'utf8'))
   const project = projects.find((item) => item.id === 'gba-narikiri2-kor')
   const html = await render('ProjectDetail', { project })
   assert.equal(project.type, 'korean-patch')
-  assert.equal(project.version, 'v1.1f')
+  assert.ok(project.webPatcher.versions.some(v => v.version === 'v1.1f'))
+  assert.equal(project.version, project.webPatcher.defaultVersion)
+  const current = project.webPatcher.versions.find(v => v.version === project.version)
   assert.equal(project.releasePolicy, 'latest-prerelease')
   assert.equal(project.status, 'beta')
-  assert.equal(project.webPatcher.versions[0].prerelease, true)
+  assert.equal(current.prerelease, true)
   assert.match(html, /<option value="v1\.1b">v1\.1b \(프리릴리즈\)<\/option>/)
   assert.match(html, /<option value="v1\.1a">v1\.1a \(프리릴리즈\)<\/option>/)
   assert.ok(html.includes('일본어 원본에 직접 적용'))
-  assert.deepEqual(project.webPatcher.versions[0].source, project.webPatcher.versions[1].source)
-  assert.notDeepEqual(project.webPatcher.versions[0].source, project.webPatcher.versions.find(v => v.version === 'v0.9c').source)
-  assert.equal(project.webPatcher.versions[0].output.size, 8388608)
-  assert.notEqual(project.webPatcher.versions[0].output.sha256, project.webPatcher.versions[1].output.sha256)
+  const previous = project.webPatcher.versions.find(v => v.version !== current.version)
+  assert.deepEqual(current.source, previous.source)
+  assert.notDeepEqual(current.source, project.webPatcher.versions.find(v => v.version === 'v0.9c').source)
+  assert.equal(current.output.size, 8388608)
+  assert.notEqual(current.output.sha256, previous.output.sha256)
   for (const text of ['테일즈 오브 더 월드 나리키리 던전2', 'AN9J', 'logo-20260913.png']) assert.ok(html.includes(text))
   for (const download of project.downloads) {
     assert.ok(html.includes(download.url))
@@ -134,14 +137,14 @@ test('Narikiri renders v1.1f as latest prerelease with all selectable patch vers
   for (const text of ['브라우저에서 바로 패치', 'ROM은 업로드되지 않습니다', 'RomPatcher.js', 'v3.2.1', 'ROM 선택', '패치 적용', '검증 후 활성화']) assert.ok(html.includes(text))
   assert.match(html, /<label for="patch-version">/)
   assert.match(html, /<select id="patch-version">/)
-  assert.match(html, /<option value="v1\.1f" selected="">v1\.1f \(프리릴리즈\) \(최신\)<\/option>/)
+  assert.ok(html.includes('<option value="' + current.version + '" selected="">' + current.version + ' (프리릴리즈) (최신)</option>'))
   assert.match(html, /<option value="v0\.9d">v0\.9d \(프리릴리즈\)<\/option>/)
   assert.match(html, /<option value="v0\.9b">v0\.9b \(프리릴리즈\)<\/option>/)
   assert.match(html, /<option value="v0\.9a">v0\.9a \(프리릴리즈\)<\/option>/)
   assert.match(html, /<option value="v0\.9">v0\.9 \(프리릴리즈\)<\/option>/)
   assert.match(html, /type="file"/)
   assert.match(html, /disabled=""/)
-  assert.ok(html.includes(project.webPatcher.versions[0].output.filename))
+  assert.ok(html.includes(current.output.filename))
   assert.doesNotMatch(html, /download="NARIKIRI2_AN9J_K_DALMOORI_v0\.9c\.gba"/)
 })
 

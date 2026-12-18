@@ -1,0 +1,90 @@
+name: Sync bilingual releases
+
+on:
+  schedule:
+    # 06:17 Asia/Seoul every day
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+    inputs:
+      rehearse:
+        description: Rebuild the current releases for testing without publishing
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: portal-content
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check public tags, channels and assets
+        id: scan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REHEARSE: ${{ inputs.rehearse }}
+        run: |
+          code=0
+          npm run releases:scan || code=$?
+          if [[ "$code" != 0 && "$code" != 2 ]]; then exit "$code"; fi
+          if [[ "$code" == 2 || "$REHEARSE" == true ]]; then echo 'needed=true' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v6
+        if: steps.scan.outputs.needed == 'true'
+        with:
+          python-version: '3.12'
+      - name: Prepare offline translation
+        if: steps.scan.outputs.needed == 'true'
+        run: |
+          python -m pip install --only-binary=:all: ctranslate2==4.6.3 sentencepiece==0.2.1 numpy==2.2.6
+      - name: Prepare Korean and English entries and verify new files
+        if: steps.scan.outputs.needed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PORTAL_TRANSLATIONS: ${{ runner.temp }}/portal-translations
+          REHEARSE: ${{ inputs.rehearse }}
+        run: |
+          if [[ "$REHEARSE" == true ]]; then npm run releases:sync -- --rehearse; else npm run releases:sync; fi
+      - name: Validate data, remote releases, build and both screen sizes
+        if: steps.scan.outputs.needed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npm ci
+          npm run check:publish
+      - name: Publish verified changes and start the Pages workflow
+        if: steps.scan.outputs.needed == 'true' && inputs.rehearse != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- src/data/projects.json src/data/content.en.json src/data/releaseNotes.en.json 'src/data/changelogs/*.json' ':(glob)public/patches/**/*.bps'
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync verified Korean and English releases'
+          git -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
+          gh workflow run deploy.yml --ref main
+      - name: Recover a missed or failed deployment of a previous release sync
+        if: steps.scan.outputs.needed != 'true' && inputs.rehearse != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$(git log -1 --format=%s)" != 'Sync verified Korean and English releases' ]]; then exit 0; fi
+          state=$(gh run list --workflow deploy.yml --commit "$(git rev-parse HEAD)" --limit 1 --json status,conclusion --jq '.[0] | .conclusion // .status // "missing"')
+          case "$state" in
+            failure|cancelled|timed_out|missing) gh workflow run deploy.yml --ref main ;;
+          esac
