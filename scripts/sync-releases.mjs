@@ -32,7 +32,9 @@ export async function updateProject(project, entries, releases, latest, context)
   const preferred = primaryPreview ? releases.find(r => r.prerelease)?.tag_name : latest
   const before = project.version
   let changed = false
-  for (const r of releases) {
+  // Insert older backfills first. Stable sorting preserves manually ordered same-day history,
+  // including entries whose original GitHub Release has since been retired.
+  for (const r of [...releases].reverse()) {
     const fields = metadata(r)
     const tag = fields.version
     const existing = entries.find(e => e.version === tag)
@@ -68,10 +70,8 @@ export async function updateProject(project, entries, releases, latest, context)
   }
 
   if (!changed && (isPinned || preferred === before || project.pinReason === sourcePin && !versions.some(v => v.version === preferred))) return false
-  const order = new Map(releases.map((r, i) => [r.tag_name, i]))
-  const byVersion = (a, b) => (order.get(a.version) ?? Infinity) - (order.get(b.version) ?? Infinity)
-  versions.sort((a, b) => b.releaseDate.localeCompare(a.releaseDate) || byVersion(a, b))
-  entries.sort((a, b) => b.date.localeCompare(a.date) || byVersion(a, b))
+  versions.sort((a, b) => b.releaseDate.localeCompare(a.releaseDate))
+  entries.sort((a, b) => b.date.localeCompare(a.date))
   project.lastUpdated = entries[0].date
   const current = versions.find(v => v.version === preferred)
   if (!isPinned && !current) {

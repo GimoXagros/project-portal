@@ -70,3 +70,11 @@ test('invalid tags, unexpected asset destinations and corrupted patches are reje
   bytes[9] ^= 1
   assert.throws(() => patchInfo(bytes), /checksum/)
 })
+
+test('adding releases preserves the order of retired and public entries on the same date', async () => {
+  const p = project()
+  const old = p.version
+  const entries = [{ version: 'old-rc', date: '2026-01-01' }, { version: p.version, date: '2026-01-01' }]
+  await updateProject(p, entries, [release('v3', '05'), release('v2', '05'), release(p.version, '01')], 'v3', context())
+  assert.deepEqual(entries.map(e => e.version), ['v3', 'v2', 'old-rc', old])
+})
