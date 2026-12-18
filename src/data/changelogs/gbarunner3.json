@@ -134,7 +134,8 @@
       "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.1.4",
       "devNoteUrl": "https://gimoxagros.tistory.com/5",
       "status": "prerelease",
-      "sourceLabel": "custom-v0.1.4의 후보판 기록 보기"
+      "sourceLabel": "custom-v0.1.4의 후보판 기록 보기",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/69"
     },
     {
       "id": "gbarunner3-custom-v0-1-3",
