@@ -1,0 +1,120 @@
+{
+  "general": [
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/23",
+      "ko": "포털 버전과 GitHub 릴리스 대조하기",
+      "en": "Checking portal versions against GitHub releases"
+    },
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/22",
+      "ko": "웹 패처에서 이전 작업의 결과를 버리는 시점",
+      "en": "When to discard an earlier patch result"
+    },
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/19",
+      "ko": "같은 인물의 말투가 달라질 때 번역을 검토하는 방법",
+      "en": "Reviewing changes in a character’s voice"
+    },
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/12",
+      "ko": "자동 검사와 실기 테스트로 확인할 수 있는 것",
+      "en": "What automated tests and hardware checks can tell us"
+    },
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/11",
+      "ko": "웹 패처가 원본, 패치, 결과 파일을 확인하는 방법",
+      "en": "How the web patcher checks source, patch and output files"
+    }
+  ],
+  "gameyob-v0-5-11": [
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/18",
+      "ko": "기다리지 않고 실시간 시계의 날짜 변경 테스트하기",
+      "en": "Testing date changes without waiting for midnight"
+    },
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/17",
+      "ko": "카트리지 저장과 에뮬레이터 상태 저장의 차이",
+      "en": "Cartridge saves and emulator save states"
+    },
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/16",
+      "ko": "Game Boy Printer가 패킷 수신을 마치는 시점",
+      "en": "How the Game Boy Printer detects a complete packet"
+    },
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/15",
+      "ko": "DS 화면에 완성된 프레임이 표시되는 시점",
+      "en": "When a finished frame appears on the DS"
+    },
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/14",
+      "ko": "ROM을 교체한 뒤 실행 결과가 달라지는 이유",
+      "en": "Why switching ROMs can change the next run"
+    }
+  ],
+  "nitroswan-v0-7-7-custom-r9": [
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/21",
+      "ko": "색 보정을 어느 프레임에 적용할까",
+      "en": "Which frame should use the corrected palette?"
+    }
+  ],
+  "ai-work-skills-20260919-2": [
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/13",
+      "ko": "전문 Codex 스킬의 역할과 한계 정하기",
+      "en": "Defining the scope of a specialized Codex skill"
+    }
+  ],
+  "ai-work-skills-v2026-10-07-1": [
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/30",
+      "ko": "한글화 작업에 AI 스킬을 나눠 쓰는 방법",
+      "en": "Using separate AI skills for Korean localization"
+    }
+  ],
+  "gba-narikiri2-kor-v1-1": [
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/38",
+      "ko": "v1.1에서 최적화를 되돌린 이유",
+      "en": "Why some optimizations were reverted in v1.1"
+    },
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/33",
+      "ko": "저장 검증 결과와 메뉴 지연 수치 읽기",
+      "en": "Interpreting save tests and menu latency"
+    },
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/31",
+      "ko": "한국어 패치를 8MiB 안에 담은 방법",
+      "en": "Fitting the Korean translation into 8 MiB"
+    }
+  ],
+  "narikiri3-v1-2": [
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/20",
+      "ko": "짧은 번역문이 대화창을 넘는 이유",
+      "en": "Why a shorter translation can overflow a dialogue box"
+    }
+  ],
+  "gba-narikiri3-kor-v1-3": [
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/37",
+      "ko": "16MiB 배치와 목록 지연을 검증한 과정",
+      "en": "Testing the 16 MiB layout and list latency"
+    },
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/34",
+      "ko": "타일과 압축 슬롯에서 글자 손상 원인 찾기",
+      "en": "Tracing broken text to tiles and compression slots"
+    }
+  ],
+  "portal": [
+    {
+      "devNoteUrl": "https://gimoxagros.tistory.com/10",
+      "ko": "포털 개발노트 읽기",
+      "en": "Read the portal development notes"
+    }
+  ]
+}

@@ -236,6 +236,9 @@ export function validateData(projectsOverride) {
   const projectIds = new Set(projects.map((project) => project.id))
   const changelogFiles = existsSync(changelogDir) ? readdirSync(changelogDir).filter((file) => file.endsWith('.json')) : []
   const changelogProjectIds = new Set()
+  const noteGroups = new Set(['general', 'portal'])
+  const noteUrls = new Set()
+  const noteUrl = /^https:\/\/gimoxagros\.tistory\.com\/[1-9]\d*$/
 
   for (const file of changelogFiles) {
     const filePath = join(changelogDir, file)
@@ -266,16 +269,35 @@ export function validateData(projectsOverride) {
     for (const entry of Array.isArray(changelog.entries) ? changelog.entries : []) {
       if (!entry.id || entryIds.has(entry.id)) fail(relativeFile, changelog.projectId, `update id가 없거나 중복됩니다: ${entry.id || '값 없음'}`)
       entryIds.add(entry.id)
+      noteGroups.add(entry.id)
       for (const field of ['version', 'date', 'title', 'summary']) if (typeof entry[field] !== 'string' || !entry[field].trim()) fail(relativeFile, changelog.projectId, `${entry.id || '항목'}의 ${field}가 필요합니다.`)
       if (entry.date && !isoDate.test(entry.date)) fail(relativeFile, changelog.projectId, `${entry.id}.date: actual=${JSON.stringify(entry.date)} expected=valid YYYY-MM-DD calendar date`)
       if (previousDate && entry.date > previousDate) fail(relativeFile, changelog.projectId, `${entry.id}.date: actual=${JSON.stringify(entry.date)} expected=<= ${previousDate} (entries 최신순)`)
       previousDate = entry.date
       if (entry.releaseUrl && !remote.test(entry.releaseUrl)) fail(relativeFile, changelog.projectId, `${entry.id}의 releaseUrl은 https://로 시작해야 합니다.`)
       for (const field of ['devNoteUrl', 'devNoteEnUrl']) {
-        if (entry[field] && !/^https:\/\/gimoxagros\.tistory\.com\/\d+$/.test(entry[field])) fail(relativeFile, changelog.projectId, `${entry.id}의 ${field}은 확인된 티스토리 글 주소여야 합니다.`)
+        if (entry[field] && !noteUrl.test(entry[field])) fail(relativeFile, changelog.projectId, `${entry.id}의 ${field}은 확인된 티스토리 글 주소여야 합니다.`)
+        if (entry[field]) noteUrls.add(entry[field])
       }
       if (entry.status !== undefined && !['release', 'beta', 'prerelease'].includes(entry.status)) fail(relativeFile, changelog.projectId, `${entry.id}.status: actual=${JSON.stringify(entry.status)} expected=release, beta or prerelease`)
       if (!Array.isArray(entry.changes) || entry.changes.some((change) => typeof change !== 'string')) fail(relativeFile, changelog.projectId, `${entry.id}의 changes는 문자열 배열이어야 합니다.`)
+    }
+  }
+
+  const relatedFile = 'src/data/relatedNotes.json'
+  const related = JSON.parse(readFileSync(join(root, relatedFile), 'utf8'))
+  for (const [group, notes] of Object.entries(related)) {
+    if (!noteGroups.has(group)) fail(relatedFile, group, '해당 업데이트가 없습니다.')
+    if (!Array.isArray(notes) || !notes.length || (group === 'portal' && notes.length !== 1)) {
+      fail(relatedFile, group, '개발 기록 목록을 확인하세요.')
+      continue
+    }
+    for (const note of notes) {
+      if (!note.ko?.trim() || !note.en?.trim()) fail(relatedFile, group, '두 언어의 링크 제목이 필요합니다.')
+      for (const url of [note.devNoteUrl, ...(note.devNoteEnUrl ? [note.devNoteEnUrl] : [])]) {
+        if (!noteUrl.test(url) || noteUrls.has(url)) fail(relatedFile, group, `잘못되거나 중복된 개발 기록 주소: ${url}`)
+        noteUrls.add(url)
+      }
     }
   }
 

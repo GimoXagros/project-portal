@@ -47,3 +47,11 @@ test('rejects duplicate translations, conflicting versions and duplicate release
   syncNotes(entries, feed(post(62)))
   assert.ok(entries.every(e => !e.devNoteUrl))
 })
+
+test('a tagged translation can arrive after a standalone article has left the feed', () => {
+  const article = { devNoteUrl: blog + '/19' }
+  const release = { releaseUrl }
+  syncNotes([release, article], feed(post(81, ['en-of-19'])))
+  assert.equal(article.devNoteEnUrl, blog + '/81')
+  assert.deepEqual(release, { releaseUrl })
+})

@@ -1,3 +1,4 @@
+import RelatedNotes from './RelatedNotes'
 import DevNoteLink from './DevNoteLink'
 import { useLanguage } from '../hooks/useLanguage'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
@@ -16,7 +17,7 @@ export default function UpdatesPage({ projects, projectId, onHome, onOpenProject
       <h1>{project ? t(`${project.title} 업데이트`, `${project.title} updates`) : t('프로젝트별 업데이트 기록', 'Project release history')}</h1>
       <p>{project ? project.subtitle : t('프로젝트를 선택해 최초 공개부터 최신 릴리스까지 확인하세요.', 'Choose a project to browse its release history.')}</p>
       {project && <button className="button ghost" type="button" onClick={() => onOpenProject(project.id)}>{t('프로젝트 상세', 'Project details')} <ArrowUpRight size={17} /></button>}
-      {!project && <a className="button ghost" href="https://gimoxagros.tistory.com/10" target="_blank" rel="noreferrer">{t('포털 개발노트 읽기', 'Read the portal development notes (Korean)')} <ArrowUpRight size={17} /></a>}
+      {!project && <RelatedNotes group="portal" />}
     </header>
     <div className="updates-layout section-pad">
       {project ? <>
@@ -26,6 +27,7 @@ export default function UpdatesPage({ projects, projectId, onHome, onOpenProject
         const latest = getLatestProjectUpdate(item.id, language)
         return <article className="project-branded" style={projectBrandStyle(item)} key={item.id}><time dateTime={latest?.date}>{latest?.date || '—'}</time><h2><a href={`#/updates/${item.id}`}>{item.title} <ArrowUpRight size={17} /></a></h2><span>{latest?.version || t('업데이트 없음', 'No updates')}</span><p>{latest?.summary || t('아직 기록된 업데이트가 없습니다.', 'No updates yet')}</p><DevNoteLink entry={latest} /></article>
       })}</div></section>}
+      {!project && <RelatedNotes group="general" />}
     </div>
   </main>
 }

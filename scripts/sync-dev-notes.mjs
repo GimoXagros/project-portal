@@ -37,7 +37,7 @@ export function syncNotes(entries, posts) {
     const translations = posts.filter(p => p.original === entry.devNoteUrl)
     if (translations.length !== 1) continue
     const en = translations[0]
-    if (en.releases.size && !en.releases.has(entry.releaseUrl)) continue
+    if (entry.releaseUrl && en.releases.size && !en.releases.has(entry.releaseUrl)) continue
     if (entries.some(e => e.devNoteUrl === en.url)) continue
     entry.devNoteEnUrl = en.url
   }
@@ -54,7 +54,14 @@ async function main() {
     const data = JSON.parse(readFileSync(file, 'utf8'))
     return { file, data, before: JSON.stringify(data) }
   })
-  syncNotes(logs.flatMap(log => log.data.entries), posts)
+  const notesFile = new URL('../relatedNotes.json', dir)
+  const notes = JSON.parse(readFileSync(notesFile, 'utf8'))
+  const beforeNotes = JSON.stringify(notes)
+  syncNotes([...logs.flatMap(log => log.data.entries), ...Object.values(notes).flat()], posts)
+  if (JSON.stringify(notes) !== beforeNotes) {
+    console.log('Updated related development notes')
+    writeFileSync(notesFile, JSON.stringify(notes, null, 2) + '\n')
+  }
   for (const { file, data, before } of logs) {
     if (JSON.stringify(data) === before) continue
     console.log('Updated', data.projectId)

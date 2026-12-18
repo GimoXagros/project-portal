@@ -327,3 +327,34 @@ test('development note links follow language on the home feed and timeline, and 
     entry.devNoteEnUrl = saved
   }
 })
+
+test('historical development notes are reachable from the matching release or the general index', async () => {
+  const { LanguageContext } = await server.ssrLoadModule('/src/hooks/useLanguage.js')
+  const { default: UpdatesPage } = await server.ssrLoadModule('/src/components/UpdatesPage.jsx')
+  const notes = JSON.parse(readFileSync(new URL('../../src/data/relatedNotes.json', import.meta.url), 'utf8'))
+  for (const language of ['ko', 'en']) {
+    const value = { language, t: (ko, en) => language === 'ko' ? ko : en }
+    const page = projectId => renderToStaticMarkup(createElement(LanguageContext.Provider, { value },
+      createElement(UpdatesPage, { projects, projectId })))
+    const index = page()
+    for (const note of [...notes.general, ...notes.portal]) {
+      assert.ok(index.includes(language === 'en' && note.devNoteEnUrl || note.devNoteUrl))
+    }
+    for (const project of projects) {
+      const html = page(project.id)
+      const articles = html.split('<article>').slice(1).map(s => s.split('</article>')[0])
+      for (const [i, entry] of changelogFor(project.id).entries.entries()) {
+        for (const note of notes[entry.id] || []) {
+          const url = language === 'en' && note.devNoteEnUrl || note.devNoteUrl
+          assert.equal(occurrences(html, 'href="' + url + '"'), 1)
+          assert.ok(articles[i].includes(url) && articles[i].includes(escape(note[language])))
+          if (language === 'en' && !note.devNoteEnUrl) assert.ok(articles[i].includes(escape(note.en) + ' (Korean)'))
+        }
+        if (entry.gameplayNotes) {
+          assert.ok(articles[i].includes(entry.gameplayNotes[language]))
+          assert.ok(!articles[i].includes(entry.gameplayNotes[language === 'ko' ? 'en' : 'ko']))
+        }
+      }
+    }
+  }
+})

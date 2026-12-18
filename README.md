@@ -306,6 +306,8 @@ Get-FileHash .\release.zip -Algorithm SHA256
 
 기존 링크를 덮어쓰지 않습니다. 여러 릴리스를 다룬 원문, 중복된 번역 태그 등 연결이 모호하거나 RSS에서 이미 빠진 미등록 글은 `src/data/changelogs/<프로젝트 ID>.json`의 해당 버전에 `devNoteUrl`과 `devNoteEnUrl`을 직접 지정할 수 있습니다. 로컬에서 `node scripts/sync-dev-notes.mjs`를 실행하면 배포 없이 변경 사항을 검토할 수 있습니다.
 
+한 버전에 글이 여러 편이면 `src/data/relatedNotes.json`에서 해당 업데이트의 `id` 아래에 추가합니다. 프로젝트를 가로지르는 기록은 `general`, 포털 소개 글은 `portal`에 둡니다. `ko`와 `en`은 링크 제목입니다. 영문 본문이 없으면 영어 화면에 (Korean)을 표시하고, 나중에 번역 태그가 RSS에 나타나면 영문 주소를 자동으로 저장합니다.
+
 ## GitHub Pages 배포
 
 저장소 생성과 GitHub Pages 공개 배포가 완료된 사이트입니다. `.github/workflows/deploy.yml`은 `main` push 또는 수동 `workflow_dispatch` 시 실행됩니다.

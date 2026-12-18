@@ -1,3 +1,4 @@
+import RelatedNotes from './RelatedNotes'
 import DevNoteLink from './DevNoteLink'
 import { useLanguage } from '../hooks/useLanguage'
 import { ExternalLink } from 'lucide-react'
@@ -17,12 +18,12 @@ export default function UpdateTimeline({ changelog, compact = false, limit }) {
         {!compact && entry.changes?.length > 0 && <ul>{entry.changes.map((change) => <li key={change}>{change}</li>)}</ul>}
         {(entry.devNoteUrl || entry.devNoteEnUrl || entry.gameplayNotes || (!compact && entry.releaseUrl)) && <div className="update-source-links">
           <DevNoteLink entry={entry} />
-          {entry.gameplayNotes && <>
-            <a href={entry.gameplayNotes.ko} hrefLang="ko" target="_blank" rel="noreferrer">{t('플레이 촬영 기록 (한국어)', 'Gameplay capture notes (Korean)')} <ExternalLink size={14} /></a>
-            <a href={entry.gameplayNotes.en} hrefLang="en" target="_blank" rel="noreferrer">{t('플레이 촬영 기록 (영어)', 'Gameplay capture notes (English)')} <ExternalLink size={14} /></a>
-          </>}
+          {entry.gameplayNotes && <DevNoteLink
+            entry={{ devNoteUrl: entry.gameplayNotes.ko, devNoteEnUrl: entry.gameplayNotes.en }}
+            koLabel="플레이 촬영 기록" enLabel="Gameplay capture notes" />}
           {!compact && entry.releaseUrl && <a href={entry.releaseUrl} target="_blank" rel="noreferrer">{entry.sourceLabel || t('GitHub 릴리스 보기', 'View release on GitHub')} <ExternalLink size={14} /></a>}
         </div>}
+        {!compact && <RelatedNotes group={entry.id} />}
       </article>
     </li>)}
   </ol>
