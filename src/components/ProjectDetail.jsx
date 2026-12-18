@@ -18,6 +18,12 @@ function ListBlock({ title, items, emphasis = false, headingLevel = 3 }) {
   return <div className={`info-block ${emphasis ? 'warning-note' : ''}`}><Heading>{title}</Heading><ul>{items.map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul></div>
 }
 
+function Steps({ items }) {
+  return <ol className="install-steps">{items.map((step, index) => <li key={`${step}-${index}`}>
+    <span>{String(index + 1).padStart(2, '0')}</span><p>{step}</p>
+  </li>)}</ol>
+}
+
 function jumpTo(id) {
   const section = document.getElementById(id)
   const target = section?.querySelector('h2, summary') || section
@@ -30,15 +36,17 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
   const { t } = useLanguage()
   if (!project) return <main className="not-found section-pad" id="main-content"><span>404</span><h1>{t('프로젝트를 찾을 수 없습니다.', 'Project not found')}</h1><p>{t('주소가 바뀌었거나 데이터에서 제거된 항목입니다.', 'This project may have moved or is no longer listed.')}</p><button className="button primary" type="button" onClick={onBack}><ArrowLeft size={18} /> {t('아카이브로 돌아가기', 'Back to the archive')}</button></main>
   const patcher = project.webPatcher || project.prerelease?.webPatcher
+  const translation = project.communityTranslation
   const hasHashes = project.originalHash || project.patchHash || project.patchedHash || project.hashes?.length
   const hasConditions = ['requirements', 'compatibility', 'scope', 'notes'].some((field) => project[field]?.length)
   const sections = [
     ['overview', t('개요', 'Overview')], ...(project.screenshots?.length || project.video ? [['project-media', t('화면 자료', 'Media')]] : []), ...(patcher ? [['browser-patcher', t('웹 패처', 'Web patcher')]] : []), ...(patcher && !project.downloadEnabled ? [] : [['download', project.sourceInstall ? t('저장소 설치', 'Install from source') : t('다운로드', 'Downloads')]]),
     ...(project.installGuide?.length ? [['installation', t('설치', 'Installation')]] : []),
+    ...(translation ? [['community-translation', t('번역 참여', 'Contribute a translation')]] : []),
     ...(hasConditions ? [['conditions', t('검증·제한', 'Compatibility')]] : []), ...(hasHashes ? [['integrity', t('무결성', 'File integrity')]] : []),
     ['project-changelog', t('업데이트', 'Updates')], ['reports', t('제보', 'Reports')], ...(project.credits?.length || project.license ? [['credits', t('Credits·라이선스', 'Credits and license')]] : []),
   ]
-  const installation = <ol className="install-steps">{project.installGuide?.map((step, index) => <li key={`${step}-${index}`}><span>{String(index + 1).padStart(2, '0')}</span><p>{step}</p></li>)}</ol>
+  const installation = <Steps items={project.installGuide} />
   return <main className="project-detail project-branded" id="main-content" style={projectBrandStyle(project)}>
     <div className="detail-hero">
       <button className="back-button" type="button" onClick={onBack}><ArrowLeft size={18} /> {t('프로젝트 목록', 'All projects')}</button>
@@ -68,6 +76,15 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
         {(!patcher || project.downloadEnabled) && <DownloadSection project={project} />}
         <p><a className="button ghost" href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noreferrer">{t('♡ 소담이 이모티콘으로 응원하기', '♡ Support Sodam with stickers')} <ArrowUpRight size={16} aria-hidden="true" /></a></p>
         {project.installGuide?.length > 0 && <section className="detail-section" id="installation">{patcher ? <details><summary>{t('웹 패처 사용·기기 배치 안내', 'Patching and transferring files to your device')}</summary>{installation}</details> : <><div className="detail-section-title"><h2>{t('설치·사용 안내', 'Installation and usage')}</h2></div>{installation}</>}</section>}
+        {translation && <section className="detail-section community-translation" id="community-translation" aria-labelledby="translation-title">
+          <div className="detail-section-title"><h2 id="translation-title">{t('커뮤니티 번역 참여', 'Community translations')}</h2></div>
+          <Steps items={translation.steps} />
+          <div className="external-actions">
+            <a href={translation.sampleUrl} target="_blank" rel="noreferrer">{t('영어 샘플 열기', 'Open English sample')} (en.json) <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={translation.guideUrl} target="_blank" rel="noreferrer">{t('번역 예시 보기', 'View translation example')} <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={`${project.issuesUrl}/new`} target="_blank" rel="noreferrer">{t('GitHub 이슈로 제출하기', 'Submit via GitHub Issues')} <ArrowUpRight size={14} aria-hidden="true" /></a>
+          </div>
+        </section>}
         {hasConditions && <section className="detail-section" id="conditions"><div className="detail-section-title"><h2>{t('지원 및 검증 범위', 'Compatibility and limitations')}</h2></div>
           <div className="condition-group"><h3>{t('사용 조건과 검증 범위', 'Requirements and testing')}</h3><ListBlock headingLevel={4} title={t('준비할 환경·파일', 'What you need')} items={project.requirements} /><ListBlock headingLevel={4} title={t('확인된 환경·사용 범위', 'Tested configurations')} items={project.compatibility} /></div>
           {project.scope?.length > 0 && <details className="technical-scope"><summary>{t('기술적 작업 범위', 'Technical scope')}</summary><ul>{project.scope.map((item) => <li key={item}>{item}</li>)}</ul></details>}

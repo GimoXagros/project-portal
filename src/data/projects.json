@@ -2217,6 +2217,23 @@
         ]
       },
       {
+        "version": "v2026.10.25.1",
+        "releaseDate": "2026-10-24",
+        "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.10.25.1",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "summary": "스킬 원본 33개를 점검한 보관용 버전입니다. 당시 npm 보안 경고가 남아 있어 새로 설치할 때는 최신판을 권장합니다.",
+        "downloads": [
+          {
+            "label": "AI Work Skills 소스·설치 도구 ZIP",
+            "filename": "ai-work-skills-v2026.10.25.1.zip",
+            "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.10.25.1/ai-work-skills-v2026.10.25.1.zip",
+            "size": "3068302 bytes",
+            "sha256": "65cd5740b71e4731bef8953c7b17878e98e03d8db1a1b4102f0e39ab98db1e93"
+          }
+        ]
+      },
+      {
         "version": "v2026.10.21.1",
         "releaseDate": "2026-10-20",
         "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.10.21.1",
@@ -2264,6 +2281,23 @@
             "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.10.18.1/ai-work-skills-v2026.10.18.1.zip",
             "size": "2933151 bytes",
             "sha256": "0df7849f8fe4c3351d2bfd4ab777ee6aae0b0960ae9eddeb502aa309ae8785b6"
+          }
+        ]
+      },
+      {
+        "version": "v2026.10.13.1",
+        "releaseDate": "2026-10-13",
+        "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.10.13.1",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "summary": "한글 패치 검수, 패치 템플릿, 에뮬레이터 화면 캡처 스킬을 추가했습니다.",
+        "downloads": [
+          {
+            "label": "AI Work Skills 소스·설치 도구 ZIP",
+            "filename": "ai-work-skills-v2026.10.13.1.zip",
+            "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.10.13.1/ai-work-skills-v2026.10.13.1.zip",
+            "size": "2141643 bytes",
+            "sha256": "1b4d60fdcea5dfd0a8997a30cc1081811349b536f42243befa870bb8864c1a7f"
           }
         ]
       },
@@ -2535,6 +2569,15 @@
     "video": {
       "src": "assets/projects/gba-dbs1.5-porting/v104-capture/train-battle.mp4",
       "caption": "v1.0.4 · 달리는 열차 위 길몬 대 파닥몬 (mGBA 녹화, 게임 소리 포함)"
+    },
+    "communityTranslation": {
+      "guideUrl": "https://github.com/GimoXagros/gba-dbs1.5-porting/tree/main/localization/community",
+      "sampleUrl": "https://github.com/GimoXagros/gba-dbs1.5-porting/blob/main/localization/community/en.json",
+      "steps": [
+        "영어 샘플 파일(en.json)을 열고 맨 위의 English를 게임에 표시할 언어 이름으로 바꿔 주세요.",
+        "각 줄의 왼쪽은 그대로 두고 오른쪽 문구만 번역해 주세요. 숫자가 들어갈 자리에 {count}와 {number}를 남기고, 번역하지 않은 문구는 영어로 두셔도 됩니다.",
+        "완성한 JSON 파일은 GitHub 이슈나 디스코드 플레이테스트 게시글에 올려 주세요."
+      ]
     }
   }
 ]

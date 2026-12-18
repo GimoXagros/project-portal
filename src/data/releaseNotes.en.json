@@ -762,5 +762,32 @@
       "NitroSwan looks for a matching .cht file beside the ROM, then in /nitroswan and /data/nitroswan. Back it up first because enabled cheats are saved to that file.",
       "Cartridge saves are isolated when switching ROMs. The final r13 build passed DS and DSi ARM checks and a melonDS battle comparison. Hardware retesting and a Final Lap graphics fix are pending."
     ]
+  },
+  "ai-work-skills-v2026-10-25-1": {
+    "title": "Review of 33 upstream sources and dependency updates",
+    "summary": "Updated 12 Remotion skills to 4.0.538 and pinned compatible library versions for Python 3.10.",
+    "changes": [
+      "Recorded the commits and review results for 33 upstream sources and added chart and interface design references to design-taste-frontend.",
+      "Kept Pillow 12.3.0 and fontTools 4.65.0 on Python 3.10. The release team verified Windows wheel downloads but did not run the tools under Python 3.10.",
+      "All 61 automated tests passed and file hashes matched for all 77 managed skills. At release time, npm audit still reported four high-severity and two low-severity findings."
+    ]
+  },
+  "ai-work-skills-v2026-10-22-1": {
+    "title": "13 new Instagram skills",
+    "summary": "Adapted 13 Instagram skills for Codex and documented the social media workflow, bringing the catalog to 77 managed skills.",
+    "changes": [
+      "Pinned the upstream revision and included the MIT licenses. See docs/SNS_SKILLS.md in the repository for instructions.",
+      "All 61 automated tests passed and all 13 new skill definitions were validated. The tests did not connect an Instagram account or publish any posts.",
+      "This release has no separate installation ZIP. See the GitHub release below for details."
+    ]
+  },
+  "ai-work-skills-v2026-10-13-1": {
+    "title": "Korean patch QA, templates and emulator capture",
+    "summary": "Added kr-patch-qa, create-kr-patch-template and emucap, bringing the catalog to 33 managed skills.",
+    "changes": [
+      "Linked to a pinned revision of the original QA standards and wrote separate instructions for patch templates and emulator capture.",
+      "Updated input handling and validation in humanize-korean while retaining standalone support on Windows.",
+      "All 49 automated tests passed and the offline installation files matched for all 33 skills. Testing did not cover in-game QA, emulator runs or MCP runtime installation."
+    ]
   }
 }

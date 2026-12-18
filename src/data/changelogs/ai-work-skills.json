@@ -111,6 +111,34 @@
       "devNoteUrl": "https://gimoxagros.tistory.com/48"
     },
     {
+      "id": "ai-work-skills-v2026-10-25-1",
+      "version": "v2026.10.25.1",
+      "date": "2026-10-24",
+      "title": "스킬 원본 33개 점검과 의존성 업데이트",
+      "summary": "Remotion 스킬 12개를 4.0.538로 갱신하고 Python 3.10에서 설치할 수 있는 라이브러리 버전을 따로 지정했습니다.",
+      "changes": [
+        "외부 원본 33개의 커밋과 검토 결과를 기록하고 design-taste-frontend에 차트와 화면 설계 자료를 추가했습니다.",
+        "Python 3.10에서는 Pillow 12.3.0과 fontTools 4.65.0을 유지했습니다. Windows용 패키지 다운로드만 확인했고 3.10에서 실행해 보지는 않았습니다.",
+        "릴리스 당시 자동 테스트 61개를 통과했고 관리 스킬 77개의 파일 해시가 일치했습니다. 당시 npm 감사에는 높은 위험도 경고 4건과 낮은 위험도 경고 2건이 남았습니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.10.25.1",
+      "status": "release"
+    },
+    {
+      "id": "ai-work-skills-v2026-10-22-1",
+      "version": "v2026.10.22.1",
+      "date": "2026-10-22",
+      "title": "Instagram 스킬 13개 추가",
+      "summary": "Codex에서 쓸 수 있도록 Instagram 스킬 13개를 추가하고 SNS 작업 순서를 문서로 정리했습니다. 관리 스킬은 총 77개입니다.",
+      "changes": [
+        "원본 커밋을 고정하고 MIT 라이선스를 포함했습니다. 사용 방법은 저장소의 docs/SNS_SKILLS.md에서 확인할 수 있습니다.",
+        "자동 테스트 61개와 새 스킬 13개의 정의 검사를 통과했습니다. Instagram 계정을 연결하거나 게시물을 올리지는 않았습니다.",
+        "이 버전에는 별도 설치 ZIP이 없습니다. 아래 GitHub 릴리스에서 변경 내용을 확인할 수 있습니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.10.22.1",
+      "status": "release"
+    },
+    {
       "id": "ai-work-skills-v2026-10-21-1",
       "version": "v2026.10.21.1",
       "date": "2026-10-20",
@@ -155,6 +183,20 @@
         "인증·훅 신뢰·모델 다운로드 및 실제 작업 품질은 별도 확인 사항이며 이번 포털 갱신에서 설치 검사를 재실행하지 않았습니다."
       ],
       "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.10.18.1",
+      "status": "release"
+    },
+    {
+      "id": "ai-work-skills-v2026-10-13-1",
+      "version": "v2026.10.13.1",
+      "date": "2026-10-13",
+      "title": "한글 패치 검수와 화면 캡처 스킬 추가",
+      "summary": "kr-patch-qa, create-kr-patch-template, emucap을 추가해 관리 스킬이 33개로 늘었습니다.",
+      "changes": [
+        "검수 기준은 원본 저장소의 고정된 문서로 연결하고 패치 템플릿과 에뮬레이터 캡처 도구에 각각 사용 안내를 작성했습니다.",
+        "humanize-korean의 입력 처리와 검증 절차를 갱신하고 Windows 독립 실행 지원을 유지했습니다.",
+        "자동 테스트 49개를 통과하고 스킬 33개의 오프라인 설치 파일을 대조했습니다. 실제 게임 검수와 에뮬레이터 실행, MCP 런타임 설치는 검사 범위에서 제외했습니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.10.13.1",
       "status": "release"
     },
     {

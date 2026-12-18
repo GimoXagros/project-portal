@@ -358,3 +358,39 @@ test('historical development notes are reachable from the matching release or th
     }
   }
 })
+
+test('AI Work Skills lists all three October releases and offers only published ZIPs', async () => {
+  const project = projects.find(p => p.id === 'ai-work-skills')
+  const { getProjectChangelog } = await server.ssrLoadModule('/src/data/changelogs/index.js')
+  for (const language of ['ko', 'en']) {
+    const entries = getProjectChangelog(project.id, language).entries
+    for (const version of ['v2026.10.25.1', 'v2026.10.22.1', 'v2026.10.13.1']) {
+      const matches = entries.filter(entry => entry.version === version)
+      assert.equal(matches.length, 1)
+      assert.equal(matches[0].releaseUrl, project.repository + '/releases/tag/' + version)
+      assert.equal(/[가-힣]/.test(matches[0].summary), language === 'ko')
+      const zip = project.downloadVersions.find(item => item.version === version)
+      if (version === 'v2026.10.22.1') assert.equal(zip, undefined)
+      else assert.equal(zip.downloads[0].filename, 'ai-work-skills-' + version + '.zip')
+    }
+  }
+})
+
+test('Digimon translation steps and submission links are available in both languages', async () => {
+  const { LanguageContext } = await server.ssrLoadModule('/src/hooks/useLanguage.js')
+  const { default: ProjectPage } = await server.ssrLoadModule('/src/components/ProjectPage.jsx')
+  const projectId = 'gba-dbs1.5-porting'
+  const project = projects.find(p => p.id === projectId)
+  for (const language of ['ko', 'en']) {
+    const value = { language, t: (ko, en) => language === 'ko' ? ko : en }
+    const html = renderToStaticMarkup(createElement(LanguageContext.Provider, { value }, createElement(ProjectPage, { projectId })))
+    const section = html.split('id="community-translation"')[1].split('</section>')[0]
+    assert.ok(section.includes(language === 'ko' ? '커뮤니티 번역 참여' : 'Community translations'))
+    assert.equal(/[가-힣]/.test(section), language === 'ko')
+    for (const text of ['{count}', '{number}', 'English', project.repository + '/blob/main/localization/community/en.json', project.repository + '/tree/main/localization/community', project.issuesUrl + '/new']) {
+      assert.ok(section.includes(text), text)
+    }
+    assert.ok(html.includes('id="browser-patcher"'))
+    assert.ok(!html.includes('id="download"'))
+  }
+})
