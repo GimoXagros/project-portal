@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import sys
 import urllib.request
+from urllib.error import URLError
 import zipfile
 
 import ctranslate2
@@ -21,8 +22,21 @@ def translate(pair, lines):
     root.mkdir(parents=True, exist_ok=True)
     archive = root / (pair + ".zip")
     if not archive.exists():
-        with urllib.request.urlopen(f"https://argos-net.com/v1/translate-{pair}-1_1.argosmodel", timeout=90) as response:
-            archive.write_bytes(response.read(160_000_000))
+        sources = (
+            f"https://argos-net.com/v1/translate-{pair}-1_1.argosmodel",
+            f"https://huggingface.co/shethjenil/argostranslate/resolve/dbf229d6675e9ea11aeeb364a8d55fc81418d531/translate-{pair}.argosmodel",
+        )
+        for source in sources:
+            try:
+                with urllib.request.urlopen(source, timeout=60) as response:
+                    data = response.read(160_000_000)
+            except (URLError, TimeoutError):
+                continue
+            if hashlib.sha256(data).hexdigest() == CHECKSUMS[pair]:
+                archive.write_bytes(data)
+                break
+        else:
+            raise ValueError("Could not retrieve verified translation package for " + pair)
     if hashlib.sha256(archive.read_bytes()).hexdigest() != CHECKSUMS[pair]:
         raise ValueError("Translation package checksum mismatch")
     with zipfile.ZipFile(archive) as package:
