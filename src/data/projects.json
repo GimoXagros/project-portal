@@ -673,7 +673,7 @@
     "id": "nitroswan",
     "demo": false,
     "title": "NitroSwan Custom",
-    "titleOriginal": "NitroSwan Custom v0.7.7-custom.r13",
+    "titleOriginal": "NitroSwan Custom v0.7.7-custom.r14",
     "subtitle": "Nintendo DS·DSi 및 호환 런처용 WonderSwan 계열 에뮬레이터",
     "description": "Bandai WonderSwan, WonderSwan Color, SwanCrystal과 PocketChallenge V2에 대응하는 에뮬레이터입니다.",
     "type": "emulator",
@@ -683,12 +683,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "work-in-progress",
-    "version": "v0.7.7-custom.r13",
+    "version": "v0.7.7-custom.r14",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-16",
-    "lastUpdated": "2026-12-16",
+    "releaseDate": "2026-12-19",
+    "lastUpdated": "2026-12-19",
     "repository": "https://github.com/GimoXagros/NitroSwan",
-    "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r13",
+    "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r14",
     "issuesUrl": "https://github.com/GimoXagros/NitroSwan/issues",
     "upstream": {
       "name": "FluBBaOfWard/NitroSwan",
@@ -768,28 +768,59 @@
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "통합 패키지",
-        "filename": "NitroSwan-v0.7.7-custom.r13.zip",
-        "size": "667866 bytes",
-        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r13/NitroSwan-v0.7.7-custom.r13.zip",
-        "sha256": "7325a9af752c3094506e4c20776bfbe6ab789f96af5d2baa41574e2f243505d4"
+        "label": "Nintendo DS",
+        "filename": "NitroSwan-DS-0.7.7-custom.r14.nds",
+        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r14/NitroSwan-DS-0.7.7-custom.r14.nds",
+        "size": "571392 bytes",
+        "sha256": "991730d674cfaef9de5468349b793dbfe0075f6a742520a91ec9cd6449d25382"
       },
       {
-        "label": "Nintendo DS 빌드",
-        "filename": "NitroSwan-DS-0.7.7-custom.r13.nds",
-        "size": "569344 bytes",
-        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r13/NitroSwan-DS-0.7.7-custom.r13.nds",
-        "sha256": "b6750ae1fcbb71814c50a9a70f80ec242c780ab0d6cf9a67c648a8fd3de471db"
+        "label": "Nintendo DSi",
+        "filename": "NitroSwan-DSi-0.7.7-custom.r14.nds",
+        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r14/NitroSwan-DSi-0.7.7-custom.r14.nds",
+        "size": "572416 bytes",
+        "sha256": "7304a66ebc75c585c62af94d29d1847f54792c311079c3359a2ea0c5683113fe"
       },
       {
-        "label": "Nintendo DSi 빌드",
-        "filename": "NitroSwan-DSi-0.7.7-custom.r13.nds",
-        "size": "569344 bytes",
-        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r13/NitroSwan-DSi-0.7.7-custom.r13.nds",
-        "sha256": "5338d17d24f84e81810e54f6466aa0e0b7eae2e3d0c1bf6d5b643806a6769692"
+        "label": "NitroSwan-v0.7.7-custom.r14.zip",
+        "filename": "NitroSwan-v0.7.7-custom.r14.zip",
+        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r14/NitroSwan-v0.7.7-custom.r14.zip",
+        "size": "681810 bytes",
+        "sha256": "1a658b32ec670a367d6da652166da5a4993a2a9eed057c39a12ec2686c9ef52a"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "v0.7.7-custom.r14",
+        "releaseDate": "2026-12-19",
+        "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r14",
+        "summary": "Final Lap 2000의 출발선과 도로 가장자리, Final Lap Special의 출발 격자, 적백색 연석과 잔디 무늬를 복원했습니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "Nintendo DS",
+            "filename": "NitroSwan-DS-0.7.7-custom.r14.nds",
+            "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r14/NitroSwan-DS-0.7.7-custom.r14.nds",
+            "size": "571392 bytes",
+            "sha256": "991730d674cfaef9de5468349b793dbfe0075f6a742520a91ec9cd6449d25382"
+          },
+          {
+            "label": "Nintendo DSi",
+            "filename": "NitroSwan-DSi-0.7.7-custom.r14.nds",
+            "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r14/NitroSwan-DSi-0.7.7-custom.r14.nds",
+            "size": "572416 bytes",
+            "sha256": "7304a66ebc75c585c62af94d29d1847f54792c311079c3359a2ea0c5683113fe"
+          },
+          {
+            "label": "NitroSwan-v0.7.7-custom.r14.zip",
+            "filename": "NitroSwan-v0.7.7-custom.r14.zip",
+            "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r14/NitroSwan-v0.7.7-custom.r14.zip",
+            "size": "681810 bytes",
+            "sha256": "1a658b32ec670a367d6da652166da5a4993a2a9eed057c39a12ec2686c9ef52a"
+          }
+        ]
+      },
       {
         "version": "v0.7.7-custom.r13",
         "releaseDate": "2026-12-16",
@@ -1977,21 +2008,21 @@
       "Python 3.10+"
     ],
     "status": "released",
-    "version": "v2026.12.14.1",
+    "version": "v2026.12.20.1",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-14",
-    "lastUpdated": "2026-12-14",
+    "releaseDate": "2026-12-19",
+    "lastUpdated": "2026-12-19",
     "repository": "https://github.com/GimoXagros/ai-work-skills",
-    "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.14.1",
+    "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.20.1",
     "issuesUrl": "https://github.com/GimoXagros/ai-work-skills/issues",
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "AI Work Skills 소스·설치 도구 ZIP",
-        "filename": "ai-work-skills-v2026.12.14.1.zip",
-        "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.14.1/ai-work-skills-v2026.12.14.1.zip",
-        "size": "3619577 bytes",
-        "sha256": "485e7ba5d0c7501fe39f519fe798cdd3461badea11d5a2c9f77f02056ccbae3b"
+        "label": "ai-work-skills-v2026.12.20.1.zip",
+        "filename": "ai-work-skills-v2026.12.20.1.zip",
+        "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.20.1/ai-work-skills-v2026.12.20.1.zip",
+        "size": "3724891 bytes",
+        "sha256": "ec2feed7ba101e18bf4e9e3fb75a114bdfe47a4acc37fc297f13c3ba34d742ce"
       }
     ],
     "sourceInstall": false,
@@ -2080,6 +2111,23 @@
     ],
     "featured": false,
     "downloadVersions": [
+      {
+        "version": "v2026.12.20.1",
+        "releaseDate": "2026-12-19",
+        "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.20.1",
+        "summary": "Windows 앱에서 실행한 독립 CLI가 명령 실행 환경을 찾지 못하는 문제를 해결했습니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "ai-work-skills-v2026.12.20.1.zip",
+            "filename": "ai-work-skills-v2026.12.20.1.zip",
+            "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.20.1/ai-work-skills-v2026.12.20.1.zip",
+            "size": "3724891 bytes",
+            "sha256": "ec2feed7ba101e18bf4e9e3fb75a114bdfe47a4acc37fc297f13c3ba34d742ce"
+          }
+        ]
+      },
       {
         "version": "v2026.12.14.1",
         "releaseDate": "2026-12-14",
@@ -2337,7 +2385,8 @@
           }
         ]
       }
-    ]
+    ],
+    "downloadUrl": ""
   },
   {
     "id": "gba-dbs1.5-porting",

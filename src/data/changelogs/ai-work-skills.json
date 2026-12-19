@@ -3,6 +3,19 @@
   "displayName": "AI Work Skills",
   "entries": [
     {
+      "id": "ai-work-skills-v2026-12-20-1",
+      "version": "v2026.12.20.1",
+      "date": "2026-12-19",
+      "title": "v2026.12.20.1 정식판",
+      "summary": "Windows 앱에서 실행한 독립 CLI가 명령 실행 환경을 찾지 못하는 문제를 해결했습니다.",
+      "changes": [
+        "새 실행기는 앱 전용 환경 변수를 자식 프로세스에서만 정리하고 고정 버전 Codex를 실행합니다.",
+        "훅 승인 여부는 새 프로세스에서 확인합니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.20.1",
+      "status": "release"
+    },
+    {
       "id": "ai-work-skills-v2026-12-14-1",
       "version": "v2026.12.14.1",
       "date": "2026-12-14",

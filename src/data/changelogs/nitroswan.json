@@ -3,6 +3,19 @@
   "displayName": "NitroSwan Custom",
   "entries": [
     {
+      "id": "nitroswan-v0-7-7-custom-r14",
+      "version": "v0.7.7-custom.r14",
+      "date": "2026-12-19",
+      "title": "v0.7.7-custom.r14 정식판",
+      "summary": "Final Lap 2000의 출발선과 도로 가장자리, Final Lap Special의 출발 격자, 적백색 연석과 잔디 무늬를 복원했습니다.",
+      "changes": [
+        "화면을 그리는 도중 바뀌는 흑백·컬러 배경 팔레트를 줄별로 반영합니다.",
+        "동일한 줄의 중복 변경을 합치고 프레임당 최대 1,024개를 기록합니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r14",
+      "status": "release"
+    },
+    {
       "id": "nitroswan-v0-7-7-custom-r13",
       "version": "v0.7.7-custom.r13",
       "date": "2026-12-16",
