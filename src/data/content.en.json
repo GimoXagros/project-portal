@@ -434,5 +434,6 @@
   "각 줄의 왼쪽은 그대로 두고 오른쪽 문구만 번역해 주세요. 숫자가 들어갈 자리에 {count}와 {number}를 남기고, 번역하지 않은 문구는 영어로 두셔도 됩니다.": "Keep the keys on the left and translate only the text on the right. Keep {count} and {number} where the numbers belong. You can leave any other phrases in English.",
   "완성한 JSON 파일은 GitHub 이슈나 디스코드 플레이테스트 게시글에 올려 주세요.": "Share your JSON file in a GitHub issue or in the Discord playtest thread.",
   "Final Lap 2000의 출발선과 도로 가장자리, Final Lap Special의 출발 격자, 적백색 연석과 잔디 무늬를 복원했습니다.": "Restored departure lines and road edges of the Final Lap 2000, departure grids of Final Lap Special, red-white rock and lawn pattern. (Machine translation)",
-  "Windows 앱에서 실행한 독립 CLI가 명령 실행 환경을 찾지 못하는 문제를 해결했습니다.": "Independence CLI running on Windows app solved problems that cannot find the command running environment. (Machine translation)"
+  "Windows 앱에서 실행한 독립 CLI가 명령 실행 환경을 찾지 못하는 문제를 해결했습니다.": "Independence CLI running on Windows app solved problems that cannot find the command running environment. (Machine translation)",
+  "부팅: 컬러 모드 초기 레지스터와 BIOS 종료 처리를 수정했습니다.": "Startup: corrected CGB/AGB entry registers and the handoff from the"
 }

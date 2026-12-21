@@ -805,5 +805,13 @@
       "The new launcher will only clean the app-only environment variables in the child process and run the fixed version Codex.",
       "Hook-approved whether check in a new process."
     ]
+  },
+  "gameyob-v0-5-15": {
+    "title": "v0.5.15 stable release",
+    "summary": "Startup: corrected CGB/AGB entry registers and the handoff from the",
+    "changes": [
+      "The reporter confirmed that Korean Pokémon Silver starts with",
+      "Detect GBA enabled on a test build."
+    ]
   }
 }

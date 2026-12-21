@@ -3,7 +3,7 @@
     "id": "gameyob",
     "demo": false,
     "title": "GameYob Custom",
-    "titleOriginal": "GameYob Custom v0.5.14",
+    "titleOriginal": "GameYob Custom v0.5.15",
     "subtitle": "Nintendo DS·DSi용 Game Boy 계열 에뮬레이터 커스텀 빌드",
     "description": "Game Boy, Game Boy Color와 Super Game Boy 계열을 Nintendo DS·DSi에서 실행하는 에뮬레이터입니다.",
     "type": "emulator",
@@ -13,12 +13,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "work-in-progress",
-    "version": "v0.5.14",
+    "version": "v0.5.15",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-16",
-    "lastUpdated": "2026-12-16",
+    "releaseDate": "2026-12-20",
+    "lastUpdated": "2026-12-20",
     "repository": "https://github.com/GimoXagros/GameYob",
-    "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.14",
+    "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.15",
     "issuesUrl": "https://github.com/GimoXagros/GameYob/issues",
     "upstream": {
       "name": "Stewmath/GameYob",
@@ -103,21 +103,45 @@
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "통합 패키지",
-        "filename": "gameyob-v0.5.14.zip",
-        "size": "862502 bytes",
-        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.14/gameyob-v0.5.14.zip",
-        "sha256": "55aad58d5c1ec9bf9ae5a3c76e0b13abe1f708548406953273c1e022ca064c0e"
+        "label": "gameyob-custom-v0.5.15.zip",
+        "filename": "gameyob-custom-v0.5.15.zip",
+        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.15/gameyob-custom-v0.5.15.zip",
+        "size": "845623 bytes",
+        "sha256": "8a12820d2d7665bbdb3b7356c3621f329ac88df51694070aae63f2cc2ec8c732"
       },
       {
-        "label": "별도 실행 파일명 패키지",
-        "filename": "gameyob-custom-v0.5.14.zip",
-        "size": "839892 bytes",
-        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.14/gameyob-custom-v0.5.14.zip",
-        "sha256": "c621600a1732711bf0a33fe112370dab7509caccb1012a6c73ce86479dbf42b0"
+        "label": "gameyob-v0.5.15.zip",
+        "filename": "gameyob-v0.5.15.zip",
+        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.15/gameyob-v0.5.15.zip",
+        "size": "869879 bytes",
+        "sha256": "53c6b79de6e03645ae3c7484cd0c0ec644120d41a91acf9ed235b2c6aa5cc0f1"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "v0.5.15",
+        "releaseDate": "2026-12-20",
+        "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.15",
+        "summary": "부팅: 컬러 모드 초기 레지스터와 BIOS 종료 처리를 수정했습니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "gameyob-custom-v0.5.15.zip",
+            "filename": "gameyob-custom-v0.5.15.zip",
+            "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.15/gameyob-custom-v0.5.15.zip",
+            "size": "845623 bytes",
+            "sha256": "8a12820d2d7665bbdb3b7356c3621f329ac88df51694070aae63f2cc2ec8c732"
+          },
+          {
+            "label": "gameyob-v0.5.15.zip",
+            "filename": "gameyob-v0.5.15.zip",
+            "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.15/gameyob-v0.5.15.zip",
+            "size": "869879 bytes",
+            "sha256": "53c6b79de6e03645ae3c7484cd0c0ec644120d41a91acf9ed235b2c6aa5cc0f1"
+          }
+        ]
+      },
       {
         "version": "v0.5.14",
         "releaseDate": "2026-12-16",

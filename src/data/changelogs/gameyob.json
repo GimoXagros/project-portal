@@ -3,6 +3,19 @@
   "displayName": "GameYob Custom",
   "entries": [
     {
+      "id": "gameyob-v0-5-15",
+      "version": "v0.5.15",
+      "date": "2026-12-20",
+      "title": "v0.5.15 정식판",
+      "summary": "부팅: 컬러 모드 초기 레지스터와 BIOS 종료 처리를 수정했습니다.",
+      "changes": [
+        "한국어판 포켓몬스터 은은 GBA 감지를 켠 상태에서 테스트 빌드로 정상",
+        "부팅된다고 제보자가 실기 확인했습니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.15",
+      "status": "release"
+    },
+    {
       "id": "gameyob-v0-5-14",
       "version": "v0.5.14",
       "date": "2026-12-16",
