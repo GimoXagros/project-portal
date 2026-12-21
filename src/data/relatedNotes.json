@@ -23,7 +23,8 @@
     {
       "devNoteUrl": "https://gimoxagros.tistory.com/11",
       "ko": "웹 패처가 원본, 패치, 결과 파일을 확인하는 방법",
-      "en": "How the web patcher checks source, patch and output files"
+      "en": "How the web patcher checks source, patch and output files",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/75"
     }
   ],
   "gameyob-v0-5-11": [
