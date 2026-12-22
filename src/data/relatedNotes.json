@@ -42,7 +42,8 @@
     {
       "devNoteUrl": "https://gimoxagros.tistory.com/16",
       "ko": "Game Boy Printer가 패킷 수신을 마치는 시점",
-      "en": "How the Game Boy Printer detects a complete packet"
+      "en": "How the Game Boy Printer detects a complete packet",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/80"
     },
     {
       "devNoteUrl": "https://gimoxagros.tistory.com/15",
