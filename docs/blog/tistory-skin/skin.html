@@ -6,7 +6,13 @@
   <title>[##_page_title_##] | [##_title_##]</title>
   <link rel="alternate" type="application/rss+xml" title="[##_title_##]" href="[##_rss_url_##]">
   <link rel="stylesheet" href="./style.css">
-  <style>.post-list ~ .post-summary{display:none}</style>
+  <style>
+    .post-list ~ .post-summary { display:none }
+    #journal { scroll-margin-top: 6rem }
+    #journal .pagination:empty { display:none }
+    .gx-filtering #journal :is(.post-list,.pagination,.list-heading p:last-child) { visibility:hidden }
+  </style>
+  <script>document.documentElement.classList.add('gx-filtering')</script>
   <script src="https://t1.daumcdn.net/tistory_admin/lib/jquery/jquery-1.12.4.min.js"></script>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('gx-blog-theme')||'dark'}catch(e){}</script>
 </head>
@@ -15,14 +21,15 @@
   <a class="skip-link" href="#content">본문 바로가기</a>
   <header class="gx-header"><div class="gx-shell header-inner">
     <a class="brand" href="[##_blog_link_##]"><img class="brand-mark brand-icon" src="https://gimoxagros.github.io/project-portal/assets/branding/ICO_rev.1.png" width="48" height="48" alt="" aria-hidden="true"><strong>Sodam's <span>Project Archive</span></strong></a>
-    <nav class="gx-nav" aria-label="주요 메뉴"><a href="/category/개발 기록">개발 기록</a><a href="/category/콘텐츠 제작 기록">콘텐츠 제작 기록</a><details class="journal-menu"><summary>이용 안내</summary><div class="journal-submenu"><a href="/category/프로젝트 안내">프로젝트 안내</a><a href="/category/설치·사용 가이드">설치·사용 가이드</a></div></details><a href="https://github.com/GimoXagros">GitHub ↗</a></nav>
+    <nav class="gx-nav" aria-label="주요 메뉴"><a href="https://gimoxagros.github.io/project-portal/#projects">웹 포털</a><details class="journal-menu"><summary>기록</summary><div class="journal-submenu"><a href="/category/프로젝트 안내">프로젝트 안내</a><a href="/category/설치·사용 가이드">가이드</a><a href="/category/개발 기록">개발기록</a><a href="/category/콘텐츠 제작 기록">콘텐츠 제작기록</a></div></details><a href="https://gimoxagros.github.io/project-portal/#reports">제보</a><a href="https://github.com/GimoXagros">GitHub ↗</a></nav>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="밝은 테마로 변경">◐</button>
   </div></header>
+  <div class="archive-notice"><div class="gx-shell"><span>ARCHIVE NOTE</span><p>블로그에서 사용 방법을 읽고, 포털에서 버전을 선택해 다운로드하거나 웹 패치를 적용하세요.</p></div></div>
   <div class="gx-shell archive-find"><nav aria-label="글 찾기"><a href="/2">처음 오셨나요? 주제별 읽기</a><a href="/category">전체 글</a></nav><s_search><div class="archive-search" role="search"><label for="archive-search-input">블로그 글 검색</label><input id="archive-search-input" type="search" name="[##_search_name_##]" value="[##_search_text_##]" placeholder="예: 저장 검증, 프롬프트" onkeypress="if(event.keyCode==13){[##_search_onclick_submit_##]}"><button type="button" onclick="[##_search_onclick_submit_##]">검색</button></div></s_search></div>
   <main id="content" class="gx-shell">
     <div class="home-only">
       <section class="gx-hero" aria-labelledby="hero-title">
-<div><p class="hero-context">소담의 작업 노트</p>
+<div><p class="hero-context">소담의 작업 자료실</p>
 <h1 id="hero-title">레트로 게임과<br><em>AI 제작 기록</em></h1>
 <p class="hero-copy">한국어 패치와 개발 도구, 소담의 AI 이미지 제작 과정을 모았습니다. 사용 방법부터 수정 과정과 확인한 한계까지, 필요한 주제에서 읽어 보세요.</p>
 <div class="actions"><a class="gx-button primary" href="#reading-paths">주제별로 읽기</a><a class="gx-button" href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noopener noreferrer">♡ 소담이 이모티콘으로 응원하기</a><a class="text-link" href="/category">전체 글 보기</a></div></div></section>
@@ -38,7 +45,7 @@
       <div class="journal-home"><p class="eyebrow">작업 기록</p><h2>최근 작업 기록</h2><p class="muted">개발 과정과 AI 이미지·룩북·가상 여행 제작 기록을 이어서 읽어 보세요. <a href="/category">전체 글 보기 →</a></p></div>
       <s_list><div class="list-heading"><p class="eyebrow">WORK JOURNAL</p><h1>[##_list_conform_##]</h1><p>[##_list_count_##]개의 글</p></div><div class="post-list"><s_list_empty><p class="empty-message">아직 이 목록에 공개된 글이 없습니다. <a href="/category">전체 글 보기</a></p></s_list_empty><s_list_rep><article class="post-summary"><span class="eyebrow">[##_list_rep_category_##] · [##_list_rep_regdate_##]</span><h2><a href="[##_list_rep_link_##]">[##_list_rep_title_text_##]</a></h2><p>[##_list_rep_summary_##]</p><a class="read-more" href="[##_list_rep_link_##]">글 읽기</a></article></s_list_rep></div></s_list>
       <s_article_rep>
-        <s_index_article_rep><article class="post-summary"><span class="eyebrow">[##_article_rep_category_##] · [##_article_rep_simple_date_##]</span><h2><a href="[##_article_rep_link_##]">[##_article_rep_title_##]</a></h2><p>[##_article_rep_summary_##]</p><a class="read-more" href="[##_article_rep_link_##]">글 읽기</a></article></s_index_article_rep>
+        <s_index_article_rep><article class="post-summary"><span class="eyebrow">[##_article_rep_category_##] · [##_article_rep_simple_date_##]</span><h2><a href="[##_article_rep_link_##]">[##_article_rep_title_##]</a></h2><p>[##_article_rep_summary_##]</p><a class="read-more" href="[##_article_rep_link_##]">글 읽기</a><s_tag_label><span hidden class="index-tags">[##_tag_label_rep_##]</span></s_tag_label></article></s_index_article_rep>
         <s_permalink_article_rep><article class="post-detail"><header><a class="eyebrow" href="[##_article_rep_category_link_##]">[##_article_rep_category_##]</a><h1>[##_article_rep_title_##]</h1><p class="post-meta">[##_article_rep_simple_date_##] · [##_article_rep_author_##]</p></header><div class="article-body">[##_article_rep_desc_##]</div><s_tag_label><div class="tag-list">[##_tag_label_rep_##]</div></s_tag_label><p><a class="gx-button" href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noopener noreferrer">♡ 소담이 이모티콘으로 응원하기</a></p><div class="article-outro"><strong>이어서 읽기</strong><p>관심 있는 주제에서 다음 기록을 찾아보세요.</p><nav class="outro-links" aria-label="다음 읽을거리"><a href="/2">자료실 이용 안내</a><a href="/category">전체 글 보기</a></nav></div><section class="comments" aria-label="댓글"><s_rp>[##_comment_group_##]</s_rp></section></article></s_permalink_article_rep>
       </s_article_rep>
       <s_page_rep><article class="post-detail"><h1>[##_article_rep_title_##]</h1><div class="article-body">[##_article_rep_desc_##]</div></article></s_page_rep>
@@ -233,22 +240,191 @@
       // The query also carries the choice when local storage is unavailable.
       const url = new URL(location.href)
       url.searchParams.set('lang',next)
+      if (document.querySelector('#journal .post-list')) url.searchParams.delete('page')
       location.assign(url)
     }
   }
   const query = new URLSearchParams(location.search).get('lang')
   const active = !pair && ['en','ko'].includes(query) ? query : language
+  if (!pair && query === active) { try { localStorage.setItem(key,active) } catch {} }
   select.value = active
   document.documentElement.lang = active
+  // Tistory paginates before the skin runs. Group the same listing by language
+  // before slicing it, including when several pages in a row are translations.
+  const list = document.querySelector('#journal .post-list')
+  if (list) showJournal(active)
+
+  async function showJournal(lang) {
+    const en = lang === 'en'
+    const journal = list.parentElement
+    const count = journal.querySelector('.list-heading p:last-child')
+    const pager = journal.querySelector('.pagination')
+    const home = document.body.id === 'tt-body-index'
+    // The Tistory editor renders a srcdoc with an opaque location.
+    const current = new URL(location.protocol === 'about:' ? document.querySelector('a.brand').href : location.href)
+    const origin = current.origin
+    const pageNumber = Math.max(1, parseInt(current.searchParams.get('page'), 10) || 1)
+    const categories = { '개발 기록':'Development notes', '콘텐츠 제작 기록':'Creative journal',
+      '프로젝트 안내':'Project guides', '설치·사용 가이드':'Setup and usage', '가이드':'Guides', '분류 전체보기':'All posts' }
+    const total = Number(count.textContent.replace(/\D/g, ''))
+    const text = (node, selector) => node.querySelector(selector)?.textContent.trim() || ''
+    function read(root) {
+      const translated = new Set()
+      for (const tag of root.querySelectorAll('.index-tags a')) {
+        if (/^en-of-[1-9]\d*$/.test(tag.textContent.trim())) {
+          translated.add(tag.closest('.post-summary').querySelector('h2 a').getAttribute('href'))
+        }
+      }
+      const rows = []
+      for (const card of root.querySelectorAll('.post-list .post-summary')) {
+        const href = card.querySelector('h2 a')?.getAttribute('href')
+        if (!href) continue
+        const url = new URL(href, origin)
+        if (url.origin !== origin || !/^\/(?:[1-9]\d*|entry\/.+)$/.test(url.pathname)) continue
+        const title = text(card,'h2')
+        const summary = text(card,'p')
+        // List-only views omit tags. Use prose as well as the title for names like GameYob.
+        const korean = /[가-힣]/.test(title) || (summary.match(/[가-힣]/g) || []).length >= 8
+        const english = url.pathname === legacy.en || translated.has(href) || !korean
+        rows.push({ path:url.pathname, title, summary, meta:text(card,'.eyebrow'), english })
+      }
+      return rows
+    }
+    const initial = read(journal)
+    const size = (pageNumber === 1 && initial.length) || (home ? 6 : 10)
+    const source = new URL(home ? '/category' : current.href, origin)
+    for (const key of ['lang','page']) source.searchParams.delete(key)
+    source.hash = ''
+    const cacheKey = 'gx-list-v1:' + source.pathname + source.search
+    const matches = row => row.english === en
+    const node = (tag, label, cls) => {
+      const el = document.createElement(tag)
+      if (cls) el.className = cls
+      el.textContent = label
+      return el
+    }
+    function link(label, href, cls) {
+      const a = node('a', label, cls)
+      a.href = href
+      return a
+    }
+    function card(row) {
+      const item = document.createElement('article')
+      item.className = 'post-summary'
+      item.lang = lang
+      const title = document.createElement('h2')
+      title.append(link(row.title,row.path))
+      const meta = en ? row.meta.replace(/^[^·]+/, value => (categories[value.trim()] || value.trim()) + ' ') : row.meta
+      item.append(node('span',meta,'eyebrow'),title,node('p',row.summary),
+        link(en ? 'Read post' : '글 읽기',row.path,'read-more'))
+      return item
+    }
+    function render(rows) {
+      const posts = rows.filter(matches)
+      const pages = Math.ceil(posts.length / size)
+      const selected = Math.max(1,Math.min(pageNumber,pages))
+      const offset = (selected-1)*size
+      count.textContent = en ? posts.length + (posts.length === 1 ? ' post' : ' posts') : posts.length + '개의 글'
+      list.replaceChildren(...posts.slice(offset,offset+size).map(card))
+      if (!posts.length) {
+        const empty = node('p',en ? 'No English posts here yet. ' : '이 목록에는 아직 한국어 글이 없습니다. ', 'empty-message')
+        empty.append(link(en ? 'All English posts' : '한국어 글 전체 보기','/category?lang='+lang))
+        list.append(empty)
+      }
+      if (!pager) return
+      pager.replaceChildren()
+      if (pages < 2) return
+      function add(n,label) {
+        const url = new URL(current)
+        url.searchParams.set('lang',lang)
+        url.searchParams.set('page',n)
+        url.hash = 'journal'
+        const a = link(label,url)
+        if (selected === n) {
+          a.className = 'selected'
+          a.setAttribute('aria-current','page')
+        }
+        pager.append(a)
+      }
+      if (selected > 1) add(selected-1,en ? '← Previous' : '← 이전')
+      for (let n=1;n<=pages;n++) {
+        if (n===1 || n===pages || Math.abs(n-selected)<=2) add(n,String(n))
+        else if (Math.abs(n-selected)===3) pager.append(node('span','…'))
+      }
+      if (selected < pages) add(selected+1,en ? 'Next →' : '다음 →')
+    }
+    async function fetchPage(n) {
+      const url = new URL(source)
+      if (/^\/manage(?:\/|$)/.test(url.pathname)) throw Error('Not a public archive')
+      url.searchParams.set('page',n)
+      const response = await fetch(url,{signal:AbortSignal.timeout(8000),credentials:'omit'})
+      if (!response.ok || new URL(response.url).origin !== origin) throw Error('List unavailable')
+      const template = document.createElement('template')
+      template.innerHTML = await response.text()
+      const rows = read(template.content)
+      if (!rows.length) throw Error('Missing post list')
+      return rows
+    }
+    async function collect() {
+      if (initial.length === total) return initial
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(cacheKey))
+        const first = (pageNumber-1)*size
+        if (cached && Date.now()-cached.time < 300000 && cached.rows.length===total &&
+            initial.every((r,i) => r.path===cached.rows[first+i]?.path && r.title===cached.rows[first+i].title) &&
+            cached.rows.every(r => /^\/(?:[1-9]\d*|entry\/.+)$/.test(r.path))) return cached.rows
+      } catch {}
+      const first = !home && pageNumber===1 ? initial : await fetchPage(1)
+      if (!first.length) throw Error('No first page')
+      const pages = [first]
+      const last = Math.ceil(total/first.length)
+      let next = 2
+      async function worker() {
+        while (next<=last) {
+          const n = next++
+          pages[n-1] = !home && n===pageNumber ? initial : await fetchPage(n)
+        }
+      }
+      await Promise.all([worker(),worker(),worker()])
+      const rows = pages.flat()
+      if (rows.length!==total || new Set(rows.map(r=>r.path)).size!==total) throw Error('Post list changed')
+      try { sessionStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),rows})) } catch {}
+      return rows
+    }
+    // Keep body HTML and the native tag index intact for the translation lookup.
+    journal.querySelectorAll(':scope > .post-summary').forEach(el=>el.remove())
+    const heading = journal.querySelector('.list-heading h1')
+    if (en && heading && document.body.id==='tt-body-category') heading.textContent = categories[heading.textContent.trim()] || heading.textContent
+    count.textContent = ''
+    pager?.replaceChildren()
+    const ready = pageNumber===1 ? initial.filter(matches).slice(0,size) : []
+    list.setAttribute('aria-busy','true')
+    list.replaceChildren(...ready.map(card))
+    if (!ready.length) list.append(node('p',en ? 'Loading posts…' : '글을 불러오는 중입니다.', 'muted'))
+    try {
+      render(await collect())
+    } catch {
+      const notice = node('p',en ? 'Could not load all posts. ' : '글 목록을 모두 불러오지 못했습니다. ', 'empty-message')
+      notice.append(link(en ? 'Try again' : '다시 시도',current))
+      list.replaceChildren(...initial.filter(matches).map(card),notice)
+    } finally {
+      list.setAttribute('aria-busy','false')
+    }
+  }
+
+
+  document.documentElement.classList.remove('gx-filtering')
   if (active !== 'en') return
   const words = {
+    '웹 포털':'Project portal','제보':'Feedback','기록':'Journal','개발기록':'Development notes','콘텐츠 제작기록':'Creative journal','가이드':'Guides',
+    '소담의 작업 자료실':"Sodam’s archive",'블로그에서 사용 방법을 읽고, 포털에서 버전을 선택해 다운로드하거나 웹 패치를 적용하세요.':'Read the guides here, then visit the portal to choose a version, download a release or apply a patch.',
     '본문 바로가기':'Skip to content','주요 메뉴':'Main navigation','개발 기록':'Development notes','콘텐츠 제작 기록':'Creative journal','이용 안내':'Guides','프로젝트 안내':'Project guides','설치·사용 가이드':'Setup and usage','글 찾기':'Find articles','처음 오셨나요? 주제별 읽기':'Start here: browse by topic','전체 글':'All posts','블로그 글 검색':'Search the blog','예: 저장 검증, 프롬프트':'Search topics or titles','검색':'Search',
-    '소담의 작업 노트':"Sodam’s notebook",'레트로 게임과':'Retro games and','AI 제작 기록':'AI creations','한국어 패치와 개발 도구, 소담의 AI 이미지 제작 과정을 모았습니다. 사용 방법부터 수정 과정과 확인한 한계까지, 필요한 주제에서 읽어 보세요.':'Explore Korean game patches, development tools and Sodam’s AI artwork. Read how each project took shape, what changed and what still needs testing.',
+    '소담의 작업 노트':"Sodam’s notebook",'레트로 게임과':'Retro games and','AI 제작 기록':'AI creations','한국어 패치와 개발 도구, 소담의 AI 이미지 제작 과정을 모았습니다. 사용 방법부터 수정 과정과 확인한 한계까지, 필요한 주제에서 읽어 보세요.':'Explore Korean game patches, emulator development and AI tools. See what changed, how I tested it and which questions remain open.',
     '주제별로 읽기':'Browse by topic','♡ 소담이 이모티콘으로 응원하기':'♡ Support Sodam with stickers','전체 글 보기':'Browse all posts','무엇을 해보고 싶으세요?':'What would you like to explore?',
     '한국어 패치와 개발':'Game patches and development','패치를 적용하는 방법부터 글자·저장·화면 문제를 추적한 과정까지.':'Learn how to apply a patch and trace text, save and display issues.','웹 패처 사용법 읽기':'Using the web patcher','나리키리 던전2 v1.1a 수정 기록':'Narikiri Dungeon 2 v1.1a patch notes','검증 결과를 읽는 기준':'How to read test results',
     'AI 도구와 작업 방식':'AI tools and workflows','설치는 끝났는데 실행이 막힌다면, 경로와 의존성부터 확인해 보세요.':'Troubleshoot paths and dependencies when an installed tool fails to run.','설치 후 실행 문제 살펴보기':'Troubleshooting after installation','작업에 맞게 스킬 나누기':'Choosing skills for each task','윤문 도구의 보존 검사와 한계':'What editing checks can verify',
     '소담의 AI 이미지 제작':'Sodam’s AI art','얼굴과 표정, 의상과 장면을 다듬은 과정을 예시와 프롬프트로.':'See the examples and prompts behind faces, expressions, outfits and scenes.','창가 사진을 다듬은 과정':'Refining a window portrait','루미 프롬프트 3종 보기':'Three Lumi prompts','2D 소담 가을 룩북 보기':'Sodam’s illustrated autumn lookbook',
-    '블로그 글':'Journal posts','작업 기록':'Journal','최근 작업 기록':'Recent posts','개발 과정과 AI 이미지·룩북·가상 여행 제작 기록을 이어서 읽어 보세요.':'Read the latest development notes, AI art experiments, lookbooks and virtual travel journals.','전체 글 보기 →':'All posts →','글 읽기':'Read post','이어서 읽기':'Keep reading','관심 있는 주제에서 다음 기록을 찾아보세요.':'Find another post on a topic that interests you.','다음 읽을거리':'Related reading','자료실 이용 안내':'Archive guide','댓글':'Comments','태그 모아보기':'Browse tags','방명록':'Guestbook','← 이전':'← Previous','다음 →':'Next →','글 목록 페이지':'Post navigation',
+    '블로그 글':'Journal posts','작업 기록':'Journal','최근 작업 기록':'Recent posts','개발 과정과 AI 이미지·룩북·가상 여행 제작 기록을 이어서 읽어 보세요.':'Read the latest posts in English.','전체 글 보기 →':'All posts →','글 읽기':'Read post','이어서 읽기':'Keep reading','관심 있는 주제에서 다음 기록을 찾아보세요.':'Find another post on a topic that interests you.','다음 읽을거리':'Related reading','자료실 이용 안내':'Archive guide','댓글':'Comments','태그 모아보기':'Browse tags','방명록':'Guestbook','← 이전':'← Previous','다음 →':'Next →','글 목록 페이지':'Post navigation',
     '만드는 과정까지 함께 남깁니다.':'Behind the projects','이 블로그는 GimoXagros의 개발 기록과 소담의 AI 콘텐츠 제작 과정을 정리합니다. 원본 제작자·번역자와 후속 작업을 구분하며, 프로젝트별 Credits와 라이선스는 포털 및 저장소에서 확인할 수 있습니다. 원본 게임 ROM·BIOS·펌웨어는 제공하지 않습니다.':'This journal documents development by GimoXagros and creative work by Sodam. See the portal and repositories for original authors, translators, subsequent contributions and licenses. Original game ROMs, BIOS files and firmware are not distributed here.',
     '하단 메뉴':'Footer navigation','레트로 게임과 AI 제작, 만드는 과정의 기록.':'A journal of retro game development and AI art.','프로젝트 포털 ↗':'Project portal ↗','소담이 이모티콘으로 응원하기':'Support Sodam with stickers','개인정보처리방침':'Privacy policy','관리':'Manage','이 글에서 찾기':'On this page','본문 목차':'Table of contents','아직 이 목록에 공개된 글이 없습니다.':'There are no published posts here yet.','보호된 글입니다.':'This post is password protected.','글 비밀번호':'Post password','확인':'Submit'
   }
@@ -258,12 +434,13 @@
     const node = walker.currentNode
     if (!node.parentElement || node.parentElement.closest('script,style,textarea,select,.article-body,.comments,.post-summary h2,.post-summary p,.post-detail h1')) continue
     const value = node.textContent.trim()
-    const translated = words[value] || (/^[\d,]+개의 글$/.test(value) ? value.replace('개의 글',' posts') : null)
+    const translated = Object.hasOwn(words,value) ? words[value] : (/^[\d,]+개의 글$/.test(value) ? value.replace('개의 글',' posts') : null)
     if (translated) node.textContent = node.textContent.replace(value,translated)
   }
   document.querySelectorAll('[aria-label],[placeholder]').forEach(el => {
     for (const attr of ['aria-label','placeholder']) {
-      const translated = words[el.getAttribute(attr)]
+      const value = el.getAttribute(attr)
+      const translated = Object.hasOwn(words,value) && words[value]
       if (translated) el.setAttribute(attr,translated)
     }
   })
@@ -287,9 +464,29 @@
       article.before(note)
     }
   }
-  document.querySelectorAll('.post-summary a').forEach(link => {
-    if (link.pathname === legacy.ko) link.href = legacy.en
+  // Keep the three reading paths, with published English destinations.
+  const paths = [
+    ['Game patches and testing','Follow a patch from file checks to real hardware.',
+      [75,'What the web patcher checks'],[71,'Text and graphics in Narikiri Dungeon 2'],[76,'Reading hardware test results']],
+    ['AI tools and workflows','See how I narrow down bugs and check translations.',
+      [73,'Comparing emulator logs'],[77,'Designing a Codex skill'],[83,'Editing dialogue in character']],
+    ['Emulator development','Explore how handheld games save data and draw frames.',
+      [82,'Testing the GameYob clock'],[85,'How NitroSwan handles color'],[65,'Timing a save in GBARunner3']]
+  ]
+  document.querySelectorAll('.reading-path').forEach((section,index) => {
+    const [title,description,...posts] = paths[index]
+    section.querySelector('h3').textContent = title
+    section.querySelector('p').textContent = description
+    section.querySelectorAll('a').forEach((a,i) => {
+      a.href = '/' + posts[i][0]
+      a.textContent = posts[i][1]
+    })
   })
+  document.querySelectorAll('.archive-find a[href="/2"], .outro-links a[href="/2"]').forEach(a => {
+    a.href = '/?lang=en#reading-paths'
+    a.textContent = 'Browse by topic'
+  })
+  document.querySelector('.related-reading')?.remove()
 })()
 </script>
 </body>
