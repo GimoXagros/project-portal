@@ -3,7 +3,7 @@
     "id": "gameyob",
     "demo": false,
     "title": "GameYob Custom",
-    "titleOriginal": "GameYob Custom v0.5.15",
+    "titleOriginal": "GameYob Custom v0.5.16",
     "subtitle": "Nintendo DS·DSi용 Game Boy 계열 에뮬레이터 커스텀 빌드",
     "description": "Game Boy, Game Boy Color와 Super Game Boy 계열을 Nintendo DS·DSi에서 실행하는 에뮬레이터입니다.",
     "type": "emulator",
@@ -13,12 +13,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "work-in-progress",
-    "version": "v0.5.15",
+    "version": "v0.5.16",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-20",
-    "lastUpdated": "2026-12-20",
+    "releaseDate": "2026-12-23",
+    "lastUpdated": "2026-12-23",
     "repository": "https://github.com/GimoXagros/GameYob",
-    "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.15",
+    "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.16",
     "issuesUrl": "https://github.com/GimoXagros/GameYob/issues",
     "upstream": {
       "name": "Stewmath/GameYob",
@@ -103,21 +103,45 @@
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "gameyob-custom-v0.5.15.zip",
-        "filename": "gameyob-custom-v0.5.15.zip",
-        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.15/gameyob-custom-v0.5.15.zip",
-        "size": "845623 bytes",
-        "sha256": "8a12820d2d7665bbdb3b7356c3621f329ac88df51694070aae63f2cc2ec8c732"
+        "label": "gameyob-custom-v0.5.16.zip",
+        "filename": "gameyob-custom-v0.5.16.zip",
+        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.16/gameyob-custom-v0.5.16.zip",
+        "size": "852093 bytes",
+        "sha256": "6056b5a6b515a453e11452018541df1c142d8154ae441705f3776cf9d66a481a"
       },
       {
-        "label": "gameyob-v0.5.15.zip",
-        "filename": "gameyob-v0.5.15.zip",
-        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.15/gameyob-v0.5.15.zip",
-        "size": "869879 bytes",
-        "sha256": "53c6b79de6e03645ae3c7484cd0c0ec644120d41a91acf9ed235b2c6aa5cc0f1"
+        "label": "gameyob-v0.5.16.zip",
+        "filename": "gameyob-v0.5.16.zip",
+        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.16/gameyob-v0.5.16.zip",
+        "size": "876360 bytes",
+        "sha256": "7eb06aad40f0a4ae6ffc17dc5e7e1bf3332791042ae3cf007f0a4ae0f94f61e1"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "v0.5.16",
+        "releaseDate": "2026-12-23",
+        "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.16",
+        "summary": "저장 파일을 열지 못하면 A로 다시 시도하거나 B로 게임 선택 화면에 돌아갈 수 있습니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "gameyob-custom-v0.5.16.zip",
+            "filename": "gameyob-custom-v0.5.16.zip",
+            "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.16/gameyob-custom-v0.5.16.zip",
+            "size": "852093 bytes",
+            "sha256": "6056b5a6b515a453e11452018541df1c142d8154ae441705f3776cf9d66a481a"
+          },
+          {
+            "label": "gameyob-v0.5.16.zip",
+            "filename": "gameyob-v0.5.16.zip",
+            "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.16/gameyob-v0.5.16.zip",
+            "size": "876360 bytes",
+            "sha256": "7eb06aad40f0a4ae6ffc17dc5e7e1bf3332791042ae3cf007f0a4ae0f94f61e1"
+          }
+        ]
+      },
       {
         "version": "v0.5.15",
         "releaseDate": "2026-12-20",
@@ -2058,21 +2082,21 @@
       "Python 3.10+"
     ],
     "status": "released",
-    "version": "v2026.12.20.1",
+    "version": "v2026.12.24.1",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-19",
-    "lastUpdated": "2026-12-19",
+    "releaseDate": "2026-12-23",
+    "lastUpdated": "2026-12-23",
     "repository": "https://github.com/GimoXagros/ai-work-skills",
-    "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.20.1",
+    "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.24.1",
     "issuesUrl": "https://github.com/GimoXagros/ai-work-skills/issues",
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "ai-work-skills-v2026.12.20.1.zip",
-        "filename": "ai-work-skills-v2026.12.20.1.zip",
-        "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.20.1/ai-work-skills-v2026.12.20.1.zip",
-        "size": "3724891 bytes",
-        "sha256": "ec2feed7ba101e18bf4e9e3fb75a114bdfe47a4acc37fc297f13c3ba34d742ce"
+        "label": "ai-work-skills-v2026.12.24.1.zip",
+        "filename": "ai-work-skills-v2026.12.24.1.zip",
+        "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.24.1/ai-work-skills-v2026.12.24.1.zip",
+        "size": "3778917 bytes",
+        "sha256": "6c63a0042ccaa4db1db9bf95344a3c5211d45dc7a9c6539677044ced3b3b9699"
       }
     ],
     "sourceInstall": false,
@@ -2161,6 +2185,23 @@
     ],
     "featured": false,
     "downloadVersions": [
+      {
+        "version": "v2026.12.24.1",
+        "releaseDate": "2026-12-23",
+        "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.24.1",
+        "summary": "영상의 장면과 내장 자막, 한국어 음성 전사를 같은 시간축에서 검토할 수 있습니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "ai-work-skills-v2026.12.24.1.zip",
+            "filename": "ai-work-skills-v2026.12.24.1.zip",
+            "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.24.1/ai-work-skills-v2026.12.24.1.zip",
+            "size": "3778917 bytes",
+            "sha256": "6c63a0042ccaa4db1db9bf95344a3c5211d45dc7a9c6539677044ced3b3b9699"
+          }
+        ]
+      },
       {
         "version": "v2026.12.20.1",
         "releaseDate": "2026-12-19",
