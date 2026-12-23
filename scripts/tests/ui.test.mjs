@@ -322,12 +322,13 @@ test('development note links follow language on the home feed and timeline, and 
     const { default: Component } = await server.ssrLoadModule('/src/components/' + name + '.jsx')
     const english = () => renderToStaticMarkup(createElement(LanguageContext.Provider, { value: { language: 'en', t: (_, en) => en } }, createElement(Component, props)))
     const ko = await render(name, props)
-    assert.ok(ko.includes(entry.devNoteUrl) && !ko.includes(entry.devNoteEnUrl))
+    assert.ok(ko.includes(`href="${entry.devNoteUrl}?lang=ko"`) && !ko.includes(entry.devNoteEnUrl))
     const en = english()
-    assert.ok(en.includes(entry.devNoteEnUrl) && !en.includes(entry.devNoteUrl))
+    assert.ok(en.includes(`href="${entry.devNoteEnUrl}"`) && !en.includes(entry.devNoteUrl))
     const saved = entry.devNoteEnUrl
     delete entry.devNoteEnUrl
     assert.match(english(), /Read development notes \(Korean\)/)
+    assert.ok(english().includes(`href="${entry.devNoteUrl}"`))
     entry.devNoteEnUrl = saved
   }
 })
@@ -349,7 +350,8 @@ test('historical development notes are reachable from the matching release or th
       const articles = html.split('<article>').slice(1).map(s => s.split('</article>')[0])
       for (const [i, entry] of changelogFor(project.id).entries.entries()) {
         for (const note of notes[entry.id] || []) {
-          const url = language === 'en' && note.devNoteEnUrl || note.devNoteUrl
+          const url = !note.devNoteEnUrl ? note.devNoteUrl
+            : language === 'en' ? note.devNoteEnUrl : note.devNoteUrl + '?lang=ko'
           assert.equal(occurrences(html, 'href="' + url + '"'), 1)
           assert.ok(articles[i].includes(url) && articles[i].includes(escape(note[language])))
           if (language === 'en' && !note.devNoteEnUrl) assert.ok(articles[i].includes(escape(note.en) + ' (Korean)'))
