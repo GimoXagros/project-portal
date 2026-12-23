@@ -32,7 +32,8 @@
     {
       "devNoteUrl": "https://gimoxagros.tistory.com/18",
       "ko": "기다리지 않고 실시간 시계의 날짜 변경 테스트하기",
-      "en": "Testing date changes without waiting for midnight"
+      "en": "Testing date changes without waiting for midnight",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/82"
     },
     {
       "devNoteUrl": "https://gimoxagros.tistory.com/17",
