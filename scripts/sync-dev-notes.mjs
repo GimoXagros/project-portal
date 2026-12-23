@@ -1,4 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { get } from 'node:https'
+import { text } from 'node:stream/consumers'
+import { setTimeout as wait } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 
 const blog = 'https://gimoxagros.tistory.com'
@@ -43,10 +46,33 @@ export function syncNotes(entries, posts) {
   }
 }
 
+function requestFeed() {
+  // Use one deadline for connection and body instead of fetch's separate 10s connect limit.
+  return new Promise((resolve, reject) => {
+    get(blog + '/rss', { signal: AbortSignal.timeout(25_000) }, resolve).on('error', reject)
+  })
+}
+
+export async function fetchPosts(request = requestFeed, sleep = wait) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await request()
+      const status = response.statusCode
+      if (status === 200) return readPosts(await text(response))
+      response.destroy()
+      throw Object.assign(new Error('Tistory RSS HTTP ' + status), { status })
+    } catch (error) {
+      const transient = ['ABORT_ERR', 'ETIMEDOUT', 'ECONNRESET', 'EAI_AGAIN', 'ECONNREFUSED', 'ERR_STREAM_PREMATURE_CLOSE'].includes(error.code)
+        || error.status === 408 || error.status >= 500
+      if (!transient || attempt >= 3) throw error
+      console.warn(`Tistory RSS attempt ${attempt}/3 failed (${error.code || error.status}), retrying`)
+      await sleep(attempt * 2000)
+    }
+  }
+}
+
 async function main() {
-  const response = await fetch(blog + '/rss', { signal: AbortSignal.timeout(20000) })
-  if (!response.ok) throw new Error('Tistory RSS HTTP ' + response.status)
-  const posts = readPosts(await response.text())
+  const posts = await fetchPosts()
   console.log('Public development posts in feed:', posts.length)
   const dir = new URL('../src/data/changelogs/', import.meta.url)
   const logs = readdirSync(dir).filter(name => name.endsWith('.json')).map(name => {

@@ -2,7 +2,7 @@ name: Sync development notes
 
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '23 0 * * 1' # Monday 09:23 KST
   workflow_dispatch:
 
 permissions:
