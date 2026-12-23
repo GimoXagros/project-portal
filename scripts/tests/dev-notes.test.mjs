@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readPosts, syncNotes } from '../sync-dev-notes.mjs'
+import { Readable } from 'node:stream'
+import { fetchPosts, readPosts, syncNotes } from '../sync-dev-notes.mjs'
 
 const blog = 'https://gimoxagros.tistory.com'
 const releaseUrl = 'https://github.com/GimoXagros/GameYob/releases/tag/v0.5.14'
@@ -10,6 +11,31 @@ const post = (id, tags = [], links = [releaseUrl], category = '개발 기록') =
   ${[category, ...tags].map(tag => `<category>${tag}</category>`).join('')}
 </item>`
 const feed = (...items) => readPosts('<rss><channel>' + items.join('') + '</channel></rss>')
+
+const response = (statusCode, body = '') => Object.assign(Readable.from([body]), { statusCode })
+
+test('retries a connection timeout and a temporary server error before matching posts', async () => {
+  const delays = []
+  const posts = await fetchPosts(() => {
+    if (!delays.length) throw Object.assign(new Error('timeout'), { code: 'ABORT_ERR' })
+    if (delays.length === 1) return response(503)
+    return response(200, '<rss><channel>' + post(62) + '</channel></rss>')
+  }, ms => delays.push(ms))
+  assert.deepEqual(delays, [2000, 4000])
+  assert.deepEqual(posts, feed(post(62)))
+})
+
+test('stops after three network failures and never retries a missing or invalid feed', async () => {
+  for (const [request, message, attempts] of [
+    [() => { throw Object.assign(new Error('reset'), { code: 'ECONNRESET' }) }, /reset/, 3],
+    [() => response(404), /HTTP 404/, 1],
+    [() => response(200, '<html>error</html>'), /Incomplete/, 1],
+  ]) {
+    let calls = 0
+    await assert.rejects(fetchPosts(() => { calls++; return request() }, () => {}), message)
+    assert.equal(calls, attempts)
+  }
+})
 
 test('matches exact releases, handles delayed translations and survives repeated sync', () => {
   const entries = [{ releaseUrl }, { releaseUrl: releaseUrl + '0' }]
