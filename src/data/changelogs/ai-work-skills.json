@@ -3,6 +3,16 @@
   "displayName": "AI Work Skills",
   "entries": [
     {
+      "id": "ai-work-skills-v2026-12-24-1",
+      "version": "v2026.12.24.1",
+      "date": "2026-12-23",
+      "title": "v2026.12.24.1 정식판",
+      "summary": "영상의 장면과 내장 자막, 한국어 음성 전사를 같은 시간축에서 검토할 수 있습니다.",
+      "changes": [],
+      "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.24.1",
+      "status": "release"
+    },
+    {
       "id": "ai-work-skills-v2026-12-20-1",
       "version": "v2026.12.20.1",
       "date": "2026-12-19",

@@ -3,7 +3,7 @@
     "id": "gameyob",
     "demo": false,
     "title": "GameYob Custom",
-    "titleOriginal": "GameYob Custom v0.5.15",
+    "titleOriginal": "GameYob Custom v0.5.16",
     "subtitle": "Nintendo DS·DSi용 Game Boy 계열 에뮬레이터 커스텀 빌드",
     "description": "Game Boy, Game Boy Color와 Super Game Boy 계열을 Nintendo DS·DSi에서 실행하는 에뮬레이터입니다.",
     "type": "emulator",
@@ -13,12 +13,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "work-in-progress",
-    "version": "v0.5.15",
+    "version": "v0.5.16",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-20",
-    "lastUpdated": "2026-12-20",
+    "releaseDate": "2026-12-23",
+    "lastUpdated": "2026-12-23",
     "repository": "https://github.com/GimoXagros/GameYob",
-    "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.15",
+    "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.16",
     "issuesUrl": "https://github.com/GimoXagros/GameYob/issues",
     "upstream": {
       "name": "Stewmath/GameYob",
@@ -103,21 +103,45 @@
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "gameyob-custom-v0.5.15.zip",
-        "filename": "gameyob-custom-v0.5.15.zip",
-        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.15/gameyob-custom-v0.5.15.zip",
-        "size": "845623 bytes",
-        "sha256": "8a12820d2d7665bbdb3b7356c3621f329ac88df51694070aae63f2cc2ec8c732"
+        "label": "gameyob-custom-v0.5.16.zip",
+        "filename": "gameyob-custom-v0.5.16.zip",
+        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.16/gameyob-custom-v0.5.16.zip",
+        "size": "852093 bytes",
+        "sha256": "6056b5a6b515a453e11452018541df1c142d8154ae441705f3776cf9d66a481a"
       },
       {
-        "label": "gameyob-v0.5.15.zip",
-        "filename": "gameyob-v0.5.15.zip",
-        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.15/gameyob-v0.5.15.zip",
-        "size": "869879 bytes",
-        "sha256": "53c6b79de6e03645ae3c7484cd0c0ec644120d41a91acf9ed235b2c6aa5cc0f1"
+        "label": "gameyob-v0.5.16.zip",
+        "filename": "gameyob-v0.5.16.zip",
+        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.16/gameyob-v0.5.16.zip",
+        "size": "876360 bytes",
+        "sha256": "7eb06aad40f0a4ae6ffc17dc5e7e1bf3332791042ae3cf007f0a4ae0f94f61e1"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "v0.5.16",
+        "releaseDate": "2026-12-23",
+        "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.16",
+        "summary": "저장 파일을 열지 못하면 A로 다시 시도하거나 B로 게임 선택 화면에 돌아갈 수 있습니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "gameyob-custom-v0.5.16.zip",
+            "filename": "gameyob-custom-v0.5.16.zip",
+            "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.16/gameyob-custom-v0.5.16.zip",
+            "size": "852093 bytes",
+            "sha256": "6056b5a6b515a453e11452018541df1c142d8154ae441705f3776cf9d66a481a"
+          },
+          {
+            "label": "gameyob-v0.5.16.zip",
+            "filename": "gameyob-v0.5.16.zip",
+            "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.16/gameyob-v0.5.16.zip",
+            "size": "876360 bytes",
+            "sha256": "7eb06aad40f0a4ae6ffc17dc5e7e1bf3332791042ae3cf007f0a4ae0f94f61e1"
+          }
+        ]
+      },
       {
         "version": "v0.5.15",
         "releaseDate": "2026-12-20",
@@ -1306,20 +1330,20 @@
     "id": "gba-narikiri2-kor",
     "demo": false,
     "title": "테일즈 오브 더 월드 나리키리 던전2",
-    "titleOriginal": "Tales of the World: Narikiri Dungeon 2 · v1.1f",
+    "titleOriginal": "Tales of the World: Narikiri Dungeon 2 · v1.1g",
     "subtitle": "일본판 AN9J 원본용 누적 한국어화 프리릴리즈",
-    "description": "FFR 팀의 기존 한국어 번역을 바탕으로 Xagros가 보완하는 GBA 한국어화 프로젝트입니다. 셀시우스·다오스·왈큐레와 대화할 때 이름이 깨지던 문제를 고쳤습니다. 일본어 원본에 직접 적용하는 8MiB 누적 패치입니다.",
+    "description": "FFR 팀의 기존 한국어 번역을 바탕으로 Xagros가 보완하는 GBA 한국어화 프로젝트입니다. 스테비아 의상실에서 옷 변화 재료 목록을 한 페이지씩 넘길 때 게임이 멈추던 문제를 고쳤습니다. 일반 아이템 목록에서도 긴 이름이 끝까지 표시됩니다. 일본어 원본에 직접 적용하는 8MiB 누적 패치입니다.",
     "type": "korean-patch",
     "platform": [
       "Game Boy Advance"
     ],
     "status": "beta",
-    "version": "v1.1f",
+    "version": "v1.1g",
     "releasePolicy": "latest-prerelease",
-    "releaseDate": "2026-12-14",
-    "lastUpdated": "2026-12-14",
+    "releaseDate": "2026-12-23",
+    "lastUpdated": "2026-12-23",
     "repository": "https://github.com/GimoXagros/gba-narikiri2-kor",
-    "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1f",
+    "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1g",
     "issuesUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/issues",
     "homepage": "",
     "coverImage": "",
@@ -1356,6 +1380,7 @@
       }
     ],
     "features": [
+      "옷 변화 재료를 한 페이지씩 넘길 때 발생하던 멈춤 수정",
       "셀시우스·다오스·왈큐레의 대화창 이름 복구",
       "가디언·파수꾼 도적·정보상·행상인·탑의 파수꾼 이름 복구",
       "상태창·의상 도감·몬스터 도감의 지력 수치 정렬",
@@ -1407,8 +1432,8 @@
         "value": "a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7"
       },
       {
-        "label": "v1.1f 결과 (8388608 bytes) SHA-256",
-        "value": "da6351b25b5ad8d9affad03f6dc8143d697b149a7446d7c0f7c42d8f2837c581"
+        "label": "v1.1g 결과 (8388608 bytes) SHA-256",
+        "value": "f10e4fb0b4b58e4b9c657deb56d897e47746b6569ef38a906889d560c100f5a0"
       }
     ],
     "tags": [
@@ -1424,8 +1449,33 @@
       "engine": "RomPatcher.js",
       "engineVersion": "v3.2.1",
       "format": "BPS",
-      "defaultVersion": "v1.1f",
+      "defaultVersion": "v1.1g",
       "versions": [
+        {
+          "version": "v1.1g",
+          "title": "v1.1g — 옷 변화 목록 멈춤과 아이템 이름 잘림 수정",
+          "summary": "스테비아 의상실에서 옷 변화 재료 목록을 한 페이지씩 넘길 때 게임이 멈추던 문제를 고쳤습니다. 일반 아이템 목록에서도 긴 이름이 끝까지 표시됩니다.",
+          "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1g",
+          "releaseDate": "2026-12-23",
+          "prerelease": true,
+          "source": {
+            "label": "AN9J 일본판 원본",
+            "size": 8388608,
+            "sha256": "a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7"
+          },
+          "patch": {
+            "filename": "Xagros_Narikiri2_KOR_v1.1g.bps",
+            "path": "patches/gba-narikiri2-kor/v1.1g/Xagros_Narikiri2_KOR_v1.1g.bps",
+            "url": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/download/v1.1g/Xagros_Narikiri2_KOR_v1.1g.bps",
+            "size": 381769,
+            "sha256": "48ad8ae53892d6b086887add570a89d8f0d7e388fa6a358605d0498121d25ef2"
+          },
+          "output": {
+            "filename": "Xagros_Narikiri2_KOR_v1.1g.gba",
+            "size": 8388608,
+            "sha256": "f10e4fb0b4b58e4b9c657deb56d897e47746b6569ef38a906889d560c100f5a0"
+          }
+        },
         {
           "version": "v1.1f",
           "title": "v1.1f — 셀시우스·다오스·왈큐레 이름 복구",
@@ -2032,21 +2082,21 @@
       "Python 3.10+"
     ],
     "status": "released",
-    "version": "v2026.12.20.1",
+    "version": "v2026.12.24.1",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-19",
-    "lastUpdated": "2026-12-19",
+    "releaseDate": "2026-12-23",
+    "lastUpdated": "2026-12-23",
     "repository": "https://github.com/GimoXagros/ai-work-skills",
-    "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.20.1",
+    "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.24.1",
     "issuesUrl": "https://github.com/GimoXagros/ai-work-skills/issues",
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "ai-work-skills-v2026.12.20.1.zip",
-        "filename": "ai-work-skills-v2026.12.20.1.zip",
-        "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.20.1/ai-work-skills-v2026.12.20.1.zip",
-        "size": "3724891 bytes",
-        "sha256": "ec2feed7ba101e18bf4e9e3fb75a114bdfe47a4acc37fc297f13c3ba34d742ce"
+        "label": "ai-work-skills-v2026.12.24.1.zip",
+        "filename": "ai-work-skills-v2026.12.24.1.zip",
+        "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.24.1/ai-work-skills-v2026.12.24.1.zip",
+        "size": "3778917 bytes",
+        "sha256": "6c63a0042ccaa4db1db9bf95344a3c5211d45dc7a9c6539677044ced3b3b9699"
       }
     ],
     "sourceInstall": false,
@@ -2135,6 +2185,23 @@
     ],
     "featured": false,
     "downloadVersions": [
+      {
+        "version": "v2026.12.24.1",
+        "releaseDate": "2026-12-23",
+        "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.24.1",
+        "summary": "영상의 장면과 내장 자막, 한국어 음성 전사를 같은 시간축에서 검토할 수 있습니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "ai-work-skills-v2026.12.24.1.zip",
+            "filename": "ai-work-skills-v2026.12.24.1.zip",
+            "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.24.1/ai-work-skills-v2026.12.24.1.zip",
+            "size": "3778917 bytes",
+            "sha256": "6c63a0042ccaa4db1db9bf95344a3c5211d45dc7a9c6539677044ced3b3b9699"
+          }
+        ]
+      },
       {
         "version": "v2026.12.20.1",
         "releaseDate": "2026-12-19",

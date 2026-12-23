@@ -813,5 +813,24 @@
       "The reporter confirmed that Korean Pokémon Silver starts with",
       "Detect GBA enabled on a test build."
     ]
+  },
+  "gba-narikiri2-kor-v1-1g": {
+    "title": "Costume change freeze and clipped item names",
+    "summary": "Fixed a freeze when paging through materials for costume changes at the Stevia clothing shop. Long names now appear in full in the item list.",
+    "changes": [
+      "Fixed a freeze when paging through costume change materials.",
+      "Fixed clipped names in the item list.",
+      "Fixed a shortage of text tiles in the battle monster selector."
+    ]
+  },
+  "gameyob-v0-5-16": {
+    "title": "v0.5.16 stable release",
+    "summary": "If a save fails to open, press A to retry or B to return to the game picker.",
+    "changes": []
+  },
+  "ai-work-skills-v2026-12-24-1": {
+    "title": "v2026.12.24.1 stable release",
+    "summary": "Review scenes, embedded subtitles and Korean speech transcripts on the same timeline.",
+    "changes": []
   }
 }

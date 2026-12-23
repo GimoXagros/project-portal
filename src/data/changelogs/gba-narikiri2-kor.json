@@ -3,6 +3,20 @@
   "displayName": "테일즈 오브 더 월드 나리키리 던전2",
   "entries": [
     {
+      "id": "gba-narikiri2-kor-v1-1g",
+      "version": "v1.1g",
+      "date": "2026-12-23",
+      "title": "v1.1g — 옷 변화 목록 멈춤과 아이템 이름 잘림 수정",
+      "summary": "스테비아 의상실에서 옷 변화 재료 목록을 한 페이지씩 넘길 때 게임이 멈추던 문제를 고쳤습니다. 일반 아이템 목록에서도 긴 이름이 끝까지 표시됩니다.",
+      "changes": [
+        "옷 변화 재료를 한 페이지씩 넘길 때 발생하던 멈춤 수정",
+        "일반 아이템 목록에서 긴 이름이 잘리던 문제 수정",
+        "전투용 몬스터 선택 목록의 글자 타일 부족 문제 수정"
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1g",
+      "status": "prerelease"
+    },
+    {
       "id": "gba-narikiri2-kor-v1-1f",
       "version": "v1.1f",
       "date": "2026-12-14",

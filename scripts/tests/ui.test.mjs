@@ -86,7 +86,7 @@ test('all projects expose their full public release history from the first recor
     nitroswan: ['v0.7.7-custom.r13', 'v0.7.7-custom.r12', 'v0.7.7-custom.r11', 'v0.7.7-custom.r10', 'v0.7.7-custom.r9', 'v0.7.7-custom.r8', 'v0.7.7-custom.r7', 'v0.7.7-custom.r6', 'v0.7.7-custom.r5', 'v0.7.7-custom.r4', 'v0.7.7-custom.r3', 'v0.7.7-custom.r2', 'v0.7.7-custom', 'v0.7.7'],
     'gba-dbs1.5-porting': ['v1.0.5', 'v1.0.4', 'v1.0.0'],
     'gba-narikiri3-kor': ['v1.3b', 'v1.3a', 'v1.3', 'v1.2', 'v1.1a'],
-    'gba-narikiri2-kor': ['v1.1f', 'v1.1e', 'v1.1d', 'v1.1c', 'v1.1b', 'v1.1a', 'v1.1', 'v1.0', 'v0.9d', 'v0.9c', 'v0.9b', 'v0.9a', 'v0.9', 'v0.5'],
+    'gba-narikiri2-kor': ['v1.1g', 'v1.1f', 'v1.1e', 'v1.1d', 'v1.1c', 'v1.1b', 'v1.1a', 'v1.1', 'v1.0', 'v0.9d', 'v0.9c', 'v0.9b', 'v0.9a', 'v0.9', 'v0.5'],
   }
   for (const [id, versions] of Object.entries(expected)) {
     const changelog = JSON.parse(readFileSync(new URL(`../../src/data/changelogs/${id}.json`, import.meta.url), 'utf8'))
@@ -112,6 +112,7 @@ test('Narikiri renders its current prerelease with all selectable patch versions
   const project = projects.find((item) => item.id === 'gba-narikiri2-kor')
   const html = await render('ProjectDetail', { project })
   assert.equal(project.type, 'korean-patch')
+  assert.equal(project.webPatcher.defaultVersion, 'v1.1g')
   assert.ok(project.webPatcher.versions.some(v => v.version === 'v1.1f'))
   assert.equal(project.version, project.webPatcher.defaultVersion)
   const current = project.webPatcher.versions.find(v => v.version === project.version)

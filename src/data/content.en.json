@@ -435,5 +435,14 @@
   "완성한 JSON 파일은 GitHub 이슈나 디스코드 플레이테스트 게시글에 올려 주세요.": "Share your JSON file in a GitHub issue or in the Discord playtest thread.",
   "Final Lap 2000의 출발선과 도로 가장자리, Final Lap Special의 출발 격자, 적백색 연석과 잔디 무늬를 복원했습니다.": "Restored departure lines and road edges of the Final Lap 2000, departure grids of Final Lap Special, red-white rock and lawn pattern. (Machine translation)",
   "Windows 앱에서 실행한 독립 CLI가 명령 실행 환경을 찾지 못하는 문제를 해결했습니다.": "Independence CLI running on Windows app solved problems that cannot find the command running environment. (Machine translation)",
-  "부팅: 컬러 모드 초기 레지스터와 BIOS 종료 처리를 수정했습니다.": "Startup: corrected CGB/AGB entry registers and the handoff from the"
+  "부팅: 컬러 모드 초기 레지스터와 BIOS 종료 처리를 수정했습니다.": "Startup: corrected CGB/AGB entry registers and the handoff from the",
+  "v1.1g — 옷 변화 목록 멈춤과 아이템 이름 잘림 수정": "v1.1g — Costume change freeze and clipped item names",
+  "스테비아 의상실에서 옷 변화 재료 목록을 한 페이지씩 넘길 때 게임이 멈추던 문제를 고쳤습니다. 일반 아이템 목록에서도 긴 이름이 끝까지 표시됩니다.": "Fixed a freeze when paging through materials for costume changes at the Stevia clothing shop. Long names now appear in full in the item list.",
+  "FFR 팀의 기존 한국어 번역을 바탕으로 Xagros가 보완하는 GBA 한국어화 프로젝트입니다. 스테비아 의상실에서 옷 변화 재료 목록을 한 페이지씩 넘길 때 게임이 멈추던 문제를 고쳤습니다. 일반 아이템 목록에서도 긴 이름이 끝까지 표시됩니다. 일본어 원본에 직접 적용하는 8MiB 누적 패치입니다.": "A GBA Korean localization by Xagros based on the FFR team’s translation. Fixed a freeze when paging through materials for costume changes at the Stevia clothing shop. Long names now appear in full in the item list. Apply this cumulative patch to the Japanese original to produce an 8 MiB ROM.",
+  "v1.1g 결과 (8388608 bytes) SHA-256": "v1.1g output (8388608 bytes) SHA-256",
+  "옷 변화 재료를 한 페이지씩 넘길 때 발생하던 멈춤 수정": "Fixed a freeze when paging through costume change materials.",
+  "일반 아이템 목록에서 긴 이름이 잘리던 문제 수정": "Fixed clipped names in the item list.",
+  "전투용 몬스터 선택 목록의 글자 타일 부족 문제 수정": "Fixed a shortage of text tiles in the battle monster selector.",
+  "저장 파일을 열지 못하면 A로 다시 시도하거나 B로 게임 선택 화면에 돌아갈 수 있습니다.": "If a save fails to open, press A to retry or B to return to the game picker.",
+  "영상의 장면과 내장 자막, 한국어 음성 전사를 같은 시간축에서 검토할 수 있습니다.": "Review scenes, embedded subtitles and Korean speech transcripts on the same timeline."
 }
