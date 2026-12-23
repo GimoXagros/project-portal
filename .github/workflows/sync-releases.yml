@@ -43,7 +43,7 @@ jobs:
           npm run releases:scan || code=$?
           if [[ "$code" != 0 && "$code" != 2 ]]; then exit "$code"; fi
           if [[ "$code" == 2 || "$REHEARSE" == true ]]; then echo 'needed=true' >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         if: steps.scan.outputs.needed == 'true'
         with:
           python-version: '3.12'
