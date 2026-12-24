@@ -2082,21 +2082,21 @@
       "Python 3.10+"
     ],
     "status": "released",
-    "version": "v2026.12.24.1",
+    "version": "v2026.12.24.2",
     "releasePolicy": "latest-stable",
     "releaseDate": "2026-12-23",
     "lastUpdated": "2026-12-23",
     "repository": "https://github.com/GimoXagros/ai-work-skills",
-    "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.24.1",
+    "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.24.2",
     "issuesUrl": "https://github.com/GimoXagros/ai-work-skills/issues",
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "ai-work-skills-v2026.12.24.1.zip",
-        "filename": "ai-work-skills-v2026.12.24.1.zip",
-        "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.24.1/ai-work-skills-v2026.12.24.1.zip",
-        "size": "3778917 bytes",
-        "sha256": "6c63a0042ccaa4db1db9bf95344a3c5211d45dc7a9c6539677044ced3b3b9699"
+        "label": "ai-work-skills-v2026.12.24.2.zip",
+        "filename": "ai-work-skills-v2026.12.24.2.zip",
+        "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.24.2/ai-work-skills-v2026.12.24.2.zip",
+        "size": "3797305 bytes",
+        "sha256": "5c1a6a4b4d9ee7f3bc60f0c52485fb84db625a3933cf4a7bef648570d7de06b7"
       }
     ],
     "sourceInstall": false,
@@ -2185,6 +2185,23 @@
     ],
     "featured": false,
     "downloadVersions": [
+      {
+        "version": "v2026.12.24.2",
+        "releaseDate": "2026-12-23",
+        "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.24.2",
+        "summary": "공개 질문 한 건에 대해 Google Antigravity CLI의 의견을 구하는 선택형 antigravity-consult를 추가했습니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "ai-work-skills-v2026.12.24.2.zip",
+            "filename": "ai-work-skills-v2026.12.24.2.zip",
+            "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.24.2/ai-work-skills-v2026.12.24.2.zip",
+            "size": "3797305 bytes",
+            "sha256": "5c1a6a4b4d9ee7f3bc60f0c52485fb84db625a3933cf4a7bef648570d7de06b7"
+          }
+        ]
+      },
       {
         "version": "v2026.12.24.1",
         "releaseDate": "2026-12-23",

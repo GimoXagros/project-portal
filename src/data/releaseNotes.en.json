@@ -832,5 +832,13 @@
     "title": "v2026.12.24.1 stable release",
     "summary": "Review scenes, embedded subtitles and Korean speech transcripts on the same timeline.",
     "changes": []
+  },
+  "ai-work-skills-v2026-12-24-2": {
+    "title": "v2026.12.24.2 stable release",
+    "summary": "We added a selection of antigravity-consult to save Google Antigravity CLI’s opinions about public questions. (Machine translation)",
+    "changes": [
+      "The independent skill is 81 and consists of 60 storage bundles and 21 fixed upstream.",
+      "After running on Windows and Linux, clean the remaining child process."
+    ]
   }
 }

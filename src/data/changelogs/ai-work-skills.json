@@ -3,6 +3,19 @@
   "displayName": "AI Work Skills",
   "entries": [
     {
+      "id": "ai-work-skills-v2026-12-24-2",
+      "version": "v2026.12.24.2",
+      "date": "2026-12-23",
+      "title": "v2026.12.24.2 정식판",
+      "summary": "공개 질문 한 건에 대해 Google Antigravity CLI의 의견을 구하는 선택형 antigravity-consult를 추가했습니다.",
+      "changes": [
+        "독립 스킬은 81개이며 저장소 번들 60개와 고정 upstream 21개로 구성됩니다.",
+        "Windows와 Linux에서 실행 종료 후 남은 자식 프로세스를 정리합니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.24.2",
+      "status": "release"
+    },
+    {
       "id": "ai-work-skills-v2026-12-24-1",
       "version": "v2026.12.24.1",
       "date": "2026-12-23",
