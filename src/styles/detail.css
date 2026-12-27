@@ -67,16 +67,6 @@
 .project-changelog-section .project-update-timeline { margin-bottom: 18px; }
 .aside-card,.aside-facts { box-shadow: var(--shadow-soft); }
 
-/* Independent update routes */
-.updates-page { min-height: 78vh; }
-.updates-hero { padding-top: 66px; padding-bottom: 72px; border-bottom: 1px solid var(--line); background: linear-gradient(100deg,color-mix(in srgb,var(--accent) 8%,transparent),transparent 46%),var(--paper-soft); }
-.updates-hero .kicker { margin-top: 45px; }.updates-hero h1 { max-width: 900px; margin: 14px 0 18px; font-size: clamp(2.8rem,6vw,6rem); line-height: .98; letter-spacing: -.065em; }.updates-hero > p:last-child { max-width: 720px; margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.75; }
-.updates-layout { padding-top: 42px; }
-.update-project-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-bottom: 38px; }
-.update-project-tabs > a { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper-strong); box-shadow: var(--shadow-soft); text-decoration: none; }.update-project-tabs > a.active { border-color: var(--project-accent); box-shadow: 0 4px 0 color-mix(in srgb,var(--project-accent) 28%,transparent); }.update-project-tabs > a > span { min-width: 0; display: grid; gap: 5px; }.update-project-tabs strong,.update-project-tabs small { overflow-wrap: anywhere; }.update-project-tabs small { color: var(--muted); font: .62rem/1.45 var(--mono); }.update-project-tabs svg { flex: 0 0 auto; margin-left: auto; color: var(--project-accent); }
-.selected-update-project { padding: clamp(20px,4vw,42px); border: 1px solid color-mix(in srgb,var(--project-accent) 30%,var(--line)); border-radius: 20px; background: var(--paper-strong); box-shadow: var(--shadow); }
-.update-index > h2 { margin: 0 0 8px; font-size: clamp(2rem,4vw,3.5rem); }.update-index > p { margin: 0 0 28px; color: var(--muted); }.update-index-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }.update-index-grid article { padding: 24px; border: 1px solid color-mix(in srgb,var(--project-accent) 30%,var(--line)); border-radius: 16px; background: var(--paper-strong); box-shadow: var(--shadow-soft); }.update-index-grid article > span { color: var(--muted); font: .65rem var(--mono); }.update-index-grid h3 { margin: 12px 0 6px; }.update-index-grid code { color: var(--project-accent); font-size: .72rem; }.update-index-grid p { color: var(--muted); line-height: 1.65; }.update-index-grid a { display: inline-flex; align-items: center; gap: 5px; color: var(--project-accent); font-weight: 800; text-decoration: none; }
-
 /* Detail content follows the user's next action. */
 .detail-main p,.detail-main ul,.detail-main ol,.updates-page p,.project-update-timeline ul { max-width: 72ch; }
 .detail-main p,.detail-main li,.updates-page p,.updates-page li { line-height: 1.7; overflow-wrap: anywhere; }
@@ -111,17 +101,6 @@
 .aside-facts { border: 0; padding: 0; background: transparent; box-shadow: none; }
 .aside-facts dt,.detail-facts dt { color: var(--muted); font: inherit; font-size: .875rem; }
 .aside-facts dd { font-size: .9rem; }
-.update-project-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.update-project-tabs > a { padding: 10px 14px; box-shadow: none; border-radius: 8px; }
-.update-project-tabs > a[aria-current='page'] { border-color: var(--accent-strong); text-decoration: underline; text-underline-offset: 4px; }
-.updates-hero h1 { font-size: clamp(2.5rem,4.5vw,4.5rem); line-height: 1.15; }
-.updates-hero .button { margin-top: 24px; }
-.selected-update-project { padding: 0; border: 0; background: transparent; box-shadow: none; }
-.update-index-grid h2 { font-size: 1.25rem; margin: 10px 0; overflow-wrap: anywhere; }
-.update-index-grid time,.update-index-grid article > span { color: var(--muted); font-size: .9rem; }
-.project-update-timeline article { box-shadow: none; }
-.update-meta time,.update-meta code,.update-meta b { font: inherit; font-size: .875rem; overflow-wrap: anywhere; }
-
 #project-media { container-type: inline-size; }
 .gallery { margin: 0; }
 .gallery-stage button,.gallery-strip button { position: relative; border: 0; padding: 0; background: #181716; border-radius: 8px; overflow: hidden; }

@@ -51,15 +51,18 @@ class PageBoundary extends Component {
 function PageContent({ route, pageKey, previousPage, children }) {
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
+      const changed = previousPage.current !== pageKey
+      previousPage.current = pageKey
+      const main = document.getElementById('main-content')
+      // A keyboard user may have already focused a control on the new page.
+      if (changed && main?.contains(document.activeElement)) return
       const anchor = route.type === 'home' && ['#top', '#projects', '#about', '#faq', '#updates', '#reports'].includes(route.anchor) ? document.getElementById(route.anchor.slice(1)) : null
       if (anchor) anchor.scrollIntoView({ behavior: 'instant' })
       else window.scrollTo({ top: 0, behavior: 'instant' })
-      if (previousPage.current !== pageKey) {
-        const main = document.getElementById('main-content')
+      if (changed) {
         main?.setAttribute('tabindex', '-1')
         main?.focus({ preventScroll: true })
       }
-      previousPage.current = pageKey
     })
     return () => cancelAnimationFrame(frame)
   }, [route, pageKey, previousPage])

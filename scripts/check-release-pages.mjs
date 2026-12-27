@@ -89,6 +89,34 @@ try {
     assert.ok(await page.locator('#project-search').evaluate(input => input === document.activeElement))
     console.log(width + 'px: previews, logos, category, empty search and reset passed')
 
+    await page.locator('.all-updates-link').click()
+    const index = page.locator('.update-index h2 a')
+    await index.first().waitFor()
+    assert.equal(await index.count(), projects.length)
+    const target = await index.first().getAttribute('href')
+    await index.first().click()
+    await page.locator('#release-heading').waitFor()
+    assert.equal(new URL(page.url()).hash, target)
+    const next = projects.find(project => '#/updates/' + project.id !== target)
+    if (next) {
+      const chooser = page.locator('.history-select')
+      if (await chooser.isVisible()) await chooser.selectOption(next.id)
+      else await page.locator(`.update-project-tabs a[href="#/updates/${next.id}"]`).click()
+      await page.locator(`.update-project-tabs a[href="#/updates/${next.id}"][aria-current]`).waitFor({ state: 'attached' })
+      const older = page.locator('.release-changes:not([open])').first()
+      if (await older.count()) {
+        const summary = older.locator('summary')
+        await summary.focus()
+        await page.keyboard.press('Enter')
+        const focused = page.locator('.release-changes:has(summary:focus)')
+        assert.ok(await focused.locator('ul').isVisible())
+        await page.keyboard.press('Space')
+        assert.ok(await focused.locator('ul').isHidden())
+      }
+    }
+    await page.locator('.updates-hero .back-button').click()
+    await index.first().waitFor()
+
     for (const project of projects) {
       const entries = sortUpdates(read('changelogs/' + project.id).entries)
       await page.goto(base + '?lang=ko#/updates/' + project.id, { waitUntil: 'domcontentloaded' })

@@ -260,6 +260,25 @@ test('updates index selects each project once; selected page preserves full hist
   assert.doesNotMatch(html,/update-project-tabs/)
 })
 
+test('the release index is chronological and distinguishes a preview from a stable release or note', async () => {
+  const html = await render('UpdatesPage', { projects })
+  const dates = [...html.matchAll(/<time dateTime="([^"]+)"/gi)].map(match => match[1])
+  assert.equal(dates.length, projects.length)
+  assert.deepEqual(dates, [...dates].sort().reverse())
+  const entries = ['prerelease', 'release', undefined].map((status, i) => ({
+    id: 'test-' + i, version: 'v1', title: 'Test ' + i, summary: 'Summary', date: '2026-11-01',
+    status, changes: ['One change'],
+  }))
+  const history = await render('UpdateTimeline', { changelog: { entries } })
+  const articles = history.split('<article>').slice(1)
+  assert.match(articles[0], /시험판/)
+  assert.match(articles[0], /최신 기록/)
+  assert.match(articles[1], /정식판/)
+  assert.doesNotMatch(articles[2], /정식판|시험판/)
+  assert.equal(occurrences(history, 'class="release-changes"'), 3)
+  assert.equal(occurrences(history, 'class="release-changes" open'), 1)
+})
+
 test('compact timeline limits entries without reordering same-date versions', async () => {
   const changelog = changelogFor('gba-narikiri2-kor')
   const html = await render('UpdateTimeline',{changelog,compact:true,limit:1})

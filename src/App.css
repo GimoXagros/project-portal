@@ -2,6 +2,7 @@
 @import './styles/components.css';
 @import './styles/detail.css';
 @import './styles/responsive.css';
+@import './styles/updates.css';
 @import './styles/motion.css';
 @import './styles/reports.css';
 .download-version-picker { display: grid; gap: .65rem; margin-bottom: 1.25rem; }

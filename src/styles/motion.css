@@ -47,13 +47,12 @@ body,.site-shell,.topbar,.mobile-nav,.project-card,.detail-section,.filters,.faq
 .search-field:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
 .kicker,.section-index,.card-eyebrow,.reset-button,.all-updates-link { color: var(--accent-strong); }
 .chip { max-width: 100%; overflow-wrap: anywhere; }
-:root[data-theme='dark'] :is(.type-label,.update-meta code) { background: var(--paper-soft); }
+:root[data-theme='dark'] .type-label { background: var(--paper-soft); }
 :root[data-theme='dark'] .card-topline .type-label { background: none; }
 :root[data-theme='dark'] { --faint: #b6b3ab; }
 :root[data-theme='dark'] .status-beta { color: #e0b947; }
 :root[data-theme='dark'] .status-planned { color: #c3badc; }
-:root[data-theme='dark'] .update-meta b { color: var(--paper-soft); }
-:root[data-theme='dark'] :is(.project-prerelease-line > span,.update-card-meta b,.update-meta .prerelease-badge) { color: #ffe5a3; background: color-mix(in srgb,var(--signal) 18%,var(--paper-strong)); }
+:root[data-theme='dark'] .project-prerelease-line > span { color: #ffe5a3; background: color-mix(in srgb,var(--signal) 18%,var(--paper-strong)); }
 :root[data-theme='dark'] .button.preview { color: #fff0bf; background: color-mix(in srgb,var(--signal) 18%,var(--paper-strong)); }
 :root[data-theme='dark'] .prerelease-callout .download-state { color: #f2cf75; }
 @media (min-width: 1025px) { .mobile-nav { display: none; } }
@@ -61,10 +60,8 @@ body,.site-shell,.topbar,.mobile-nav,.project-card,.detail-section,.filters,.faq
 @keyframes trace-update { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .update-feed > li > div { position: relative; border-color: var(--line); }
-    .update-feed > li > div::before {
-      content: ''; position: absolute; inset: 0 auto 0 -3px; width: 3px;
-      background: var(--project-accent); transform-origin: top;
+    .release-list > li:not(:last-child)::after {
+      background: var(--timeline-accent); transform-origin: top;
       animation: trace-update linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 42%;

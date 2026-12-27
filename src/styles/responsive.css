@@ -90,7 +90,6 @@
 @media (max-width: 1024px) {
   .detail-hero-grid { grid-template-columns: minmax(220px,.45fr) minmax(0,1fr); }
   .detail-hero .logo-detail { min-height: 260px; }
-  .update-project-tabs { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 680px) {
@@ -101,9 +100,6 @@
   .detail-hero-grid { grid-template-columns: 1fr; }
   .detail-hero .logo-detail { min-height: 250px; max-height: 320px; }
   .detail-actions .button { flex: 1 1 190px; }
-  .update-project-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 3px 3px 10px; scrollbar-width: thin; }
-  .update-project-tabs > a { flex: 0 0 min(310px,86vw); }
-  .update-index-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 520px) {
@@ -112,22 +108,12 @@
   .detail-actions { display: grid; }.detail-actions .button { width: 100%; }
   .detail-hero .logo-detail { min-height: 220px; }
   .warning-note { grid-column: auto; }
-  .updates-hero { padding-top: 38px; padding-bottom: 55px; }.updates-hero .kicker { margin-top: 34px; }.updates-hero h1 { font-size: 2.7rem; }
-  .updates-layout { padding-top: 28px; }
-  .selected-update-project { padding: 18px; }
-  .project-update-timeline > li { grid-template-columns: 20px minmax(0,1fr); }.project-update-timeline article { padding: 17px; }.update-meta { align-items: flex-start; flex-direction: column; }
-}
-
-@media (max-width: 360px) {
-  .update-project-tabs > a { flex-basis: 280px; }
 }
 
 @media (max-width: 1024px) {
   .detail-jump-links { padding-top: 14px; padding-bottom: 14px; }
 }
 @media (max-width: 768px) {
-  .update-project-tabs { flex-wrap: wrap; overflow: visible; }
-  .update-project-tabs > a { flex: 0 1 auto; }
   .detail-hero .logo-detail { min-height: 180px; max-height: 240px; }
 }
 @media (max-width: 520px) {
@@ -135,14 +121,12 @@
   .filter-panel > summary { grid-row: auto; min-height: 44px; padding: 9px 12px; }
   .filter-tabs button { padding-inline: 10px; font-size: .85rem; }
   .search-field { padding: 0 10px; }
-  .update-feed > li { grid-template-columns: 1fr; gap: 10px; }
   .detail-jump-links { padding-left: 20px; padding-right: 20px; }
   .detail-section { margin-bottom: 24px; padding: 20px; }
   .download-hash { grid-template-columns: 1fr; }
   .detail-hero h1 { font-size: clamp(2.5rem,10vw,3.5rem); }
   .patcher-step .button { padding: 10px; }
   .detail-facts div,.detail-facts div + div { padding-left: 14px; padding-right: 14px; }
-  .update-project-tabs > a { flex-basis: auto; }
 }
 
 @media (max-width: 520px) {
