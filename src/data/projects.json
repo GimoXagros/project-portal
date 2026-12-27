@@ -391,7 +391,7 @@
     "id": "gbarunner3",
     "demo": false,
     "title": "GBARunner3 Custom",
-    "titleOriginal": "GBARunner3 Custom v0.2.4 (Stable)",
+    "titleOriginal": "GBARunner3 Custom v0.2.5 (Stable)",
     "subtitle": "Nintendo DS 계열에서 GBA 소프트웨어 실행을 지원하는 커스텀 호환 계층",
     "description": "직접 실행, 패치와 에뮬레이션 요소를 결합해 Nintendo DS 계열에서 GBA 소프트웨어 실행을 지원하는 호환 계층입니다.",
     "type": "utility",
@@ -401,12 +401,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "released",
-    "version": "custom-v0.2.4",
+    "version": "custom-v0.2.5",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-26",
-    "lastUpdated": "2026-12-26",
+    "releaseDate": "2026-12-27",
+    "lastUpdated": "2026-12-27",
     "repository": "https://github.com/GimoXagros/GBARunner3",
-    "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.4",
+    "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.5",
     "issuesUrl": "https://github.com/GimoXagros/GBARunner3/issues",
     "upstream": {
       "name": "Gericom/GBARunner3",
@@ -499,12 +499,29 @@
       {
         "label": "GBARunner3-Custom.zip",
         "filename": "GBARunner3-Custom.zip",
-        "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.4/GBARunner3-Custom.zip",
-        "size": "405292 bytes",
-        "sha256": "46e904bb3cd118b8f24f44d3e04c94e74f8f07179dc499f1362a5338934e1565"
+        "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.5/GBARunner3-Custom.zip",
+        "size": "410381 bytes",
+        "sha256": "f6fb5fb6311168e07a211b8dac07e25b8c04227a3f943f057d91f1ae7cefcf8e"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "custom-v0.2.5",
+        "releaseDate": "2026-12-27",
+        "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.5",
+        "summary": "Pokémon Unbound v2.1.1.1의 High 설정에서 첫 에이스 전투에 더 빨리 진입하도록 ROM 캐시를 개선했습니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "GBARunner3-Custom.zip",
+            "filename": "GBARunner3-Custom.zip",
+            "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.5/GBARunner3-Custom.zip",
+            "size": "410381 bytes",
+            "sha256": "f6fb5fb6311168e07a211b8dac07e25b8c04227a3f943f057d91f1ae7cefcf8e"
+          }
+        ]
+      },
       {
         "version": "custom-v0.2.4",
         "releaseDate": "2026-12-26",

@@ -893,5 +893,14 @@
       "Web design tools include Astryx, Hallmark, 21st-ui, Hairline Create and Adopt, and Unslop. Connect 21st.dev separately.",
       "The release also adds Antialgorithm, Scrolltide, Visualize, four Shorts Studio skills and Sprite Stacking."
     ]
+  },
+  "gbarunner3-custom-v0-2-5": {
+    "title": "Faster entry into the first Ace battle and fewer SD reads",
+    "summary": "The updated ROM cache shortens the wait for the first Ace battle in Pokémon Unbound v2.1.1.1 on High.",
+    "changes": [
+      "In melonDS DS mode with the Korean version, battle entry fell from 288 to 226 frames. SD reads during the first 2,400 combat frames dropped from 588 to 295.",
+      "A stereo buffer keeps audio in order when the mixer falls behind. It can add up to about 33.5 ms of latency.",
+      "The final cache changes were tested in an emulator. Hardware retesting is still pending, especially on DSi SD."
+    ]
   }
 }
