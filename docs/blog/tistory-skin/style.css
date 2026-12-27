@@ -259,3 +259,33 @@
 .post-list h2 a:focus-visible{outline:none}
 .post-list h2 a:focus-visible::after{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:800px){#journal .post-list{grid-template-columns:1fr;gap:14px}}
+
+.page-nav {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px;
+  margin: 32px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line);
+  color: var(--text); font-size: .94rem; font-weight: 650; font-variant-numeric: tabular-nums;
+}
+.page-nav :is(a,[aria-disabled]) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-width: 44px; min-height: 44px; padding: 0 8px;
+  border: 1px solid transparent; border-radius: 12px; color: inherit; text-decoration: none;
+}
+.page-nav :is(.prev,.next) { padding: 0 15px; border-color: var(--line); background: var(--surface); }
+.page-nav .prev { margin-right: auto; }
+.page-nav .next { margin-left: auto; }
+.page-nav .prev::before,.page-nav .next::after {
+  content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg);
+}
+.page-nav .prev::before { transform: rotate(135deg); }
+.page-nav [aria-disabled] { color: var(--muted); background: none; opacity: .6; }
+.page-nav .gap { color: var(--muted); padding: 0 4px; }
+.page-nav a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.page-nav a[aria-current] { background: var(--accent); color: var(--bg); font-weight: 800; box-shadow: 0 3px 0 var(--text); }
+.page-nav a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.page-nav .page-position { display: none; }
+@media (max-width: 740px) {
+  .page-nav { gap: 4px; margin-top: 24px; padding-top: 16px; }
+  .page-nav :is(.prev,.next) { font-size: 0; width: 44px; padding: 0; gap: 0; }
+  .page-nav :is(.far,.gap) { display: none; }
+  .page-nav .page-position { display: block; width: 100%; text-align: center; margin-top: 10px; font-size: .84rem; color: var(--muted); }
+}

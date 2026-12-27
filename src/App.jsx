@@ -24,9 +24,12 @@ function routeFromHash() {
   const decode = (value) => { try { return decodeURIComponent(value) } catch { return '__invalid__' } }
   const projectMatch = hash.match(/^#\/project\/([^/]+)$/)
   if (projectMatch) return { type: 'project', id: decode(projectMatch[1]) }
-  const updateMatch = hash.match(/^#\/updates\/([^/]+)$/)
-  if (updateMatch) return { type: 'updates-project', id: decode(updateMatch[1]) }
-  if (hash === '#/updates') return { type: 'updates' }
+  const updateMatch = hash.match(/^#\/updates(?:\/([^/?]+))?(?:\?(.*))?$/)
+  if (updateMatch) {
+    const page = Number(new URLSearchParams(updateMatch[2]).get('page'))
+    const id = updateMatch[1] && decode(updateMatch[1])
+    return { type: id ? 'updates-project' : 'updates', id, page: Number.isSafeInteger(page) && page > 0 ? page : 1 }
+  }
   return { type: 'home', anchor: hash || '#top' }
 }
 
@@ -52,10 +55,17 @@ function PageContent({ route, pageKey, previousPage, children }) {
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       const changed = previousPage.current !== pageKey
+      const paging = route.page && previousPage.current?.startsWith(route.type + '/' + (route.id || '') + '/')
       previousPage.current = pageKey
       const main = document.getElementById('main-content')
       // A keyboard user may have already focused a control on the new page.
       if (changed && main?.contains(document.activeElement)) return
+      const list = paging && changed && main?.querySelector('.updates-layout')
+      if (list) {
+        list.focus({ preventScroll: true })
+        list.scrollIntoView({ behavior: 'instant' })
+        return
+      }
       const anchor = route.type === 'home' && ['#top', '#projects', '#about', '#faq', '#updates', '#reports'].includes(route.anchor) ? document.getElementById(route.anchor.slice(1)) : null
       if (anchor) anchor.scrollIntoView({ behavior: 'instant' })
       else window.scrollTo({ top: 0, behavior: 'instant' })
@@ -76,7 +86,7 @@ function App() {
   const site = getLocalizedSite(language)
   const faq = getLocalizedFaq(language)
   const [route, setRoute] = useState(routeFromHash)
-  const pageKey = route.type === 'home' ? 'home' : `${route.type}/${route.id || ''}`
+  const pageKey = route.type === 'home' ? 'home' : `${route.type}/${route.id || ''}/${route.page || 1}`
   const pageRef = useRef(null)
   const previousPage = useRef(pageKey)
   useReveal(pageRef, pageKey)
@@ -108,7 +118,7 @@ function App() {
 
   let content
   if (route.type === 'project') content = <ProjectPage projectId={route.id} latest={latestUpdates.find(entry => entry.projectId === route.id)} onBack={() => navigateHome('#projects')} onOpenUpdates={openUpdates} />
-  else if (route.type === 'updates' || route.type === 'updates-project') content = <UpdatesPage projects={projects} projectId={route.type === 'updates-project' ? route.id : null} onHome={navigateHome} onOpenProject={openProject} />
+  else if (route.type === 'updates' || route.type === 'updates-project') content = <UpdatesPage projects={projects} page={route.page} projectId={route.type === 'updates-project' ? route.id : null} onHome={navigateHome} onOpenProject={openProject} />
   else content = <main id="main-content">
     <Hero site={site} projects={projects} onNavigate={navigateHome} />
     <aside className="site-notice">{site.notice.text}</aside>

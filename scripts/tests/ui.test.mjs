@@ -251,22 +251,45 @@ test('detail has one copy of notes, real jump targets and one compact update', a
   }
 })
 
-test('updates index selects each project once; selected page preserves full history', async () => {
-  const html = await render('UpdatesPage',{projects})
-  for(const project of projects) {
-    assert.equal(occurrences(html, `href="#/updates/${project.id}"`),1)
-    const selected = await render('UpdatesPage',{projects,projectId:project.id})
+async function updatePages(projectId) {
+  const length = projectId ? changelogFor(projectId).entries.length : projects.length
+  return Promise.all(Array.from({ length: Math.ceil(length / 5) }, (_, i) =>
+    render('UpdatesPage', { projects, projectId, page: i + 1 })))
+}
+
+test('update pages cover each project and release exactly once and only mark the latest record', async () => {
+  const html = (await updatePages()).join('')
+  for (const project of projects) {
+    assert.equal(occurrences(html, 'href="#/updates/' + project.id + '"'), 1)
+    const pages = await updatePages(project.id)
+    const selected = pages.join('')
     const changelog = changelogFor(project.id)
-    assert.equal(occurrences(selected,'class="update-marker"'),changelog.entries.length)
-    for(const entry of changelog.entries) assert.ok(selected.includes(escape(entry.summary)))
-    assert.match(selected,/aria-current="page"/)
-    assert.doesNotMatch(selected,/selected-update-cover|<img/)
+    assert.equal(occurrences(selected, 'class="update-marker"'), changelog.entries.length)
+    assert.equal(occurrences(selected, '최신 기록'), 1)
+    for (const entry of changelog.entries) assert.ok(selected.includes(escape(entry.summary)))
+    assert.doesNotMatch(selected, /selected-update-cover|<img/)
+    for (const [i, page] of pages.entries()) {
+      assert.equal(occurrences(page, 'class="update-marker"'), Math.min(5, changelog.entries.length - 5 * i))
+      assert.equal(page.includes('rel="prev"'), i > 0)
+      assert.equal(page.includes('rel="next"'), i < pages.length - 1)
+      if (pages.length === 1) assert.doesNotMatch(page, /class="page-nav"/)
+      else assert.ok(page.includes('aria-current="page">' + (i + 1) + '</a>'))
+    }
+    assert.equal(await render('UpdatesPage', { projects, projectId: project.id, page: 999 }), pages.at(-1))
   }
-  assert.doesNotMatch(html,/update-project-tabs/)
+  assert.doesNotMatch(html, /update-project-tabs/)
+})
+
+test('long update indexes keep both ends and collapse only distant numbers', async () => {
+  const many = Array.from({ length: 51 }, (_, i) => ({ ...projects[0], id: 'fixture-' + i }))
+  const html = await render('UpdatesPage', { projects: many, page: 6 })
+  assert.equal(occurrences(html, 'class="gap"'), 2)
+  for (const page of [1, 5, 6, 7, 11]) assert.ok(html.includes('aria-label="' + page + '페이지"'))
+  assert.doesNotMatch(html, /aria-label="4페이지"/)
 })
 
 test('the release index is chronological and distinguishes a preview from a stable release or note', async () => {
-  const html = await render('UpdatesPage', { projects })
+  const html = (await updatePages()).join('')
   const dates = [...html.matchAll(/<time dateTime="([^"]+)"/gi)].map(match => match[1])
   assert.equal(dates.length, projects.length)
   assert.deepEqual(dates, [...dates].sort().reverse())
@@ -311,7 +334,7 @@ test('published development notes link from project timelines and updates index'
     else assert.ok(!compact.includes(url), 'old articles must not be attributed to a new release')
     assert.ok(full.includes(url))
   }
-  const index = await render('UpdatesPage', { projects })
+  const index = (await updatePages()).join('')
   assert.ok(index.includes('https://gimoxagros.tistory.com/10'))
 })
 
@@ -380,16 +403,17 @@ test('historical development notes are reachable from the matching release or th
   const notes = JSON.parse(readFileSync(new URL('../../src/data/relatedNotes.json', import.meta.url), 'utf8'))
   for (const language of ['ko', 'en']) {
     const value = { language, t: (ko, en) => language === 'ko' ? ko : en }
-    const page = projectId => renderToStaticMarkup(createElement(LanguageContext.Provider, { value },
-      createElement(UpdatesPage, { projects, projectId })))
+    const page = (projectId, number = 1) => renderToStaticMarkup(createElement(LanguageContext.Provider, { value },
+      createElement(UpdatesPage, { projects, projectId, page: number })))
     const index = page()
     for (const note of [...notes.general, ...notes.portal]) {
       assert.ok(index.includes(language === 'en' && note.devNoteEnUrl || note.devNoteUrl))
     }
     for (const project of projects) {
-      const html = page(project.id)
+      const entries = changelogFor(project.id).entries
+      const html = Array.from({ length: Math.ceil(entries.length / 5) }, (_, i) => page(project.id, i + 1)).join('')
       const articles = html.split('<article>').slice(1).map(s => s.split('</article>')[0])
-      for (const [i, entry] of changelogFor(project.id).entries.entries()) {
+      for (const [i, entry] of entries.entries()) {
         for (const note of notes[entry.id] || []) {
           const url = !note.devNoteEnUrl ? note.devNoteUrl
             : language === 'en' ? note.devNoteEnUrl : note.devNoteUrl + '?lang=ko'

@@ -492,24 +492,38 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
       if (!pager) return
       pager.replaceChildren()
       if (pages < 2) return
-      function add(n,label) {
+      pager.classList.add('page-nav')
+      const start = Math.max(1, Math.min(selected - 1, pages - 2))
+      const middle = Math.max(4, Math.min(selected, pages - 3))
+      function add(n, label, rel) {
+        if (n < 1 || n > pages) {
+          const disabled = node('span', label, rel)
+          disabled.setAttribute('aria-disabled', 'true')
+          pager.append(disabled)
+          return
+        }
         const url = new URL(current)
         url.searchParams.set('lang',lang)
         url.searchParams.set('page',n)
         url.hash = 'journal'
-        const a = link(label,url)
-        if (selected === n) {
-          a.className = 'selected'
-          a.setAttribute('aria-current','page')
-        }
+        const a = link(label, url, rel || (n >= start && n < start + 3 ? 'near' : 'far'))
+        if (rel) a.rel = rel
+        a.setAttribute('aria-label', rel ? label : (en ? 'Page ' + n : n + '페이지'))
+        if (selected === n) a.setAttribute('aria-current','page')
         pager.append(a)
       }
-      if (selected > 1) add(selected-1,en ? '← Previous' : '← 이전')
-      for (let n=1;n<=pages;n++) {
-        if (n===1 || n===pages || Math.abs(n-selected)<=2) add(n,String(n))
-        else if (Math.abs(n-selected)===3) pager.append(node('span','…'))
+      add(selected - 1, en ? 'Previous' : '이전', 'prev')
+      for (let n = 1; n <= pages; n++) {
+        const distance = Math.abs(n - middle)
+        if (pages > 7 && n > 1 && n < pages && distance > 2) continue
+        if (pages > 7 && n > 2 && n < pages - 1 && distance === 2) {
+          const gap = node('span', '…', 'gap')
+          gap.setAttribute('aria-hidden', 'true')
+          pager.append(gap)
+        } else add(n, String(n))
       }
-      if (selected < pages) add(selected+1,en ? 'Next →' : '다음 →')
+      add(selected + 1, en ? 'Next' : '다음', 'next')
+      pager.append(node('span', en ? 'Page ' + selected + ' of ' + pages : selected + ' / ' + pages + ' 페이지', 'page-position'))
     }
     async function fetchPage(n) {
       const url = new URL(source)

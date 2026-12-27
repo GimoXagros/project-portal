@@ -137,11 +137,28 @@ try {
     await page.locator('.all-updates-link').click()
     const index = page.locator('.update-index h2 a')
     await index.first().waitFor()
-    assert.equal(await index.count(), projects.length)
+    const pager = page.locator('.page-nav')
+    const destinationsByPage = []
+    for (let i = 0; i < Math.ceil(projects.length / 5); i++) {
+      if (i) {
+        await pager.locator('[rel=next]').press('Enter')
+        await pager.locator('[aria-current]').filter({ hasText: String(i + 1) }).waitFor()
+        await page.locator('.updates-layout:focus').waitFor()
+      }
+      destinationsByPage.push(...await index.evaluateAll(links => links.map(a => a.hash)))
+    }
+    assert.deepEqual(destinationsByPage.sort(), projects.map(p => '#/updates/' + p.id).sort())
     const target = await index.first().getAttribute('href')
     await index.first().click()
     await page.locator('#release-heading').waitFor()
     assert.equal(new URL(page.url()).hash, target)
+    if (projects.length > 5) {
+      await page.locator('.updates-hero .back-button').click()
+      await index.first().waitFor()
+      assert.equal(await index.first().getAttribute('href'), target)
+      await index.first().click()
+      await page.locator('#release-heading').waitFor()
+    }
     await footer.getByRole('button', { name: '맨 위로' }).click()
     await page.waitForFunction(() => window.scrollY < 2)
     assert.equal(await header.locator('.brand:focus').count(), 1)
@@ -172,11 +189,24 @@ try {
       for (const lang of ['ko', 'en']) {
         await page.locator('.language-select').selectOption(lang)
         const expected = entries.map(e => [e.version, ...(lang === 'ko' ? [e.title, e.summary] : [english[e.id].title, english[e.id].summary])])
-        await page.waitForFunction(rows => {
-          const articles = document.querySelectorAll('.selected-update-project .project-update-timeline > li > article')
-          return rows.length === articles.length && rows.every((row, i) =>
-            ['code', 'h3', 'p'].every((selector, j) => articles[i].querySelector(selector)?.textContent === row[j]))
-        }, expected, { timeout: 10000 }).catch(() => { throw new Error('Release history mismatch: ' + [project.id, lang, width].join(' ')) })
+        // Walk back in English to ensure language switching keeps the current page.
+        const pages = Math.ceil(entries.length / 5)
+        for (let step = 0; step < pages; step++) {
+          const number = lang === 'ko' ? step + 1 : pages - step
+          if (step) await pager.locator(lang === 'ko' ? '[rel=next]' : '[rel=prev]').click()
+          await page.waitForFunction(rows => {
+            const articles = document.querySelectorAll('.selected-update-project .project-update-timeline > li > article')
+            return rows.length === articles.length && rows.every((row, i) =>
+              ['code', 'h3', 'p'].every((selector, j) => articles[i].querySelector(selector)?.textContent === row[j]))
+          }, expected.slice((number - 1) * 5, number * 5), { timeout: 10000 }).catch(() => {
+            throw new Error('Release history mismatch: ' + [project.id, lang, width, number].join(' '))
+          })
+          assert.equal(await page.locator('.project-update-timeline .latest').count(), Number(number === 1))
+          if (pages > 1) {
+            assert.equal(await pager.locator('[aria-current]').innerText(), String(number))
+            assert.ok(await pager.evaluate(el => el.scrollWidth <= el.clientWidth))
+          } else assert.equal(await pager.count(), 0)
+        }
       }
       await page.locator('.updates-hero .button.ghost').click()
       const picker = page.locator(project.webPatcher ? '#patch-version' : '#download-version')
