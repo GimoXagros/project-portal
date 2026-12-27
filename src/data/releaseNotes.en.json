@@ -884,5 +884,14 @@
       "Reduced repeated character lookups and copies in the clothing shop materials list.",
       "The resulting 8 MiB ROM is identical to RC10."
     ]
+  },
+  "ai-work-skills-v2026-12-27-1": {
+    "title": "14 new skills for design and creative work",
+    "summary": "The 14 new skills help refine interfaces, illustrate how code works and produce short videos.",
+    "changes": [
+      "The installer manages 95 standalone skills. It bundles 62 and fetches 33 at pinned revisions.",
+      "Web design tools include Astryx, Hallmark, 21st-ui, Hairline Create and Adopt, and Unslop. Connect 21st.dev separately.",
+      "The release also adds Antialgorithm, Scrolltide, Visualize, four Shorts Studio skills and Sprite Stacking."
+    ]
   }
 }

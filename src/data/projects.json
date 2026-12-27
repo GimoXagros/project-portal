@@ -2203,29 +2203,29 @@
     "id": "ai-work-skills",
     "demo": false,
     "title": "AI Work Skills",
-    "subtitle": "독립 스킬 77개와 공식 플러그인을 고정 버전으로 관리하는 작업 도구 모음",
-    "description": "계획 수립, 웹 개발, 한국어 윤문, 미디어 처리와 게임 역공학에 사용하는 독립 스킬 77개를 관리합니다. 공식 플러그인 5개와 GSD 생성 스킬 72개는 별도 설치 체계로 관리하며, 실행 도구 설치와 백업·해시 검증을 지원합니다.",
+    "subtitle": "웹 디자인부터 게임 분석까지, Codex 독립 스킬 95개를 관리하는 설치 도구",
+    "description": "웹 개발, 한국어 윤문, 미디어 제작과 게임 분석에 필요한 스킬을 골라 설치할 수 있습니다. 공식 플러그인 5개와 GSD가 생성하는 스킬 73개는 따로 관리합니다.",
     "type": "tool",
     "platform": [
       "Codex",
       "Python 3.10+"
     ],
     "status": "released",
-    "version": "v2026.12.24.2",
+    "version": "v2026.12.27.1",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-23",
-    "lastUpdated": "2026-12-23",
+    "releaseDate": "2026-12-27",
+    "lastUpdated": "2026-12-27",
     "repository": "https://github.com/GimoXagros/ai-work-skills",
-    "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.24.2",
+    "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.27.1",
     "issuesUrl": "https://github.com/GimoXagros/ai-work-skills/issues",
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "ai-work-skills-v2026.12.24.2.zip",
-        "filename": "ai-work-skills-v2026.12.24.2.zip",
-        "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.24.2/ai-work-skills-v2026.12.24.2.zip",
-        "size": "3797305 bytes",
-        "sha256": "5c1a6a4b4d9ee7f3bc60f0c52485fb84db625a3933cf4a7bef648570d7de06b7"
+        "label": "ai-work-skills-v2026.12.27.1.zip",
+        "filename": "ai-work-skills-v2026.12.27.1.zip",
+        "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.27.1/ai-work-skills-v2026.12.27.1.zip",
+        "size": "3810080 bytes",
+        "sha256": "bf2cda2e8b0c415bb8b27b8f85988601f71b07c005515471c1a54d09879f8faf"
       }
     ],
     "sourceInstall": false,
@@ -2240,12 +2240,12 @@
     },
     "screenshots": [],
     "features": [
-      "Remotion 스킬 12개 4.0.549, Graphify 0.9.130, HyperFrames 0.10.42, Claude-Mem 17.4.1 적용",
-      "스킬 목록 예산 10000 설정, Chrome DevTools MCP 1.12.0 고정 설치와 새 CLI 페이지·스냅샷 검사 안내",
+      "Astryx와 Hallmark로 화면을 설계하고 Hairline으로 포인터에 반응하는 그림 만들기",
+      "Visualize로 코드 흐름 설명, Shorts Studio로 짧은 영상 제작, Sprite Stacking으로 입체 표현",
       "ECC 훅 의존성 자동 설치와 Bun·uv·uvx 경로 설정, 다른 PC 활성화 안내",
       "GSD Core·Agent Browser·Firecrawl·HyperFrames와 Claude-Mem 등 실행 도구 갱신, 원본 커밋·고정 버전 기록",
       "humanize-korean 추가: 한국어 윤문과 원문 보존 검사, MIT 원본 고지 유지",
-      "독립 스킬 77개 전체 관리: 저장소 번들 56개와 고정 upstream 21개",
+      "독립 스킬 95개 중 62개는 저장소에 들어 있고 33개는 설치할 때 지정한 버전으로 받습니다.",
       "free-llm-apis 추가: 무료 LLM API 공급자 선택·키 발급·OpenAI 호환 엔드포인트 설정 안내",
       "create-kr-patch 고정 원본 갱신 및 binary-re Codex 적응판 1.2.0 반영",
       "에뮬레이터 전문 분석·검증 스킬 13개 통합: 공통 8개, GameYob 2개, GBARunner3 1개, NitroSwan 2개",
@@ -2270,7 +2270,7 @@
     "compatibility": [
       "Claude-Mem 업데이트를 별도 환경에서 시험해 데이터베이스 무결성과 주요 테이블 4개의 레코드 수를 확인했습니다. 전체 훅 이벤트는 시험 범위에서 제외했습니다.",
       "Windows x64 실행 도구 설치기와 다운로드 SHA-256 검증을 지원합니다. 플러그인 등록은 인증·훅 신뢰·모델 준비 완료를 뜻하지 않습니다.",
-      "이번 포털 갱신은 기존 검증 결과를 게시한 작업이며 전체 설치·실행 검사를 다시 수행한 것은 아닙니다. 모든 훅 생명주기·다른 실물 PC·미공개 취약점까지 검증한 결과는 아닙니다."
+      "Windows에서 테스트 103개를 통과하고 임시 폴더에 95개 스킬을 설치한 뒤 오프라인 재설치까지 확인했습니다. 21st.dev 인증과 유료 서비스 이용은 설치에 포함되지 않습니다."
     ],
     "installGuide": [
       "공식 ZIP을 내려받는 경우 SHA-256을 확인하고 새 폴더에 푼 뒤 Python 설치 명령을 실행합니다.",
@@ -2314,6 +2314,23 @@
     ],
     "featured": false,
     "downloadVersions": [
+      {
+        "version": "v2026.12.27.1",
+        "releaseDate": "2026-12-27",
+        "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.27.1",
+        "summary": "웹 화면을 다듬고, 코드의 동작을 그림으로 설명하거나 짧은 영상을 만드는 스킬 14개를 추가했습니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "ai-work-skills-v2026.12.27.1.zip",
+            "filename": "ai-work-skills-v2026.12.27.1.zip",
+            "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.27.1/ai-work-skills-v2026.12.27.1.zip",
+            "size": "3810080 bytes",
+            "sha256": "bf2cda2e8b0c415bb8b27b8f85988601f71b07c005515471c1a54d09879f8faf"
+          }
+        ]
+      },
       {
         "version": "v2026.12.24.2",
         "releaseDate": "2026-12-23",
