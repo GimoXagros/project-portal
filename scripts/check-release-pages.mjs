@@ -71,6 +71,15 @@ try {
         return img.clientHeight <= img.parentElement.clientHeight && img.clientWidth <= img.parentElement.clientWidth
       }), 'Clipped project logo')
     }
+    const cards = page.locator('.project-card')
+    assert.equal(await cards.count(), projects.length)
+    for (const card of await cards.all()) {
+      const id = await card.getAttribute('data-project-id')
+      const project = projects.find(item => item.id === id)
+      assert.equal(await card.getByRole('link', { name: project.title, exact: true }).getAttribute('href'), '#/project/' + id)
+      assert.ok((await card.locator('.project-release-line').innerText()).includes(project.version))
+      assert.ok(await card.evaluate(el => el.scrollWidth <= el.clientWidth), id + ' card overflow')
+    }
     await page.getByRole('button', { name: '호환 계층', exact: true }).click()
     assert.equal(await page.locator('.project-card').count(), projects.filter(p => p.type === 'utility').length)
     await page.locator('#project-search').fill('no-such-project')

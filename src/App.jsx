@@ -109,7 +109,7 @@ function App() {
   else content = <main id="main-content">
     <Hero site={site} projects={projects} onNavigate={navigateHome} />
     <aside className="site-notice">{site.notice.text}</aside>
-    <ProjectGrid projects={projects} onOpen={openProject} />
+    <ProjectGrid projects={projects} />
     <iframe className="cartridge-drawer" loading="lazy" title={t('카트리지 서랍', 'Cartridge drawer')}
       src={`./drawer.html?lang=${language}`} />
     <Timeline updates={latestUpdates} projects={projects} />

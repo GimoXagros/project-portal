@@ -40,7 +40,6 @@
   .preview-controls a { font-size: .84rem; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 30px; }
   .section-heading > p { max-width: none; }
-  .project-grid { grid-template-columns: 1fr; }
   .project-cover { min-height: 100%; }
   .filter-bottom { align-items: flex-start; flex-direction: column; }
   .principle-grid { grid-template-columns: 1fr; }
@@ -62,7 +61,6 @@
   .topbar { padding: 0 16px; }
   .brand span { width: 34px; height: 34px; }
   .project-cover { min-height: 180px; }
-  .project-card-body { padding: 21px; }
   .filter-bottom label { width: 100%; align-items: flex-start; flex-direction: column; }
   .filter-bottom select { width: 100%; }
   .principle-grid article { min-height: 220px; padding: 24px; }
@@ -86,8 +84,6 @@
   .header-actions { gap: 3px; }.icon-button { width: 36px; height: 36px; }
   .mode-label { font-size: .76rem; }
   .section-heading h2 { font-size: 2.1rem; }
-  .project-card h3 { font-size: 1.2rem; }
-  .card-footer { align-items: flex-start; flex-direction: column; }
   .footer { grid-template-columns: 1fr; }.footer-actions { grid-column: 1; grid-row: 3; }.footer-meta { grid-column: 1; }
 }
 
@@ -97,9 +93,11 @@
   .update-project-tabs { grid-template-columns: 1fr 1fr; }
 }
 
+@media (max-width: 680px) {
+  .project-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 768px) {
-  .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .logo-card { height: 205px; min-height: 205px; }
   .detail-hero-grid { grid-template-columns: 1fr; }
   .detail-hero .logo-detail { min-height: 250px; max-height: 320px; }
   .detail-actions .button { flex: 1 1 190px; }
@@ -109,8 +107,6 @@
 }
 
 @media (max-width: 520px) {
-  .project-grid { grid-template-columns: 1fr; }
-  .logo-card { height: 220px; min-height: 220px; }
   .project-card-body { padding: 20px; }.logo-update { width: 82px; height: 82px; }
   .detail-section { padding: 21px; }
   .detail-actions { display: grid; }.detail-actions .button { width: 100%; }
@@ -123,9 +119,6 @@
 }
 
 @media (max-width: 360px) {
-  .project-card h3 { font-size: 1.32rem; }
-  .logo-card { height: 195px; min-height: 195px; }
-  .logo-card img { padding: 16px; }
   .update-project-tabs > a { flex-basis: 280px; }
 }
 

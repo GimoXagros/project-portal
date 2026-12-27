@@ -23,14 +23,14 @@ body,.site-shell,.topbar,.mobile-nav,.project-card,.detail-section,.filters,.faq
 .project-card{
   transition: transform var(--motion-fast) var(--ease-out),box-shadow var(--motion-fast),border-color var(--motion-fast),background-color var(--motion-fast),color var(--motion-fast);
 }
-.project-logo-stage img,.card-footer svg{ transition: transform var(--motion-fast) var(--ease-spring); }
+.project-logo-stage img,.project-open svg{ transition: transform var(--motion-fast) var(--ease-spring); }
 .project-card:focus-within{ transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--project-accent); }
 .project-card:focus-within .project-logo-stage img { transform: scale(1.03); }
-.project-card:focus-within .card-footer svg{ transform: translate(3px,-3px); }
+.project-card:focus-within .project-open svg{ transform: translate(3px,-3px); }
 @media (hover: hover) and (pointer: fine) {
   .project-card:hover{ transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--project-accent); }
   .project-card:hover .project-logo-stage img { transform: scale(1.03); }
-  .project-card:hover .card-footer svg{ transform: translate(3px,-3px); }
+  .project-card:hover .project-open svg{ transform: translate(3px,-3px); }
 }
 @media (hover: none) {
   .project-card:hover { transform: none; box-shadow: var(--shadow-soft); }
@@ -47,7 +47,8 @@ body,.site-shell,.topbar,.mobile-nav,.project-card,.detail-section,.filters,.faq
 .search-field:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
 .kicker,.section-index,.card-eyebrow,.reset-button,.all-updates-link { color: var(--accent-strong); }
 .chip { max-width: 100%; overflow-wrap: anywhere; }
-:root[data-theme='dark'] :is(.type-label,.featured-ribbon,.update-meta code) { background: var(--paper-soft); }
+:root[data-theme='dark'] :is(.type-label,.update-meta code) { background: var(--paper-soft); }
+:root[data-theme='dark'] .card-topline .type-label { background: none; }
 :root[data-theme='dark'] { --faint: #b6b3ab; }
 :root[data-theme='dark'] .status-beta { color: #e0b947; }
 :root[data-theme='dark'] .status-planned { color: #c3badc; }
@@ -74,7 +75,7 @@ body,.site-shell,.topbar,.mobile-nav,.project-card,.detail-section,.filters,.faq
   html { scroll-behavior: auto; }
   *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal-enter,.page-frame,.hero :is(.kicker,h1 > span,h1 > em,.hero-copy,.hero-actions,.hero-side,.hero-stats > div) { opacity: 1 !important; transform: none !important; }
-  .project-card:is(:hover,:focus-within,:active),.project-logo-stage img,.card-footer svg { transform: none !important; }
+  .project-card:is(:hover,:focus-within,:active),.project-logo-stage img,.project-open svg { transform: none !important; }
 }
 
 /* Body copy stays readable in both themes. */
