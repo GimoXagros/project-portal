@@ -49,7 +49,6 @@
   .principle-grid { grid-template-columns: 1fr; }
   .principle-grid article { min-height: 240px; }
   .legal-panel { grid-template-columns: 1fr; gap: 26px; }
-  .footer { grid-template-columns: 1fr auto; }.footer-meta { grid-column: 1 / -1; grid-row: 2; }.footer-actions { grid-column: 2; grid-row: 1; }
   .detail-hero { padding-top: 32px; }
   .detail-hero-grid { grid-template-columns: 1fr; padding: 40px 0; }
   .detail-cover { min-height: 210px; }
@@ -69,7 +68,6 @@
   .filter-bottom select { width: 100%; }
   .principle-grid article { min-height: 220px; padding: 24px; }
   .legal-panel { padding: 24px; }
-  .footer { padding: 36px 20px; }.footer-brand p { display: none; }
   .detail-hero { padding-left: 20px; padding-right: 20px; }.detail-hero h1 { font-size: clamp(2.5rem,10vw,3.5rem); }.detail-cover { min-height: 180px; }.detail-cover span { font-size: 4.5rem; }
   .detail-facts { grid-template-columns: 1fr; }.detail-facts div,.detail-facts div + div,.detail-facts div:nth-child(3) { min-height: 70px; padding: 14px 0; border-right: 0; border-top: 1px solid var(--line); }.detail-facts div:first-child { border-top: 0; }
   .detail-section { padding-bottom: 52px; margin-bottom: 52px; }.detail-section-title { align-items: flex-start; flex-direction: column; gap: 7px; }
@@ -89,7 +87,6 @@
   .topbar .archive-icon { flex-basis: 30px; width: 30px; height: 30px; }
   .mode-label { font-size: .76rem; }
   .section-heading h2 { font-size: 2.1rem; }
-  .footer { grid-template-columns: 1fr; }.footer-actions { grid-column: 1; grid-row: 3; }.footer-meta { grid-column: 1; }
 }
 
 @media (max-width: 1024px) {

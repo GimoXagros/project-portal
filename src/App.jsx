@@ -131,7 +131,7 @@ function App() {
         </Suspense>
       </PageBoundary>
     </div>
-    <Footer site={site} onNavigate={navigateHome} />
+    <Footer site={site} />
   </div>
 }
 

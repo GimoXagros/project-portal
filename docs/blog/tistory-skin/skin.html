@@ -92,10 +92,47 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
 </div>
     <section class="gx-section about-strip"><p class="eyebrow">ABOUT THIS ARCHIVE</p><h2>만드는 과정까지 함께 남깁니다.</h2><p>이 블로그는 GimoXagros의 개발 기록과 소담의 AI 콘텐츠 제작 과정을 정리합니다. 원본 제작자·번역자와 후속 작업을 구분하며, 프로젝트별 Credits와 라이선스는 포털 및 저장소에서 확인할 수 있습니다. 원본 게임 ROM·BIOS·펌웨어는 제공하지 않습니다.</p></section>
   </main>
-  <footer class="gx-footer"><div class="gx-shell"><div><strong>Sodam's Project Archive</strong><p>레트로 게임과 AI 제작, 만드는 과정의 기록.</p></div><nav aria-label="하단 메뉴"><a href="https://gimoxagros.github.io/project-portal/">프로젝트 포털 ↗</a><a href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noopener noreferrer">소담이 이모티콘으로 응원하기</a><a href="/category">전체 글</a><a href="/pages/개인정보처리방침">개인정보처리방침</a><a href="[##_rss_url_##]">RSS</a><a href="/manage">관리</a></nav></div></footer>
+  <footer class="gx-footer">
+    <div class="gx-shell">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <strong><img src="https://gimoxagros.github.io/project-portal/assets/branding/ICO_rev.1.png" width="44" height="44" alt="">Sodam's Project Archive</strong>
+          <p>레트로 게임과 AI 제작, 만드는 과정의 기록.</p>
+          <a href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">♡</span> 소담이 이모티콘으로 응원하기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <nav aria-label="하단 메뉴">
+          <div>
+            <h2><a href="https://gimoxagros.github.io/project-portal/">웹 포털 <span aria-hidden="true">↗</span></a></h2>
+            <a href="https://gimoxagros.github.io/project-portal/#projects">프로젝트 목록</a>
+            <a href="https://gimoxagros.github.io/project-portal/#/updates">업데이트 기록</a>
+            <a href="https://gimoxagros.github.io/project-portal/#reports">오류 제보</a>
+            <a href="https://gimoxagros.github.io/project-portal/#faq">자주 묻는 질문</a>
+          </div>
+          <div>
+            <h2><a href="/">블로그</a></h2>
+            <a href="/category/개발 기록">개발 기록</a>
+            <a href="/category/설치·사용 가이드">설치·사용 가이드</a>
+            <a href="/category/콘텐츠 제작 기록">콘텐츠 제작 기록</a>
+            <a href="/category">전체 글</a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <small>© GimoXagros</small>
+        <a href="/pages/개인정보처리방침">개인정보처리방침</a>
+        <a href="[##_rss_url_##]">RSS</a>
+        <a href="/manage">관리</a>
+        <button type="button">맨 위로 <span aria-hidden="true">↑</span></button>
+      </div>
+    </div>
+  </footer>
 </s_t3>
 <script>
 (function(){
+  document.querySelector('.footer-base button').addEventListener('click', function () {
+    document.querySelector('.gx-header .brand').focus({ preventScroll: true })
+    window.scrollTo({ top: 0 })
+  })
   var theme=document.getElementById('theme-toggle');
   function themeLabel(){theme.setAttribute('aria-label',document.documentElement.dataset.theme==='dark'?'밝은 테마로 변경':'어두운 테마로 변경')}
   themeLabel();theme.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('gx-blog-theme',next)}catch(e){}themeLabel()});
@@ -330,7 +367,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   if (!pair && query === active) { try { localStorage.setItem(key,active) } catch {} }
   select.value = active
   document.documentElement.lang = active
-  document.querySelectorAll('.gx-nav a').forEach(link => {
+  document.querySelectorAll('.gx-nav a, .gx-footer nav a').forEach(link => {
     if (link.origin !== location.origin && link.origin !== 'https://gimoxagros.github.io') return
     const url = new URL(link.href)
     url.searchParams.set('lang', active)
@@ -521,6 +558,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
     '소담의 AI 이미지 제작':'Sodam’s AI art','얼굴과 표정, 의상과 장면을 다듬은 과정을 예시와 프롬프트로.':'See the examples and prompts behind faces, expressions, outfits and scenes.','창가 사진을 다듬은 과정':'Refining a window portrait','루미 프롬프트 3종 보기':'Three Lumi prompts','2D 소담 가을 룩북 보기':'Sodam’s illustrated autumn lookbook',
     '블로그 글':'Journal posts','작업 기록':'Journal','최근 작업 기록':'Recent posts','개발 과정과 AI 이미지·룩북·가상 여행 제작 기록을 이어서 읽어 보세요.':'Read the latest posts in English.','전체 글 보기 →':'All posts →','글 읽기':'Read post','이어서 읽기':'Keep reading','관심 있는 주제에서 다음 기록을 찾아보세요.':'Find another post on a topic that interests you.','다음 읽을거리':'Related reading','자료실 이용 안내':'Archive guide','댓글':'Comments','태그 모아보기':'Browse tags','방명록':'Guestbook','← 이전':'← Previous','다음 →':'Next →','글 목록 페이지':'Post navigation',
     '만드는 과정까지 함께 남깁니다.':'Behind the projects','이 블로그는 GimoXagros의 개발 기록과 소담의 AI 콘텐츠 제작 과정을 정리합니다. 원본 제작자·번역자와 후속 작업을 구분하며, 프로젝트별 Credits와 라이선스는 포털 및 저장소에서 확인할 수 있습니다. 원본 게임 ROM·BIOS·펌웨어는 제공하지 않습니다.':'This journal documents development by GimoXagros and creative work by Sodam. See the portal and repositories for original authors, translators, subsequent contributions and licenses. Original game ROMs, BIOS files and firmware are not distributed here.',
+    '프로젝트 목록':'Projects','업데이트 기록':'Release history','오류 제보':'Report an issue','자주 묻는 질문':'FAQ','블로그':'Blog','맨 위로':'Back to top',
     '하단 메뉴':'Footer navigation','레트로 게임과 AI 제작, 만드는 과정의 기록.':'A journal of retro game development and AI art.','프로젝트 포털 ↗':'Project portal ↗','소담이 이모티콘으로 응원하기':'Support Sodam with stickers','개인정보처리방침':'Privacy policy','관리':'Manage','이 글에서 찾기':'On this page','본문 목차':'Table of contents','아직 이 목록에 공개된 글이 없습니다.':'There are no published posts here yet.','보호된 글입니다.':'This post is password protected.','글 비밀번호':'Post password','확인':'Submit'
   }
   const root = document.body
