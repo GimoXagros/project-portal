@@ -15,7 +15,8 @@
         "mGBA와 VBA Next에서 첫 전투와 필드 복귀, 첫 저장과 재실행 후 불러오기를 확인했습니다. 목록 동작과 상점의 소지금 한도는 검수용 세이브로 확인했으며 실기와 전편 연속 플레이는 검증하지 않았습니다."
       ],
       "releaseUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.4",
-      "status": "release"
+      "status": "release",
+      "devNoteUrl": "https://gimoxagros.tistory.com/92"
     },
     {
       "id": "gba-narikiri3-kor-v1-3c",
