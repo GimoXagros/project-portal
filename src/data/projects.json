@@ -3,7 +3,7 @@
     "id": "gameyob",
     "demo": false,
     "title": "GameYob Custom",
-    "titleOriginal": "GameYob Custom v0.5.16",
+    "titleOriginal": "GameYob Custom v0.5.17",
     "subtitle": "Nintendo DS·DSi용 Game Boy 계열 에뮬레이터 커스텀 빌드",
     "description": "Game Boy, Game Boy Color와 Super Game Boy 계열을 Nintendo DS·DSi에서 실행하는 에뮬레이터입니다.",
     "type": "emulator",
@@ -13,12 +13,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "released",
-    "version": "v0.5.16",
+    "version": "v0.5.17",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-23",
-    "lastUpdated": "2026-12-23",
+    "releaseDate": "2026-12-27",
+    "lastUpdated": "2026-12-27",
     "repository": "https://github.com/GimoXagros/GameYob",
-    "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.16",
+    "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.17",
     "issuesUrl": "https://github.com/GimoXagros/GameYob/issues",
     "upstream": {
       "name": "Stewmath/GameYob",
@@ -103,21 +103,45 @@
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "gameyob-custom-v0.5.16.zip",
-        "filename": "gameyob-custom-v0.5.16.zip",
-        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.16/gameyob-custom-v0.5.16.zip",
-        "size": "852093 bytes",
-        "sha256": "6056b5a6b515a453e11452018541df1c142d8154ae441705f3776cf9d66a481a"
+        "label": "gameyob-custom-v0.5.17.zip",
+        "filename": "gameyob-custom-v0.5.17.zip",
+        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.17/gameyob-custom-v0.5.17.zip",
+        "size": "854066 bytes",
+        "sha256": "1d3f59012434c37fcd7bc8a619aa614be01f7a5aea1569cf05b3421a4eb5080b"
       },
       {
-        "label": "gameyob-v0.5.16.zip",
-        "filename": "gameyob-v0.5.16.zip",
-        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.16/gameyob-v0.5.16.zip",
-        "size": "876360 bytes",
-        "sha256": "7eb06aad40f0a4ae6ffc17dc5e7e1bf3332791042ae3cf007f0a4ae0f94f61e1"
+        "label": "gameyob-v0.5.17.zip",
+        "filename": "gameyob-v0.5.17.zip",
+        "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.17/gameyob-v0.5.17.zip",
+        "size": "878159 bytes",
+        "sha256": "b1ca6311fe649853015a06443a41c76b30d33dee0f9356cc9a80844cd5fd31e1"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "v0.5.17",
+        "releaseDate": "2026-12-27",
+        "releaseUrl": "https://github.com/GimoXagros/GameYob/releases/tag/v0.5.17",
+        "summary": "통신 메뉴에서 2P의 저장 데이터를 .sa2에 기록하고 1P 게임을 이어갈 수 있습니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "gameyob-custom-v0.5.17.zip",
+            "filename": "gameyob-custom-v0.5.17.zip",
+            "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.17/gameyob-custom-v0.5.17.zip",
+            "size": "854066 bytes",
+            "sha256": "1d3f59012434c37fcd7bc8a619aa614be01f7a5aea1569cf05b3421a4eb5080b"
+          },
+          {
+            "label": "gameyob-v0.5.17.zip",
+            "filename": "gameyob-v0.5.17.zip",
+            "url": "https://github.com/GimoXagros/GameYob/releases/download/v0.5.17/gameyob-v0.5.17.zip",
+            "size": "878159 bytes",
+            "sha256": "b1ca6311fe649853015a06443a41c76b30d33dee0f9356cc9a80844cd5fd31e1"
+          }
+        ]
+      },
       {
         "version": "v0.5.16",
         "releaseDate": "2026-12-23",

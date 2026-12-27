@@ -902,5 +902,14 @@
       "A stereo buffer keeps audio in order when the mixer falls behind. It can add up to about 33.5 ms of latency.",
       "The final cache changes were tested in an emulator. Hardware retesting is still pending, especially on DSi SD."
     ]
+  },
+  "gameyob-v0-5-17": {
+    "title": "Ending a local link after saving both games",
+    "summary": "End Local Link saves P2’s battery data to .sa2 and returns to P1 without resetting the game.",
+    "changes": [
+      "Finish the trade or battle and save in both games. Choose Linking → End Local Link, even when P2 has focus. If writing fails, leave the SD card inserted and retry from the same menu.",
+      "NiFi retries keep the original input. Fixes cover RTC and SRAM handling in older save states and missing GBC sprites when background priority is disabled.",
+      "End Local Link was tested on PC. The new action and compatibility with older device-created save states still need hardware testing."
+    ]
   }
 }
