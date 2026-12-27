@@ -3,6 +3,21 @@
   "displayName": "NitroSwan Custom",
   "entries": [
     {
+      "id": "nitroswan-v0-7-7-custom-r15",
+      "version": "v0.7.7-custom.r15",
+      "date": "2026-12-27",
+      "title": "게임 전환 시 저장 보호와 화면 표시 개선",
+      "summary": "새 게임을 읽다가 오류가 나면 일부만 불러온 게임을 실행하거나 자동 저장하지 않도록 했습니다.",
+      "changes": [
+        "게임을 바꾸기 전에 화면 전송과 소리 출력을 멈춥니다. 불러오기에 실패하면 목록에서 게임을 다시 선택하세요.",
+        "Final Lap Special에서 배경과 스프라이트가 바뀌는 시점을 맞추고, 한글·일본어 메뉴와 파일명이 빈칸으로 보이던 문제를 고쳤습니다.",
+        "3DS에서 DSpico를 DSi 모드로 쓰면 DSi용, DS 모드로 쓰면 DS용 raster-sync 파일을 선택하세요.",
+        "게임 전환은 ARM 검사와 melonDS의 DS 모드에서 확인했습니다. 장시간 플레이 후 멈추는 현상은 DSpico 실기에서 다시 확인해야 합니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r15",
+      "status": "release"
+    },
+    {
       "id": "nitroswan-v0-7-7-custom-r15-rc1",
       "version": "v0.7.7-custom.r15-rc1",
       "date": "2026-12-26",

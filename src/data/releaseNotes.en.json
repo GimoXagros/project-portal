@@ -911,5 +911,15 @@
       "NiFi retries keep the original input. Fixes cover RTC and SRAM handling in older save states and missing GBC sprites when background priority is disabled.",
       "End Local Link was tested on PC. The new action and compatibility with older device-created save states still need hardware testing."
     ]
+  },
+  "nitroswan-v0-7-7-custom-r15": {
+    "title": "Protecting saves when switching games and improving graphics",
+    "summary": "If loading a new ROM fails partway through, NitroSwan blocks playback and automatic saves for the incomplete game.",
+    "changes": [
+      "Video transfers and audio stop before a new game loads. If loading fails, select the game again from the list.",
+      "Backgrounds and sprites now update together in Final Lap Special. Korean and Japanese menu text and filenames display correctly again.",
+      "For DSpico on 3DS, choose the DSi raster-sync build in DSi mode or the DS build in DS mode.",
+      "ARM checks and melonDS in DS mode covered game switching. The freeze after extended play still needs a retest on DSpico hardware."
+    ]
   }
 }

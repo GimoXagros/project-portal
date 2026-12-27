@@ -465,5 +465,6 @@
   "독립 스킬 95개 중 62개는 저장소에 들어 있고 33개는 설치할 때 지정한 버전으로 받습니다.": "The installer manages 95 standalone skills. It bundles 62 and fetches 33 at pinned revisions.",
   "Windows에서 테스트 103개를 통과하고 임시 폴더에 95개 스킬을 설치한 뒤 오프라인 재설치까지 확인했습니다. 21st.dev 인증과 유료 서비스 이용은 설치에 포함되지 않습니다.": "On Windows, 103 tests passed and all 95 skills were installed in a temporary folder and checked again offline. The installer does not sign in to 21st.dev or invoke paid services.",
   "Pokémon Unbound v2.1.1.1의 High 설정에서 첫 에이스 전투에 더 빨리 진입하도록 ROM 캐시를 개선했습니다.": "The updated ROM cache shortens the wait for the first Ace battle in Pokémon Unbound v2.1.1.1 on High.",
-  "통신 메뉴에서 2P의 저장 데이터를 .sa2에 기록하고 1P 게임을 이어갈 수 있습니다.": "End Local Link saves P2’s battery data to .sa2 and returns to P1 without resetting the game."
+  "통신 메뉴에서 2P의 저장 데이터를 .sa2에 기록하고 1P 게임을 이어갈 수 있습니다.": "End Local Link saves P2’s battery data to .sa2 and returns to P1 without resetting the game.",
+  "새 게임을 읽다가 오류가 나면 일부만 불러온 게임을 실행하거나 자동 저장하지 않도록 했습니다.": "If loading a new ROM fails partway through, NitroSwan blocks playback and automatic saves for the incomplete game."
 }

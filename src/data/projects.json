@@ -774,7 +774,7 @@
     "id": "nitroswan",
     "demo": false,
     "title": "NitroSwan Custom",
-    "titleOriginal": "NitroSwan Custom v0.7.7-custom.r14",
+    "titleOriginal": "NitroSwan Custom v0.7.7-custom.r15",
     "subtitle": "Nintendo DS·DSi 및 호환 런처용 WonderSwan 계열 에뮬레이터",
     "description": "Bandai WonderSwan, WonderSwan Color, SwanCrystal과 PocketChallenge V2에 대응하는 에뮬레이터입니다.",
     "type": "emulator",
@@ -784,12 +784,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "released",
-    "version": "v0.7.7-custom.r14",
+    "version": "v0.7.7-custom.r15",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-19",
-    "lastUpdated": "2026-12-26",
+    "releaseDate": "2026-12-27",
+    "lastUpdated": "2026-12-27",
     "repository": "https://github.com/GimoXagros/NitroSwan",
-    "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r14",
+    "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r15",
     "issuesUrl": "https://github.com/GimoXagros/NitroSwan/issues",
     "upstream": {
       "name": "FluBBaOfWard/NitroSwan",
@@ -870,27 +870,58 @@
     "downloads": [
       {
         "label": "Nintendo DS",
-        "filename": "NitroSwan-DS-0.7.7-custom.r14.nds",
-        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r14/NitroSwan-DS-0.7.7-custom.r14.nds",
-        "size": "571392 bytes",
-        "sha256": "991730d674cfaef9de5468349b793dbfe0075f6a742520a91ec9cd6449d25382"
+        "filename": "NitroSwan-DS-0.7.7-custom.r15-raster-sync.nds",
+        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r15/NitroSwan-DS-0.7.7-custom.r15-raster-sync.nds",
+        "size": "574464 bytes",
+        "sha256": "c5906febfa5280ce1389663598bf9190206b2f744051f90fc1b6fce57e5066d0"
       },
       {
         "label": "Nintendo DSi",
-        "filename": "NitroSwan-DSi-0.7.7-custom.r14.nds",
-        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r14/NitroSwan-DSi-0.7.7-custom.r14.nds",
-        "size": "572416 bytes",
-        "sha256": "7304a66ebc75c585c62af94d29d1847f54792c311079c3359a2ea0c5683113fe"
+        "filename": "NitroSwan-DSi-0.7.7-custom.r15-raster-sync.nds",
+        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r15/NitroSwan-DSi-0.7.7-custom.r15-raster-sync.nds",
+        "size": "575488 bytes",
+        "sha256": "6f5d0f4435a9bb248fe817285758796bb543c689d3d2e42f103d0180b4afb295"
       },
       {
-        "label": "NitroSwan-v0.7.7-custom.r14.zip",
-        "filename": "NitroSwan-v0.7.7-custom.r14.zip",
-        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r14/NitroSwan-v0.7.7-custom.r14.zip",
-        "size": "681810 bytes",
-        "sha256": "1a658b32ec670a367d6da652166da5a4993a2a9eed057c39a12ec2686c9ef52a"
+        "label": "NitroSwan-v0.7.7-custom.r15.zip",
+        "filename": "NitroSwan-v0.7.7-custom.r15.zip",
+        "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r15/NitroSwan-v0.7.7-custom.r15.zip",
+        "size": "654563 bytes",
+        "sha256": "a39b27c67a84ad130f4f8e0e852bbaa5cddbec02d1c7af2a12a5e2cbdc95d514"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "v0.7.7-custom.r15",
+        "releaseDate": "2026-12-27",
+        "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r15",
+        "summary": "새 게임을 읽다가 오류가 나면 일부만 불러온 게임을 실행하거나 자동 저장하지 않도록 했습니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "Nintendo DS",
+            "filename": "NitroSwan-DS-0.7.7-custom.r15-raster-sync.nds",
+            "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r15/NitroSwan-DS-0.7.7-custom.r15-raster-sync.nds",
+            "size": "574464 bytes",
+            "sha256": "c5906febfa5280ce1389663598bf9190206b2f744051f90fc1b6fce57e5066d0"
+          },
+          {
+            "label": "Nintendo DSi",
+            "filename": "NitroSwan-DSi-0.7.7-custom.r15-raster-sync.nds",
+            "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r15/NitroSwan-DSi-0.7.7-custom.r15-raster-sync.nds",
+            "size": "575488 bytes",
+            "sha256": "6f5d0f4435a9bb248fe817285758796bb543c689d3d2e42f103d0180b4afb295"
+          },
+          {
+            "label": "NitroSwan-v0.7.7-custom.r15.zip",
+            "filename": "NitroSwan-v0.7.7-custom.r15.zip",
+            "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r15/NitroSwan-v0.7.7-custom.r15.zip",
+            "size": "654563 bytes",
+            "sha256": "a39b27c67a84ad130f4f8e0e852bbaa5cddbec02d1c7af2a12a5e2cbdc95d514"
+          }
+        ]
+      },
       {
         "version": "v0.7.7-custom.r15-rc1",
         "releaseDate": "2026-12-26",
