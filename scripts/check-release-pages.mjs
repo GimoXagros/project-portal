@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
+import { getStatusLabel } from '../src/utils/projectMeta.js'
 import { sortUpdates } from '../src/utils/dates.js'
 
 const read = name => JSON.parse(readFileSync(new URL('../src/data/' + name + '.json', import.meta.url)))
@@ -77,10 +78,18 @@ try {
       seen.add(href)
       const image = await previewLink.locator('img').evaluate(async img => { await img.decode(); return img.currentSrc })
       assert.ok(project.screenshots.some(item => image === new URL(item.src, base).href), image)
-      assert.equal(await page.locator('.preview-controls a').getAttribute('href'), href)
+      assert.equal(await page.locator('.preview-caption a').getAttribute('href'), href)
       await page.getByRole('button', { name: '다음 게임' }).click()
     }
     assert.equal(await previewLink.getAttribute('href'), first)
+    const thumbs = page.locator('.preview-thumb')
+    assert.equal(await thumbs.count(), seen.size)
+    for (const [i, href] of [...seen].entries()) {
+      await thumbs.nth(i).click()
+      assert.equal(await thumbs.nth(i).getAttribute('aria-pressed'), 'true')
+      assert.equal(await previewLink.getAttribute('href'), href)
+    }
+    assert.equal(await page.locator('.hero-stats a').getAttribute('href'), '#/updates')
     await page.locator('.hero-actions .primary').click()
     const logos = page.locator('.logo-card img')
     assert.equal(await logos.count(), projects.filter(p => p.branding?.logo).length)
@@ -97,6 +106,7 @@ try {
       const id = await card.getAttribute('data-project-id')
       const project = projects.find(item => item.id === id)
       assert.equal(await card.getByRole('link', { name: project.title, exact: true }).getAttribute('href'), '#/project/' + id)
+      assert.equal(await card.locator('.status-badge').innerText(), getStatusLabel(project.status, ko => ko))
       assert.ok((await card.locator('.project-release-line').innerText()).includes(project.version))
       assert.ok(await card.evaluate(el => el.scrollWidth <= el.clientWidth), id + ' card overflow')
     }
@@ -158,6 +168,7 @@ try {
       const versions = project.webPatcher?.versions || project.downloadVersions
       await picker.waitFor({ state: 'visible' })
       assert.equal(await picker.inputValue(), project.version, project.id)
+      assert.equal(await page.locator('.detail-facts dd').first().innerText(), getStatusLabel(project.status, (_, en) => en))
       const gallery = page.locator('#project-media')
       const shots = project.screenshots || []
       assert.equal(await gallery.count(), Number(!!(shots.length || project.video)))

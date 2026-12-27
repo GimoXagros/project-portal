@@ -16,11 +16,11 @@
   <script src="https://t1.daumcdn.net/tistory_admin/lib/jquery/jquery-1.12.4.min.js"></script>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('gx-blog-theme')||'dark'}catch(e){}</script>
 <style id="gx-cartridge-style">
-#tt-body-index .gx-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);align-items:center;gap:32px}
-#gx-cartridges{display:block;width:100%;height:440px;border:0;color-scheme:dark}
+#tt-body-index .gx-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,min(44%,500px));align-items:center;gap:5%}
+#gx-cartridges{display:block;width:100%;height:446px;border:1px solid var(--line);border-radius:22px;box-shadow:0 6px var(--line);color-scheme:dark}
 html[data-theme="light"] #gx-cartridges{color-scheme:light}
-@media(max-width:920px){#tt-body-index .gx-hero{grid-template-columns:1fr;gap:18px}#gx-cartridges{height:310px}}
-@media(max-width:660px){#gx-cartridges{height:440px;max-width:470px;margin:auto}}
+@media(max-width:920px){#tt-body-index .gx-hero{grid-template-columns:minmax(0,1fr);gap:32px}#gx-cartridges{height:310px}}
+@media(max-width:700px){#gx-cartridges{height:460px;max-width:470px;margin:auto}}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
   #gx-cartridges{animation:gx-shelf-in linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
   @keyframes gx-shelf-in{from{transform:translateY(18px)}to{transform:translateY(0)}}
@@ -62,11 +62,17 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   <main id="content" class="gx-shell">
     <div class="home-only">
       <section class="gx-hero" aria-labelledby="hero-title">
-<div><p class="hero-context">소담의 작업 자료실</p>
-<h1 id="hero-title">레트로 게임과<br><em>AI 제작 기록</em></h1>
-<p class="hero-copy">한국어 패치와 개발 도구, 소담의 AI 이미지 제작 과정을 모았습니다. 사용 방법부터 수정 과정과 확인한 한계까지, 필요한 주제에서 읽어 보세요.</p>
-<div class="actions"><a class="gx-button primary" href="#reading-paths">주제별로 읽기</a><a class="gx-button" href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noopener noreferrer">♡ 소담이 이모티콘으로 응원하기</a><a class="text-link" href="/category">전체 글 보기</a></div></div></section>
-<section id="reading-paths" class="reading-paths" aria-labelledby="paths-title">
+        <div>
+          <p class="hero-context">Project journal</p>
+          <h1 id="hero-title">레트로 게임과<br><em>AI 제작 기록</em></h1>
+          <p class="hero-copy">게임을 한글화하고 에뮬레이터 오류를 고친 과정을 기록합니다. 소담의 AI 이미지 제작 이야기도 함께 읽어 보세요.</p>
+          <div class="actions">
+            <a class="gx-button primary" href="/category/개발 기록">개발 기록 읽기 <span aria-hidden="true">→</span></a>
+            <a class="gx-button" href="#reading-paths">주제별로 읽기 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
+      <section id="reading-paths" class="reading-paths" aria-labelledby="paths-title">
 <h2 id="paths-title">무엇을 해보고 싶으세요?</h2><div class="path-list">
 <article class="reading-path"><h3>한국어 패치와 개발</h3><p>패치를 적용하는 방법부터 글자·저장·화면 문제를 추적한 과정까지.</p><a href="/3">웹 패처 사용법 읽기</a><a href="/41">나리키리 던전2 v1.1a 수정 기록</a><a href="/12">검증 결과를 읽는 기준</a></article>
 <article class="reading-path"><h3>AI 도구와 작업 방식</h3><p>설치는 끝났는데 실행이 막힌다면, 경로와 의존성부터 확인해 보세요.</p><a href="/42">설치 후 실행 문제 살펴보기</a><a href="/30">작업에 맞게 스킬 나누기</a><a href="/35">윤문 도구의 보존 검사와 한계</a></article>
@@ -367,7 +373,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   if (!pair && query === active) { try { localStorage.setItem(key,active) } catch {} }
   select.value = active
   document.documentElement.lang = active
-  document.querySelectorAll('.gx-nav a, .gx-footer nav a').forEach(link => {
+  document.querySelectorAll('.gx-nav a, .gx-footer nav a, .gx-hero a[href^="/category"]').forEach(link => {
     if (link.origin !== location.origin && link.origin !== 'https://gimoxagros.github.io') return
     const url = new URL(link.href)
     url.searchParams.set('lang', active)
@@ -379,7 +385,10 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
     shelf.title = active === 'en' ? 'Cartridge drawer' : '카트리지 서랍'
     shelf.src = 'https://gimoxagros.github.io/project-portal/drawer.html?lang=' + active
     shelf.setAttribute('sandbox','allow-scripts allow-top-navigation-by-user-activation')
-    document.querySelector('.gx-hero')?.append(shelf)
+    const hero = document.querySelector('.gx-hero')
+    hero?.append(shelf)
+    const search = document.querySelector('.archive-find')
+    if (search) hero?.after(search)
   }
   // Tistory paginates before the skin runs. Group the same listing by language
   // before slicing it, including when several pages in a row are translations.
@@ -551,8 +560,8 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
     '홈':'Home','더 보기':'More','메뉴':'Menu','웹 포털':'Project portal','제보':'Feedback','기록':'Journal','개발기록':'Development notes','콘텐츠 제작기록':'Creative journal','가이드':'Guides',
     '소담의 작업 자료실':"Sodam’s archive",'블로그에서 사용 방법을 읽고, 포털에서 버전을 선택해 다운로드하거나 웹 패치를 적용하세요.':'Read the guides here, then visit the portal to choose a version, download a release or apply a patch.',
     '본문 바로가기':'Skip to content','주요 메뉴':'Main navigation','개발 기록':'Development notes','콘텐츠 제작 기록':'Creative journal','이용 안내':'Guides','프로젝트 안내':'Project guides','설치·사용 가이드':'Setup and usage','글 찾기':'Find articles','처음 오셨나요? 주제별 읽기':'Start here: browse by topic','전체 글':'All posts','블로그 글 검색':'Search the blog','예: 저장 검증, 프롬프트':'Search topics or titles','검색':'Search',
-    '소담의 작업 노트':"Sodam’s notebook",'레트로 게임과':'Retro games and','AI 제작 기록':'AI creations','한국어 패치와 개발 도구, 소담의 AI 이미지 제작 과정을 모았습니다. 사용 방법부터 수정 과정과 확인한 한계까지, 필요한 주제에서 읽어 보세요.':'Explore Korean game patches, emulator development and AI tools. See what changed, how I tested it and which questions remain open.',
-    '주제별로 읽기':'Browse by topic','♡ 소담이 이모티콘으로 응원하기':'♡ Support Sodam with stickers','전체 글 보기':'Browse all posts','무엇을 해보고 싶으세요?':'What would you like to explore?',
+    '소담의 작업 노트':"Sodam’s notebook",'레트로 게임과':'Retro games and','AI 제작 기록':'AI creations','게임을 한글화하고 에뮬레이터 오류를 고친 과정을 기록합니다. 소담의 AI 이미지 제작 이야기도 함께 읽어 보세요.':'Read how we track down bugs in Korean game patches and emulators, and how Sodam creates images with AI.',
+    '주제별로 읽기':'Browse by topic','개발 기록 읽기':'Read dev notes','전체 글 보기':'Browse all posts','무엇을 해보고 싶으세요?':'What would you like to explore?',
     '한국어 패치와 개발':'Game patches and development','패치를 적용하는 방법부터 글자·저장·화면 문제를 추적한 과정까지.':'Learn how to apply a patch and trace text, save and display issues.','웹 패처 사용법 읽기':'Using the web patcher','나리키리 던전2 v1.1a 수정 기록':'Narikiri Dungeon 2 v1.1a patch notes','검증 결과를 읽는 기준':'How to read test results',
     'AI 도구와 작업 방식':'AI tools and workflows','설치는 끝났는데 실행이 막힌다면, 경로와 의존성부터 확인해 보세요.':'Troubleshoot paths and dependencies when an installed tool fails to run.','설치 후 실행 문제 살펴보기':'Troubleshooting after installation','작업에 맞게 스킬 나누기':'Choosing skills for each task','윤문 도구의 보존 검사와 한계':'What editing checks can verify',
     '소담의 AI 이미지 제작':'Sodam’s AI art','얼굴과 표정, 의상과 장면을 다듬은 과정을 예시와 프롬프트로.':'See the examples and prompts behind faces, expressions, outfits and scenes.','창가 사진을 다듬은 과정':'Refining a window portrait','루미 프롬프트 3종 보기':'Three Lumi prompts','2D 소담 가을 룩북 보기':'Sodam’s illustrated autumn lookbook',

@@ -44,7 +44,7 @@ test('Hero date does not depend on project order or timezone', async () => {
   const site = { description: 'test' }
   const projects = [{ lastUpdated: '2026-08-29' }, { lastUpdated: '2026-09-01' }, { lastUpdated: 'invalid' }]
   const html = await render('Hero', { site, projects })
-  assert.match(html, /최근 업데이트<\/dt><dd>2026-09-01/)
+  assert.match(html, /최근 업데이트<\/dt><dd><a href="#\/updates">2026-09-01/)
   assert.equal(html, await render('Hero', { site, projects: [...projects].reverse() }))
   assert.match(await render('Hero', { site, projects: [] }), /최근 업데이트<\/dt><dd>—/)
 })
@@ -72,7 +72,7 @@ test('reduced motion and progressive visibility rules remain explicit', () => {
 test('current projects derive the Hero date from the latest release regardless of array order', async () => {
   const projects = JSON.parse(readFileSync(new URL('../../src/data/projects.json', import.meta.url), 'utf8'))
   const html = await render('Hero', { site: { description: 'test' }, projects })
-  assert.ok(html.includes("최근 업데이트</dt><dd>" + projects.map(project => project.lastUpdated).sort().at(-1)))
+  assert.ok(html.includes('최근 업데이트</dt><dd><a href="#/updates">' + projects.map(project => project.lastUpdated).sort().at(-1)))
   assert.equal(html, await render('Hero', { site: { description: 'test' }, projects: [...projects].reverse() }))
   assert.ok(html.includes('<dt>공개 프로젝트</dt><dd>' + projects.length + '</dd>'))
   assert.equal(projects.length, 7)

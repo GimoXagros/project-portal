@@ -31,6 +31,9 @@
   .brand strong { font-size: .84rem; line-height: 1.2; max-width: 112px; text-wrap: balance; }
   .hero { grid-template-columns: minmax(0,1fr); padding: 34px 6vw 0; gap: 24px; }
   .hero h1 { font-size: clamp(2.2rem,10vw,3.6rem); margin: 12px 0; }
+  .hero-copy-block { justify-self: center; text-align: center; }
+  .hero .kicker,.hero-actions { justify-content: center; }
+  .hero-copy-block .hero-copy { margin-inline: auto; text-wrap: balance; }
   .hero-copy { font-size: .95rem; }
   .hero-actions { margin-top: 16px; gap: 10px; }
   .hero-actions .button { min-height: 44px; padding: 0 12px; font-size: .9rem; gap: 6px; }
@@ -41,7 +44,7 @@
   .hero-stats dt { font-size: .76rem; }
   .hero-stats dd { font-size: .96rem; }
   .site-notice { padding: 10px 6vw; font-size: .8rem; }
-  .preview-controls a { font-size: .84rem; }
+  .preview-caption a { font-size: .84rem; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 30px; }
   .section-heading > p { max-width: none; }
   .project-cover { min-height: 100%; }
