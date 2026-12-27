@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { publicReleases } from '../verify-releases.mjs'
+import { projectReleases, publicReleases } from '../verify-releases.mjs'
 import { differences } from '../scan-releases.mjs'
 
 const asset = { name: 'build.zip', size: 9, browser_download_url: 'https://example.org/build.zip', digest: 'sha256:' + 'a'.repeat(64) }
@@ -46,4 +46,24 @@ test('paging ignores drafts and rejects partial scans, repeated tags and malform
     if (url.endsWith('&page=2')) throw new Error('rate limit')
     return page
   }), /rate limit/)
+})
+
+test('repository status uses all public releases independently of version selection', async () => {
+  const repo = { repository: 'https://github.com/owner/repo' }
+  const preview = { ...release, tag_name: 'v3', prerelease: true }
+  const snapshot = (rows, archived = false, selection = {}) => projectReleases({ ...repo, ...selection }, async url => {
+    if (url.endsWith('/repo')) return { archived }
+    if (url.endsWith('/latest')) {
+      assert.ok(rows.includes(release))
+      return release
+    }
+    return rows
+  })
+  assert.equal((await snapshot([{ ...release, draft: true }])).status, 'work-in-progress')
+  assert.equal((await snapshot([preview])).status, 'beta')
+  assert.equal((await snapshot([preview, release])).status, 'released')
+  assert.equal((await snapshot([preview, release], false, { releasePolicy: 'latest-prerelease' })).status, 'released')
+  assert.equal((await snapshot([release], true)).status, 'archived')
+  assert.equal((await snapshot([release])).status, 'released')
+  await assert.rejects(snapshot([], null), /invalid repository metadata/)
 })

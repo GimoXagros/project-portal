@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { downloadItems, releasePolicy, repositoryParts } from './release-utils.mjs'
-import { fetchRelease, publicReleases } from './verify-releases.mjs'
+import { downloadItems, releasePolicy } from './release-utils.mjs'
+import { fetchRelease, projectReleases } from './verify-releases.mjs'
 
 const read = name => JSON.parse(readFileSync(new URL('../src/data/' + name + '.json', import.meta.url), 'utf8'))
 
@@ -11,7 +11,7 @@ export function differences(project, entries, english, releases, latestStable) {
   const preview = releases.filter(r => r.prerelease).sort((a, b) => b.published_at.localeCompare(a.published_at))[0]
   const versions = project.webPatcher?.versions || project.downloadVersions || []
   const report = (version, reason) => findings.push({ project: project.id, version, reason })
-  if (policy === 'latest-stable' && project.version !== latestStable) report(latestStable, 'latest-stable')
+  if (policy === 'latest-stable' && latestStable && project.version !== latestStable) report(latestStable, 'latest-stable')
   const target = policy === 'latest-prerelease' ? project : project.prerelease
   if (target?.releasePolicy === 'latest-prerelease' && target.version !== preview?.tag_name) {
     report(preview?.tag_name || target.version, 'latest-prerelease')
@@ -57,13 +57,8 @@ async function main() {
   const findings = []
   let count = 0
   for (const project of projects) {
-    const { owner, repo } = repositoryParts(project.repository)
-    const root = 'https://api.github.com/repos/' + owner + '/' + repo + '/releases'
-    const releases = await publicReleases(root, get)
-    const latest = releasePolicy(project) === 'latest-stable' ? (await get(root + '/latest')).tag_name : null
-    if (releasePolicy(project) === 'latest-stable' && !releases.some(r => !r.prerelease && r.tag_name === latest)) {
-      throw new Error(project.id + ': inconsistent latest stable release')
-    }
+    const { releases, latest, status } = await projectReleases(project, get)
+    if (project.status !== status) findings.push({ project: project.id, reason: 'project-status', expected: status })
     count += releases.length
     findings.push(...differences(project, read('changelogs/' + project.id).entries, english, releases, latest))
   }

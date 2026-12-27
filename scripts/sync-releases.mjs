@@ -1,8 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { releaseIdentity, repositoryParts } from './release-utils.mjs'
-import { fetchRelease, publicReleases } from './verify-releases.mjs'
+import { releaseIdentity } from './release-utils.mjs'
+import { fetchRelease, projectReleases } from './verify-releases.mjs'
 import { patchVersion, verifiedAsset } from './release-assets.mjs'
 import { releaseCopy } from './release-copy.mjs'
 
@@ -29,9 +29,12 @@ export async function updateProject(project, entries, releases, latest, context)
   const versions = patcher?.versions || project.downloadVersions
   const isPinned = project.releasePolicy?.startsWith('pinned') && project.pinReason !== sourcePin
   const primaryPreview = project.releasePolicy === 'latest-prerelease'
-  const preferred = primaryPreview ? releases.find(r => r.prerelease)?.tag_name : latest
+  const preview = primaryPreview ? releases.find(r => r.prerelease) : null
+  const switchToStable = primaryPreview && !preview && Boolean(latest)
+  if (switchToStable) project.releasePolicy = 'latest-stable'
+  const preferred = preview?.tag_name ?? latest
   const before = project.version
-  let changed = false
+  let changed = switchToStable
   // Insert older backfills first. Stable sorting preserves manually ordered same-day history,
   // including entries whose original GitHub Release has since been retired.
   for (const r of [...releases].reverse()) {
@@ -78,7 +81,7 @@ export async function updateProject(project, entries, releases, latest, context)
     if (patcher || !releases.some(r => r.tag_name === preferred && !r.assets.length)) throw new Error('Missing primary release')
     project.releasePolicy = 'pinned'
     project.pinReason = sourcePin
-  } else if (!isPinned && (before !== preferred || rehearse || project.pinReason === sourcePin)) {
+  } else if (!isPinned && (before !== preferred || rehearse || switchToStable || project.pinReason === sourcePin)) {
     if (project.pinReason === sourcePin) {
       delete project.pinReason
       project.releasePolicy = 'latest-stable'
@@ -109,22 +112,25 @@ async function main() {
   if (rehearse && process.env.REHEARSE !== 'true') throw new Error('Use the isolated workflow rehearsal')
   const stage = (name, value) => files.set('src/data/' + name + '.json', JSON.stringify(value, null, 2) + '\n')
   const get = url => fetchRelease(url, process.env.GITHUB_TOKEN)
-  let updated = 0
+  const updated = new Set()
   for (const project of projects) {
-    const { owner, repo } = repositoryParts(project.repository)
-    const root = 'https://api.github.com/repos/' + owner + '/' + repo + '/releases'
-    const releases = await publicReleases(root, get)
+    const { releases, latest, status } = await projectReleases(project, get)
+    if (project.status !== status) {
+      console.log(project.id, project.status, '->', status)
+      project.status = status
+      updated.add(project.id)
+    }
+    if (!releases.length) continue
     releases.sort((a, b) => b.published_at.localeCompare(a.published_at))
-    const latest = project.releasePolicy === 'latest-prerelease' ? null : (await get(root + '/latest')).tag_name
     const key = 'changelogs/' + project.id
     const log = read(key)
     if (await updateProject(project, log.entries, releases, latest, { english, strings, files, rehearse })) {
       stage(key, log)
-      updated++
+      updated.add(project.id)
     }
   }
-  console.log('Updated projects:', updated)
-  if (!updated) return
+  console.log('Updated projects:', updated.size)
+  if (!updated.size) return
   stage('projects', projects)
   stage('releaseNotes.en', english)
   stage('content.en', strings)

@@ -142,7 +142,7 @@ project-portal/
   "platform": [
     "Nintendo DS"
   ],
-  "status": "work-in-progress",
+  "status": "released",
   "version": "v1.0.0",
   "releasePolicy": "latest-stable",
   "releaseDate": "2026-09-01",
@@ -233,7 +233,13 @@ project-portal/
 }
 ```
 
-지원 `type`은 `korean-patch`, `emulator`, `port`, `tool`, `translation`, `utility`, `other`이며 이 사이트에서 `utility`는 “호환 계층”으로 표시합니다. 지원 `status`는 `released`, `beta`, `work-in-progress`, `archived`, `planned`입니다.
+지원 `type`은 `korean-patch`, `emulator`, `port`, `tool`, `translation`, `utility`, `other`이며 이 사이트에서 `utility`는 “호환 계층”으로 표시합니다. 매일 06:17(한국 시간)에 실행되는 릴리스 동기화에서 GitHub 저장소와 공개 릴리스를 확인하고 프로젝트 상태(`status`)를 갱신합니다. 상태만 바뀌어도 검증 후 다시 배포합니다.
+
+- GitHub가 보관 처리한 저장소는 보관됨(`archived`)으로 표시합니다.
+- 공개 정식판이 하나라도 있으면 정식 배포(`released`)입니다. 더 최근에 시험판이 나와도 유지합니다.
+- 공개 시험판만 있으면 시험 배포(`beta`), 공개 릴리스가 없으면 개발 중(`work-in-progress`)입니다. 초안은 제외합니다.
+
+버전 선택기의 기본 버전과 개별 릴리스의 시험판 표시에는 기존 `releasePolicy`와 버전별 정보를 사용합니다. 기존 배포 파일이 사라진 경우에는 자동 배포를 중단하고 확인합니다.
 
 프로젝트 배열을 비우면 빈 상태 안내가 표시됩니다. 프로젝트는 하나의 목록에 표시하며 `featured` 항목을 먼저 정렬하고 추천 표식을 붙입니다. 스크린샷, 해시, 설치 안내가 없으면 대응 블록도 렌더링하지 않습니다.
 

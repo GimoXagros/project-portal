@@ -78,3 +78,16 @@ test('adding releases preserves the order of retired and public entries on the s
   await updateProject(p, entries, [release('v3', '05'), release('v2', '05'), release(p.version, '01')], 'v3', context())
   assert.deepEqual(entries.map(e => e.version), ['v3', 'v2', 'old-rc', old])
 })
+
+test('promotion of the last preview switches the primary channel to stable', async () => {
+  const p = project(), entries = [], ctx = context()
+  p.releasePolicy = 'latest-prerelease'
+  const preview = release('v1', '04', true)
+  await updateProject(p, entries, [preview], null, ctx)
+  const stable = { ...preview, prerelease: false }
+  await updateProject(p, entries, [stable], stable.tag_name, ctx)
+  assert.equal(p.releasePolicy, 'latest-stable')
+  assert.equal(p.version, stable.tag_name)
+  assert.equal(entries.length, 1)
+  assert.equal(entries[0].status, 'release')
+})

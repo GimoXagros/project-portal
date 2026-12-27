@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
-import { downloadItems, prereleaseRecord, releaseIdentity, releasePolicy } from './release-utils.mjs'
+import { downloadItems, prereleaseRecord, releaseIdentity, releasePolicy, repositoryParts } from './release-utils.mjs'
 
 export async function fetchRelease(url, token, fetcher = fetch, { wait = (ms) => new Promise((done) => setTimeout(done, ms)), timeoutMs = 15000 } = {}) {
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'project-portal-release-verifier', 'X-GitHub-Api-Version': '2022-11-28' }
@@ -47,6 +47,24 @@ export async function publicReleases(root, get) {
     }
     if (rows.length < 100) return releases
   }
+}
+
+export async function projectReleases(project, get) {
+  const { owner, repo } = repositoryParts(project.repository)
+  const root = 'https://api.github.com/repos/' + owner + '/' + repo
+  const { archived } = await get(root)
+  if (typeof archived !== 'boolean') throw new Error(project.id + ': invalid repository metadata')
+  const releases = await publicReleases(root + '/releases', get)
+  const hasStable = releases.some(r => !r.prerelease)
+  const status = archived ? 'archived' : hasStable ? 'released' : releases.length ? 'beta' : 'work-in-progress'
+  let latest = null
+  if (hasStable && (releasePolicy(project) !== 'latest-prerelease' || !releases.some(r => r.prerelease))) {
+    latest = (await get(root + '/releases/latest')).tag_name
+    if (!releases.some(r => !r.prerelease && r.tag_name === latest)) {
+      throw new Error(project.id + ': inconsistent latest stable release')
+    }
+  }
+  return { releases, latest, status }
 }
 
 async function verifyReleaseRecord(record, { expectedPrerelease, token, fetcher, requestOptions }) {

@@ -11,7 +11,7 @@ const typeLabels = {
 
 const statusLabels = {
   released: ['정식 배포', 'Released'],
-  beta: ['베타', 'Beta'],
+  beta: ['시험 배포', 'Pre-release'],
   'work-in-progress': ['개발 중', 'In development'],
   archived: ['보관됨', 'Archived'],
   planned: ['준비 중', 'Planned'],
