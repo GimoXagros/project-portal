@@ -3,6 +3,19 @@
   "displayName": "GBARunner3 Custom",
   "entries": [
     {
+      "id": "gbarunner3-custom-v0-2-4",
+      "version": "custom-v0.2.4",
+      "date": "2026-12-26",
+      "title": "custom-v0.2.4 정식판",
+      "summary": "이 릴리스는 BlocksDS 응용 프로그램 및 대상 음악 Breakup을 발송합니다. (자동 번역)",
+      "changes": [
+        "Pokémon Unbound v2.1.1.1의 첫 번째 에이스 전투.",
+        "게임의 .sav를 백업하고 일치 .g3rtc 파일과 설정."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.4",
+      "status": "release"
+    },
+    {
       "id": "gbarunner3-custom-v0-2-3",
       "version": "custom-v0.2.3",
       "date": "2026-12-16",

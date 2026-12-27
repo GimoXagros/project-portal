@@ -391,7 +391,7 @@
     "id": "gbarunner3",
     "demo": false,
     "title": "GBARunner3 Custom",
-    "titleOriginal": "GBARunner3 Custom v0.2.3 (Stable)",
+    "titleOriginal": "GBARunner3 Custom v0.2.4 (Stable)",
     "subtitle": "Nintendo DS 계열에서 GBA 소프트웨어 실행을 지원하는 커스텀 호환 계층",
     "description": "직접 실행, 패치와 에뮬레이션 요소를 결합해 Nintendo DS 계열에서 GBA 소프트웨어 실행을 지원하는 호환 계층입니다.",
     "type": "utility",
@@ -401,12 +401,12 @@
       "Nintendo 3DS(DSpico)"
     ],
     "status": "released",
-    "version": "custom-v0.2.3",
+    "version": "custom-v0.2.4",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-16",
-    "lastUpdated": "2026-12-16",
+    "releaseDate": "2026-12-26",
+    "lastUpdated": "2026-12-26",
     "repository": "https://github.com/GimoXagros/GBARunner3",
-    "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.3",
+    "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.4",
     "issuesUrl": "https://github.com/GimoXagros/GBARunner3/issues",
     "upstream": {
       "name": "Gericom/GBARunner3",
@@ -486,12 +486,7 @@
     ],
     "license": "LICENSE.md 및 개별 구성요소 조건 확인",
     "fileSize": "405088 bytes",
-    "hashes": [
-      {
-        "label": "ZIP 내부 GBARunner3.nds SHA-256",
-        "value": "e2f09e553c2aef3d60ea850bc26e95581db9403e85d87ef4138f01e7726d3f89"
-      }
-    ],
+    "hashes": [],
     "tags": [
       "GBA",
       "호환 계층",
@@ -502,14 +497,31 @@
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "GBARunner3 v0.2.3 정식 패키지",
+        "label": "GBARunner3-Custom.zip",
         "filename": "GBARunner3-Custom.zip",
-        "size": "405088 bytes",
-        "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.3/GBARunner3-Custom.zip",
-        "sha256": "eb86b0e1f9dbebd875d8ba298448e2ff96721a477cead35f6c65889d77b7389c"
+        "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.4/GBARunner3-Custom.zip",
+        "size": "405292 bytes",
+        "sha256": "46e904bb3cd118b8f24f44d3e04c94e74f8f07179dc499f1362a5338934e1565"
       }
     ],
     "downloadVersions": [
+      {
+        "version": "custom-v0.2.4",
+        "releaseDate": "2026-12-26",
+        "releaseUrl": "https://github.com/GimoXagros/GBARunner3/releases/tag/custom-v0.2.4",
+        "summary": "이 릴리스는 BlocksDS 응용 프로그램 및 대상 음악 Breakup을 발송합니다. (자동 번역)",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "GBARunner3-Custom.zip",
+            "filename": "GBARunner3-Custom.zip",
+            "url": "https://github.com/GimoXagros/GBARunner3/releases/download/custom-v0.2.4/GBARunner3-Custom.zip",
+            "size": "405292 bytes",
+            "sha256": "46e904bb3cd118b8f24f44d3e04c94e74f8f07179dc499f1362a5338934e1565"
+          }
+        ]
+      },
       {
         "version": "custom-v0.2.3",
         "releaseDate": "2026-12-16",
@@ -734,7 +746,7 @@
     "version": "v0.7.7-custom.r14",
     "releasePolicy": "latest-stable",
     "releaseDate": "2026-12-19",
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-26",
     "repository": "https://github.com/GimoXagros/NitroSwan",
     "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r14",
     "issuesUrl": "https://github.com/GimoXagros/NitroSwan/issues",
@@ -838,6 +850,37 @@
       }
     ],
     "downloadVersions": [
+      {
+        "version": "v0.7.7-custom.r15-rc1",
+        "releaseDate": "2026-12-26",
+        "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r15-rc1",
+        "summary": "이번 r15-rc1은 실기 확인 전 시험판입니다.",
+        "releasePolicy": "pinned-prerelease",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "Nintendo DS",
+            "filename": "NitroSwan-DS-0.7.7-custom.r15-rc1-raster-sync.nds",
+            "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r15-rc1/NitroSwan-DS-0.7.7-custom.r15-rc1-raster-sync.nds",
+            "size": "572416 bytes",
+            "sha256": "cbc37e75acd24d25e3b207174838809f06084c555d8f01497d55ee197e4819c6"
+          },
+          {
+            "label": "Nintendo DSi",
+            "filename": "NitroSwan-DSi-0.7.7-custom.r15-rc1-raster-sync.nds",
+            "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r15-rc1/NitroSwan-DSi-0.7.7-custom.r15-rc1-raster-sync.nds",
+            "size": "573440 bytes",
+            "sha256": "ef2c9d692d4646a80d8b22d402eec10afb01ed9fec8fa454968732842f2b0699"
+          },
+          {
+            "label": "NitroSwan-v0.7.7-custom.r15-rc1.zip",
+            "filename": "NitroSwan-v0.7.7-custom.r15-rc1.zip",
+            "url": "https://github.com/GimoXagros/NitroSwan/releases/download/v0.7.7-custom.r15-rc1/NitroSwan-v0.7.7-custom.r15-rc1.zip",
+            "size": "726868 bytes",
+            "sha256": "cd7eadaec9b774eb6165bc03ed41b9648475fe462d7f6a92228c1861ed356cc2"
+          }
+        ]
+      },
       {
         "version": "v0.7.7-custom.r14",
         "releaseDate": "2026-12-19",
@@ -1812,7 +1855,7 @@
     "id": "gba-narikiri3-kor",
     "demo": false,
     "title": "테일즈 오브 더 월드 나리키리 던전3",
-    "titleOriginal": "Tales of the World: Narikiri Dungeon 3 · v1.3b",
+    "titleOriginal": "Tales of the World: Narikiri Dungeon 3 · v1.3c",
     "subtitle": "일본판 B3TJ 원본용 누적 한국어화 프리릴리즈",
     "description": "짜알님의 기존 한국어화 1.1을 계승하고 Xagros가 대사·표기와 화면 자원을 보완한 GBA 한국어화 프로젝트입니다. v1.3b는 일본어 원본에 직접 적용하는 16MiB 누적 패치입니다. 설명·대사의 공백과 줄바꿈, 목록 타일 처리를 보완했습니다.",
     "type": "korean-patch",
@@ -1820,12 +1863,12 @@
       "Game Boy Advance"
     ],
     "status": "beta",
-    "version": "v1.3b",
+    "version": "v1.3c",
     "releasePolicy": "latest-prerelease",
-    "releaseDate": "2026-10-30",
-    "lastUpdated": "2026-10-30",
+    "releaseDate": "2026-12-26",
+    "lastUpdated": "2026-12-26",
     "repository": "https://github.com/GimoXagros/gba-narikiri3-kor",
-    "releaseUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3b",
+    "releaseUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3c",
     "issuesUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/issues",
     "homepage": "",
     "coverImage": "",
@@ -1921,6 +1964,10 @@
       {
         "label": "v1.3b 결과 (16777216 bytes) SHA-256",
         "value": "957002b13e0b2d669ad93cc6598b50ebd9888455768164c6a9b05d1260955886"
+      },
+      {
+        "label": "v1.3c 결과 SHA-256",
+        "value": "8a01b00d4bba41909583ead9cbe71451f5ff8756e497243ee0412f1b6ac1fc38"
       }
     ],
     "tags": [
@@ -1936,8 +1983,33 @@
       "engine": "RomPatcher.js",
       "engineVersion": "v3.2.1",
       "format": "BPS",
-      "defaultVersion": "v1.3b",
+      "defaultVersion": "v1.3c",
       "versions": [
+        {
+          "version": "v1.3c",
+          "releaseDate": "2026-12-26",
+          "releaseUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3c",
+          "summary": "아이템이나 의상 목록을 넘길 때 이전 줄과 새 줄의 글자가 잠깐 섞이는 현상을 고쳤습니다.",
+          "title": "v1.3c 프리릴리스",
+          "prerelease": true,
+          "source": {
+            "label": "B3TJ 일본판 원본",
+            "size": 16777216,
+            "sha256": "d083d66b818b1353a449af7f1dd4232b490c254a4107951a3749973d03a0a394"
+          },
+          "patch": {
+            "filename": "ND3_B3TJ_K_v1.3c_FROM_J.bps",
+            "url": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/download/v1.3c/ND3_B3TJ_K_v1.3c_FROM_J.bps",
+            "size": 525521,
+            "sha256": "9df7fdfdb5fd2a37e7d981a794989cc5f4f8ea740f3dc61da064da090ded3752",
+            "path": "patches/gba-narikiri3-kor/v1.3c/ND3_B3TJ_K_v1.3c_FROM_J.bps"
+          },
+          "output": {
+            "filename": "gba-narikiri3-kor-v1.3c.gba",
+            "size": 16777216,
+            "sha256": "8a01b00d4bba41909583ead9cbe71451f5ff8756e497243ee0412f1b6ac1fc38"
+          }
+        },
         {
           "version": "v1.3b",
           "title": "v1.3b — 공백·줄바꿈과 목록 출력 보완",

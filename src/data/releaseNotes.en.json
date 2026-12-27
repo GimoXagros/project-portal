@@ -840,5 +840,29 @@
       "The independent skill is 81 and consists of 60 storage bundles and 21 fixed upstream.",
       "After running on Windows and Linux, clean the remaining child process."
     ]
+  },
+  "gbarunner3-custom-v0-2-4": {
+    "title": "custom-v0.2.4 stable release",
+    "summary": "This release ships the BlocksDS application and targets music breakup during",
+    "changes": [
+      "the first Ace battle in Pokémon Unbound v2.1.1.1 at High quality.",
+      "Back up your games' .sav and matching .g3rtc files and your settings."
+    ]
+  },
+  "nitroswan-v0-7-7-custom-r15-rc1": {
+    "title": "v0.7.7-custom.r15-rc1 pre-release",
+    "summary": "This r15-rc1 is a trial version before checking. (Machine translation)",
+    "changes": [
+      "The existing form is r14.",
+      "When running with DSpico on 3DS, use DSi file, DS or DS Lite."
+    ]
+  },
+  "gba-narikiri3-kor-v1-3c": {
+    "title": "v1.3c pre-release",
+    "summary": "When overloading the item or costume list, the old line and the new line of letters were just mixed. (Machine translation)",
+    "changes": [
+      "It is because the text left on the screen is covered with a new letter.",
+      "Now check the previous screen and the next screen's character compartment, and the directional key and L·R button figure enter the can leave it separately."
+    ]
   }
 }

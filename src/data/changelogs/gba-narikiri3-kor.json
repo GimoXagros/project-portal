@@ -3,6 +3,19 @@
   "displayName": "테일즈 오브 더 월드 나리키리 던전3",
   "entries": [
     {
+      "id": "gba-narikiri3-kor-v1-3c",
+      "version": "v1.3c",
+      "date": "2026-12-26",
+      "title": "v1.3c 프리릴리스",
+      "summary": "아이템이나 의상 목록을 넘길 때 이전 줄과 새 줄의 글자가 잠깐 섞이는 현상을 고쳤습니다.",
+      "changes": [
+        "화면에 남아 있는 글자를 새 글자로 덮어썼기 때문입니다.",
+        "이제 이전 화면과 다음 화면의 글자 칸을 함께 확인하고, 방향키와 L·R 버튼 그림이 들어가는 칸은 따로 남겨 둡니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3c",
+      "status": "prerelease"
+    },
+    {
       "id": "gba-narikiri3-kor-v1-3b",
       "version": "v1.3b",
       "gameplayNotes": {

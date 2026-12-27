@@ -3,6 +3,19 @@
   "displayName": "NitroSwan Custom",
   "entries": [
     {
+      "id": "nitroswan-v0-7-7-custom-r15-rc1",
+      "version": "v0.7.7-custom.r15-rc1",
+      "date": "2026-12-26",
+      "title": "v0.7.7-custom.r15-rc1 프리릴리스",
+      "summary": "이번 r15-rc1은 실기 확인 전 시험판입니다.",
+      "changes": [
+        "기존 정식판은 r14입니다.",
+        "3DS에서 DSpico로 실행할 때는 DSi 파일을, DS나 DS Lite에서는 DS 파일을 사용하세요."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/NitroSwan/releases/tag/v0.7.7-custom.r15-rc1",
+      "status": "prerelease"
+    },
+    {
       "id": "nitroswan-v0-7-7-custom-r14",
       "version": "v0.7.7-custom.r14",
       "date": "2026-12-19",
