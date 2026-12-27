@@ -71,7 +71,7 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
     <div className="detail-layout section-pad">
       <div className="detail-main">
         <section className="detail-section intro-section" id="overview"><div className="detail-section-title"><h2>{t('프로젝트 개요', 'Project overview')}</h2></div><p className="lead-description">{project.description}</p><ListBlock title={t('핵심 기능', 'Key features')} items={project.features} /></section>
-        <ScreenshotGallery compact screenshots={project.screenshots} video={project.video} />
+        <ScreenshotGallery key={project.id} screenshots={project.screenshots} video={project.video} />
         {patcher && <BrowserPatcher project={project} />}
         {(!patcher || project.downloadEnabled) && <DownloadSection project={project} />}
         <p><a className="button ghost" href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noreferrer">{t('♡ 소담이 이모티콘으로 응원하기', '♡ Support Sodam with stickers')} <ArrowUpRight size={16} aria-hidden="true" /></a></p>

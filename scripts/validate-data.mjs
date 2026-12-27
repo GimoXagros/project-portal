@@ -232,7 +232,7 @@ export function validateData(projectsOverride) {
     const hashValues = [project.originalHash, project.patchHash, project.patchedHash, ...(project.hashes || []).map((item) => item.value), ...downloads.map((item) => item.sha256), ...downloadItems(preview || {}).map((item) => item.sha256)].filter(Boolean)
     for (const value of hashValues) if (!sha256.test(value)) fail('src/data/projects.json', project.id, `SHA-256은 64자리 hexadecimal이어야 합니다: ${value}`)
 
-    const imageRefs = [project.coverImage, branding?.logo, ...(project.screenshots || []).map((item) => item.src)].filter(Boolean)
+    const imageRefs = [project.coverImage, project.video?.poster, branding?.logo, ...(project.screenshots || []).map((item) => item.src)].filter(Boolean)
     for (const image of imageRefs) {
       if (/^(https?:|data:|blob:)/i.test(image)) continue
       const localPath = join(root, 'public', image.replace(/^\.?[\\/]/, ''))

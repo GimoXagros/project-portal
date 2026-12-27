@@ -33,7 +33,7 @@ try {
       const game = projects.find(p => href === './?lang=ko#/project/' + p.id)
       assert.ok(game && !destinations.has(href))
       destinations.add(href)
-      const src = await drawer.locator('img').evaluate(async image => { await image.decode(); return image.currentSrc })
+      const src = await slot.locator('img').evaluate(async image => { await image.decode(); return image.currentSrc })
       assert.ok(game.screenshots.some(item => new URL(item.src, base).href === src))
       const notes = read('changelogs/' + game.id).entries.find(entry => entry.gameplayNotes).gameplayNotes
       assert.equal(await drawer.locator('#post').getAttribute('href'), notes.ko + '?lang=ko')
@@ -97,6 +97,52 @@ try {
       const versions = project.webPatcher?.versions || project.downloadVersions
       await picker.waitFor({ state: 'visible' })
       assert.equal(await picker.inputValue(), project.version, project.id)
+      const gallery = page.locator('#project-media')
+      const shots = project.screenshots || []
+      assert.equal(await gallery.count(), Number(!!(shots.length || project.video)))
+      if (shots.length) {
+        const strip = gallery.locator('.gallery-strip')
+        const thumbs = strip.getByRole('button')
+        const offset = Number(!!project.video)
+        assert.ok(await strip.evaluate(el => el.scrollWidth <= el.clientWidth))
+        const stageHeight = () => gallery.locator('.gallery-stage').evaluate(el => el.clientHeight)
+        const height = await stageHeight()
+        assert.equal(await thumbs.count(), shots.length + offset)
+        if (project.video) {
+          const film = gallery.locator('video')
+          assert.ok(await film.isVisible())
+          assert.equal(await film.evaluate(el => el.poster), new URL(project.video.poster || shots[0].src, base).href)
+        }
+        for (const [i, shot] of shots.entries()) {
+          const thumb = thumbs.nth(i + offset)
+          await thumb.click()
+          assert.equal(await thumb.getAttribute('aria-pressed'), 'true')
+          assert.equal(await stageHeight(), height)
+          assert.equal(await strip.locator('[aria-pressed=true]').count(), 1)
+          if (shot.src) {
+            const src = await gallery.locator('.gallery-stage img').evaluate(async img => { await img.decode(); return img.currentSrc })
+            assert.equal(src, new URL(shot.src, base).href)
+          }
+        }
+        if (project.video) assert.ok(await gallery.locator('video').isHidden())
+        const zoom = gallery.locator('.gallery-stage button')
+        await zoom.click()
+        const viewer = gallery.getByRole('dialog')
+        await viewer.waitFor()
+        if (shots.length > 1) {
+          await page.keyboard.press('ArrowRight')
+          assert.equal(await viewer.locator('img').getAttribute('src'), await thumbs.nth(offset).locator('img').getAttribute('src'))
+          await viewer.getByRole('button', { name: 'Previous screenshot' }).click()
+          assert.equal(await viewer.locator('img').getAttribute('src'), await thumbs.last().locator('img').getAttribute('src'))
+        }
+        await page.keyboard.press('Escape')
+        await viewer.waitFor({ state: 'hidden' })
+        assert.ok(await zoom.evaluate(el => el === document.activeElement))
+        if (project.video) {
+          await thumbs.first().click()
+          assert.ok(await gallery.locator('video').isVisible())
+        }
+      }
       if (project.webPatcher) {
         const guide = page.locator('.patch-guide')
         assert.equal(await guide.locator('video').count(), 0)
