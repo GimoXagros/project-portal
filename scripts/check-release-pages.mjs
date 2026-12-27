@@ -19,6 +19,40 @@ try {
     page.on('pageerror', error => errors.push(error.message))
     // Keep the checks isolated from GitHub issues, video embeds and analytics.
     await page.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort())
+    await page.goto(base + '?lang=ko', { waitUntil: 'domcontentloaded' })
+    const previewLink = page.locator('.game-screen')
+    const first = await previewLink.getAttribute('href')
+    const seen = new Set()
+    for (let i = 0; i < 3; i++) {
+      const href = await previewLink.getAttribute('href')
+      const project = projects.find(item => href === '#/project/' + item.id)
+      assert.ok(project && !seen.has(href), 'Unknown or repeated preview: ' + href)
+      seen.add(href)
+      const image = await previewLink.locator('img').evaluate(async img => { await img.decode(); return img.currentSrc })
+      assert.ok(project.screenshots.some(item => image === new URL(item.src, base).href), image)
+      assert.equal(await page.locator('.preview-controls a').getAttribute('href'), href)
+      await page.getByRole('button', { name: '다음 게임' }).click()
+    }
+    assert.equal(await previewLink.getAttribute('href'), first)
+    await page.locator('.hero-actions .primary').click()
+    const logos = page.locator('.logo-card img')
+    assert.equal(await logos.count(), projects.filter(p => p.branding?.logo).length)
+    for (const logo of await logos.all()) {
+      await logo.scrollIntoViewIfNeeded()
+      assert.ok(await logo.evaluate(async img => {
+        await img.decode()
+        return img.clientHeight <= img.parentElement.clientHeight && img.clientWidth <= img.parentElement.clientWidth
+      }), 'Clipped project logo')
+    }
+    await page.getByRole('button', { name: '호환 계층', exact: true }).click()
+    assert.equal(await page.locator('.project-card').count(), projects.filter(p => p.type === 'utility').length)
+    await page.locator('#project-search').fill('no-such-project')
+    await page.locator('.search-loupe svg').waitFor()
+    await page.locator('.reset-button').click()
+    assert.equal(await page.locator('.project-card').count(), projects.length)
+    assert.ok(await page.locator('#project-search').evaluate(input => input === document.activeElement))
+    console.log(width + 'px: previews, logos, category, empty search and reset passed')
+
     for (const project of projects) {
       const entries = sortUpdates(read('changelogs/' + project.id).entries)
       await page.goto(base + '?lang=ko#/updates/' + project.id, { waitUntil: 'domcontentloaded' })

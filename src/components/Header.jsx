@@ -96,7 +96,7 @@ export default function Header({ site, routeType, pageKey, onNavigateHome }) {
 
   return <header className="topbar" ref={headerRef}>
     <button className="brand brand-button" type="button" onClick={() => follow('#top')} aria-label={site.name + t(' 홈', ' home')}>
-      <img className="archive-icon" src={assetUrl('assets/branding/ICO_rev.1.png')} width="36" height="36" alt="" /><strong>{site.name}</strong><small aria-hidden="true">ARCHIVE NOTE</small>
+      <img className="archive-icon" src={assetUrl('assets/branding/ICO_rev.1.png')} width="36" height="36" alt="" /><strong>{site.name}</strong>
     </button>
     <nav className="desktop-nav" aria-label={t('주요 메뉴', 'Main navigation')}>
       {navigation.map(([label, href, english]) => <button type="button" className={current(href) ? 'active' : ''} aria-current={current(href)} key={href} onClick={() => follow(href)}>{t(label, english)}</button>)}

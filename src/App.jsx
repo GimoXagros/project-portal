@@ -107,8 +107,8 @@ function App() {
   if (route.type === 'project') content = <ProjectPage projectId={route.id} latest={latestUpdates.find(entry => entry.projectId === route.id)} onBack={() => navigateHome('#projects')} onOpenUpdates={openUpdates} />
   else if (route.type === 'updates' || route.type === 'updates-project') content = <UpdatesPage projects={projects} projectId={route.type === 'updates-project' ? route.id : null} onHome={navigateHome} onOpenProject={openProject} />
   else content = <main id="main-content">
-    <div className="site-notice" role="status"><strong>{site.notice.label}</strong><p>{site.notice.text}</p></div>
     <Hero site={site} projects={projects} onNavigate={navigateHome} />
+    <aside className="site-notice">{site.notice.text}</aside>
     <ProjectGrid projects={projects} onOpen={openProject} />
     <Timeline updates={latestUpdates} projects={projects} />
     <ReportCenter projects={projects} />

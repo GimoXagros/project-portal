@@ -25,7 +25,7 @@ export function getStatusLabel(status, t) {
   return Object.hasOwn(statusLabels, status) ? t(...statusLabels[status]) : status
 }
 
-export const filterTypes = ['all', 'korean-patch', 'emulator', 'port', 'tool', 'utility', 'other']
+export const filterTypes = ['all', 'korean-patch', 'emulator', 'utility', 'port', 'tool', 'translation', 'other']
 
 export function getProjectSearchText(project) {
   return [

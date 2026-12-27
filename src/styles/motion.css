@@ -8,8 +8,6 @@
   --ease-spring: cubic-bezier(.2,.8,.3,1.12);
 }
 @keyframes archive-enter { from { opacity: .01; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes archive-float { 0%,100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-5px) rotate(.4deg); } }
-@keyframes archive-drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @keyframes theme-turn { from { transform: rotate(-35deg) scale(.85); opacity: .5; } to { transform: none; opacity: 1; } }
 
 .hero h1 > span,.hero h1 > em { display: block; }
@@ -18,16 +16,7 @@
 .motion-ready .hero :is(.kicker,h1 > span,h1 > em,.hero-copy,.hero-actions,.hero-side,.hero-stats > div) {
   animation: archive-enter var(--motion-base) var(--ease-out) var(--hero-delay,0ms) backwards;
 }
-.hero h1 > span:first-child { --hero-delay: 120ms; }
-.hero h1 > span:nth-child(2) { --hero-delay: 180ms; }
-.hero h1 > em { --hero-delay: 240ms; }
-.hero-copy { --hero-delay: 300ms; }
-.hero-actions { --hero-delay: 360ms; }
-.hero-side { --hero-delay: 420ms; }
-.hero-stats > div:nth-child(1) { --hero-delay: 350ms; }
-.hero-stats > div:nth-child(2) { --hero-delay: 420ms; }
-.hero-stats > div:nth-child(3) { --hero-delay: 490ms; }
-
+.hero-side { --hero-delay: 100ms; }
 body,.site-shell,.topbar,.mobile-nav,.project-card,.detail-section,.filters,.faq-section,.principle-grid article,.button,.icon-button,.chip,.status-badge,.type-label,.featured-ribbon {
   transition: background-color var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast),box-shadow var(--motion-fast);
 }
@@ -42,8 +31,6 @@ body,.site-shell,.topbar,.mobile-nav,.project-card,.detail-section,.filters,.faq
   .project-card:hover{ transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--project-accent); }
   .project-card:hover .project-logo-stage img { transform: scale(1.03); }
   .project-card:hover .card-footer svg{ transform: translate(3px,-3px); }
-  .motion-ready .archive-mark { animation: archive-float 10s ease-in-out infinite; }
-  .motion-ready .hero::before,.motion-ready .hero-scrap-decor { animation: archive-drift 14s ease-in-out infinite; }
 }
 @media (hover: none) {
   .project-card:hover { transform: none; box-shadow: var(--shadow-soft); }
@@ -69,14 +56,10 @@ body,.site-shell,.topbar,.mobile-nav,.project-card,.detail-section,.filters,.faq
 :root[data-theme='dark'] .button.preview { color: #fff0bf; background: color-mix(in srgb,var(--signal) 18%,var(--paper-strong)); }
 :root[data-theme='dark'] .prerelease-callout .download-state { color: #f2cf75; }
 @media (min-width: 1025px) { .mobile-nav { display: none; } }
-@media (max-width: 768px) {
-  .motion-ready .hero::before,.motion-ready .hero-scrap-decor { animation: none; }
-  .hero-scrap-decor span:nth-child(n+2) { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .reveal-enter,.page-frame,.hero :is(.kicker,h1 > span,h1 > em,.hero-copy,.hero-actions,.hero-side,.hero-stats > div),.archive-mark { opacity: 1 !important; transform: none !important; }
+  .reveal-enter,.page-frame,.hero :is(.kicker,h1 > span,h1 > em,.hero-copy,.hero-actions,.hero-side,.hero-stats > div) { opacity: 1 !important; transform: none !important; }
   .project-card:is(:hover,:focus-within,:active),.project-logo-stage img,.card-footer svg { transform: none !important; }
 }
 
@@ -84,7 +67,6 @@ body,.site-shell,.topbar,.mobile-nav,.project-card,.detail-section,.filters,.faq
 body { font-size: 1rem; line-height: 1.7; }
 :root { --muted: #595b60; }
 :root[data-theme='dark'] { --muted: #c4bfb6; }
-.site-notice p { font-size: 1rem; line-height: 1.7; }
 .faq-list details p,.legal-panel ul,.section-heading > p { max-width: 72ch; }
 .project-detail,.updates-page { overflow-wrap: anywhere; }
 .patcher-status,.patcher-pending { font: inherit; }

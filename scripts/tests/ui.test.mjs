@@ -197,8 +197,24 @@ test('catalog orders featured first, dates descending and keeps ties stable', as
   assert.deepEqual(fixtures.map(p=>p.id), ['a','b','c','d'])
 })
 
+test('home hides preview controls for an empty catalog or a single game', async () => {
+  const site = {}
+  assert.doesNotMatch(await render('Hero', { site, projects: [] }), /class="game-screen"/)
+  const game = projects.find(project => project.id === 'gba-narikiri3-kor')
+  const single = await render('Hero', { site, projects: [game] })
+  assert.match(single, /class="game-screen"/)
+  assert.doesNotMatch(single, /다음 게임|이전 게임/)
+})
+
+test('catalog exposes populated categories without expanding platform controls', async () => {
+  const html = await render('ProjectGrid', { projects: projects.filter(p => p.type === 'utility') })
+  assert.match(html, /<\/details>.*class="filter-tabs"/)
+  assert.match(html, />호환 계층<\/button>/)
+  assert.doesNotMatch(html, />기타<\/button>/)
+})
+
 test('filters retain search, type, platform, reset and native disclosure', async () => {
-  const html = await render('ProjectFilters', { query:'test', type:'emulator', platform:'all', platforms:['DS','DSi'], resultCount:2 })
+  const html = await render('ProjectFilters', { query:'test', type:'emulator', platform:'DS', platforms:['DS','DSi'], resultCount:2 })
   assert.match(html, /<details class="filter-panel">/)
   assert.match(html, /필터 · 적용 중/)
   assert.match(html, /aria-pressed="true"/)
