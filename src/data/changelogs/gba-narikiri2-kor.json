@@ -15,6 +15,8 @@
         "RC10과 동일한 8MiB 결과 ROM 유지"
       ],
       "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.2",
+      "devNoteUrl": "https://gimoxagros.tistory.com/94",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/93",
       "status": "release"
     },
     {
