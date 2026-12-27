@@ -70,6 +70,21 @@ try {
       const versions = project.webPatcher?.versions || project.downloadVersions
       await picker.waitFor({ state: 'visible' })
       assert.equal(await picker.inputValue(), project.version, project.id)
+      if (project.webPatcher) {
+        const guide = page.locator('.patch-guide')
+        assert.equal(await guide.locator('video').count(), 0)
+        await guide.locator('summary').click()
+        const steps = guide.locator('button')
+        const current = versions.find(item => item.version === project.version)
+        for (const { patch } of current.variants || [current]) {
+          assert.ok((await steps.nth(1).innerText()).includes(patch.size.toLocaleString('en-US')))
+        }
+        await steps.last().click()
+        assert.equal(await steps.last().getAttribute('aria-current'), 'step')
+        assert.equal(await page.locator('.patcher-step .primary').isDisabled(), true)
+        await guide.locator('summary').click()
+        await guide.locator('video').waitFor({ state: 'detached' })
+      }
       assert.deepEqual(await picker.locator('option').evaluateAll(options => options.map(option => option.value).sort()),
         versions.map(v => v.version).sort(), project.id)
       if (versions.length > 1) await picker.selectOption(versions.at(-1).version)

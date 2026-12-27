@@ -56,6 +56,20 @@ body,.site-shell,.topbar,.mobile-nav,.project-card,.detail-section,.filters,.faq
 :root[data-theme='dark'] .button.preview { color: #fff0bf; background: color-mix(in srgb,var(--signal) 18%,var(--paper-strong)); }
 :root[data-theme='dark'] .prerelease-callout .download-state { color: #f2cf75; }
 @media (min-width: 1025px) { .mobile-nav { display: none; } }
+/* Trace each project's accent line as the release note enters the reading area. */
+@keyframes trace-update { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .update-feed > li > div { position: relative; border-color: var(--line); }
+    .update-feed > li > div::before {
+      content: ''; position: absolute; inset: 0 auto 0 -3px; width: 3px;
+      background: var(--project-accent); transform-origin: top;
+      animation: trace-update linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

@@ -11,6 +11,48 @@ function patchError(ko, en) {
 
 const initialState = { kind: 'idle', message: '검증할 원본 ROM을 선택하세요.', en: 'Choose the original ROM to verify.' }
 
+function PatchGuide({ selected, variants }) {
+  const { t } = useLanguage()
+  const player = useRef(null)
+  const [open, setOpen] = useState(false)
+  const [chapter, setChapter] = useState(0)
+  const sizes = key => {
+    const values = variants.map(variant => formatByteSize(variant[key].size))
+    if (new Set(values).size === 1) return values[0]
+    return variants.map((variant, i) => <span key={variant.source.sha256}>{variant.source.label} · {values[i]}</span>)
+  }
+  const steps = [
+    [t('원본 확인', 'Check the original'), sizes('source'),
+      t('ROM 크기와 SHA-256을 대조해 지원하는 원본인지 확인해요.', 'Your browser checks the ROM size and SHA-256 against the supported originals.')],
+    [t('BPS 적용', 'Apply the BPS patch'), sizes('patch'),
+      t('원본에 맞는 패치를 검증하고 브라우저 안에서 새 파일을 만들어요.', 'The browser verifies the matching patch and builds a new file locally.')],
+    [t('결과 저장', 'Save the result'), formatByteSize(selected.output.size),
+      t('결과 파일의 크기와 SHA-256이 일치하면 따로 저장할 수 있어요.', 'Save the new file separately once its size and SHA-256 match.')],
+  ]
+
+  return <details className="patch-guide" onToggle={event => {
+    setOpen(event.currentTarget.open)
+    setChapter(0)
+  }}>
+    <summary>{t('원본 ROM은 그대로 남나요? · 12초 안내', 'Will my original ROM change? · 12-second guide')}</summary>
+    {open && <div className="guide-body">
+      <video ref={player} src={assetUrl('assets/patch-guide.mp4')} controls muted playsInline preload="metadata"
+        width="540" height="960" aria-label={t('원본에서 새 파일을 만드는 과정 · 무음', 'How a separate file is made · Silent animation')}
+        onTimeUpdate={event => setChapter(Math.min(2, Math.floor(event.currentTarget.currentTime / 4)))} />
+      <div>
+        <p>{t('원본은 바뀌지 않아요. 단계를 누르면 해당 장면으로 이동해요.', 'Your original stays intact. Choose a step to see it in the video.')}</p>
+        {steps.map(([title, size, text], index) => <button key={index} type="button"
+          aria-current={chapter === index ? 'step' : undefined}
+          onClick={() => { player.current.currentTime = index * 4 + 1; setChapter(index) }}>
+          <strong>0{index + 1} · {title}</strong>
+          <small>{size}</small>
+          <span>{text}</span>
+        </button>)}
+      </div>
+    </div>}
+  </details>
+}
+
 export default function BrowserPatcher({ project }) {
   const { t } = useLanguage()
   const config = project?.webPatcher || project?.prerelease?.webPatcher
@@ -117,6 +159,7 @@ export default function BrowserPatcher({ project }) {
       <label htmlFor="patch-version"><span>{t('패치 버전', 'Patch version')}</span><select id="patch-version" value={selectedVersion} onChange={changeVersion}>{config.versions.map((item) => <option key={item.version} value={item.version}>{item.version}{item.prerelease ? t(' (프리릴리즈)', ' (pre-release)') : ''}{item.version === config.defaultVersion ? t(' (최신)', ' (latest)') : ''}</option>)}</select></label>
       <div><strong>{selected.title}</strong><p>{selected.summary}</p><a href={selected.releaseUrl} target="_blank" rel="noreferrer">{selected.version} {t('릴리스 정보', 'release notes')} <ExternalLink size={14} /></a></div>
     </div>
+    <PatchGuide selected={selected} variants={sourceInfo ? variants.filter(v => v.source.sha256 === sourceInfo.sha256) : variants} />
     <div className="patcher-grid">
       <div className="patcher-step">
         <span className="patcher-step-number">01</span>
