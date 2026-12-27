@@ -58,7 +58,24 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
     </div>
   </div></header>
   <div class="archive-notice"><div class="gx-shell"><span>ARCHIVE NOTE</span><p>블로그에서 사용 방법을 읽고, 포털에서 버전을 선택해 다운로드하거나 웹 패치를 적용하세요.</p></div></div>
-  <div class="gx-shell archive-find"><nav aria-label="글 찾기"><a href="/2">처음 오셨나요? 주제별 읽기</a><a href="/category">전체 글</a></nav><s_search><div class="archive-search" role="search"><label for="archive-search-input">블로그 글 검색</label><input id="archive-search-input" type="search" name="[##_search_name_##]" value="[##_search_text_##]" placeholder="예: 저장 검증, 프롬프트" onkeypress="if(event.keyCode==13){[##_search_onclick_submit_##]}"><button type="button" onclick="[##_search_onclick_submit_##]">검색</button></div></s_search></div>
+  <div class="gx-shell archive-find">
+    <nav aria-label="글 찾기">
+      <a href="/2">처음 오셨나요? 주제별 읽기</a>
+      <a href="/category">전체 글</a>
+    </nav>
+    <s_search>
+      <form class="archive-search" role="search" aria-label="블로그 글 검색"
+        onsubmit="event.preventDefault(); const field = this.querySelector('input'); field.value = field.value.trim(); if (field.value) { [##_search_onclick_submit_##] } else { field.focus() }">
+        <label for="archive-search-input">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <span>블로그 글 검색</span>
+        </label>
+        <input id="archive-search-input" type="search" name="[##_search_name_##]" value="[##_search_text_##]" placeholder="블로그 글 검색" enterkeyhint="search">
+        <button class="search-clear" type="button" aria-label="검색어 지우기" onclick="const field = this.form.querySelector('input'); field.value = ''; field.focus()"><span aria-hidden="true">×</span></button>
+        <button type="submit">검색</button>
+      </form>
+    </s_search>
+  </div>
   <main id="content" class="gx-shell">
     <div class="home-only">
       <section class="gx-hero" aria-labelledby="hero-title">
@@ -559,7 +576,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   const words = {
     '홈':'Home','더 보기':'More','메뉴':'Menu','웹 포털':'Project portal','제보':'Feedback','기록':'Journal','개발기록':'Development notes','콘텐츠 제작기록':'Creative journal','가이드':'Guides',
     '소담의 작업 자료실':"Sodam’s archive",'블로그에서 사용 방법을 읽고, 포털에서 버전을 선택해 다운로드하거나 웹 패치를 적용하세요.':'Read the guides here, then visit the portal to choose a version, download a release or apply a patch.',
-    '본문 바로가기':'Skip to content','주요 메뉴':'Main navigation','개발 기록':'Development notes','콘텐츠 제작 기록':'Creative journal','이용 안내':'Guides','프로젝트 안내':'Project guides','설치·사용 가이드':'Setup and usage','글 찾기':'Find articles','처음 오셨나요? 주제별 읽기':'Start here: browse by topic','전체 글':'All posts','블로그 글 검색':'Search the blog','예: 저장 검증, 프롬프트':'Search topics or titles','검색':'Search',
+    '본문 바로가기':'Skip to content','주요 메뉴':'Main navigation','개발 기록':'Development notes','콘텐츠 제작 기록':'Creative journal','이용 안내':'Guides','프로젝트 안내':'Project guides','설치·사용 가이드':'Setup and usage','글 찾기':'Find articles','처음 오셨나요? 주제별 읽기':'Start here: browse by topic','전체 글':'All posts','블로그 글 검색':'Search the blog','검색어 지우기':'Clear search','검색':'Search',
     '소담의 작업 노트':"Sodam’s notebook",'레트로 게임과':'Retro games and','AI 제작 기록':'AI creations','게임을 한글화하고 에뮬레이터 오류를 고친 과정을 기록합니다. 소담의 AI 이미지 제작 이야기도 함께 읽어 보세요.':'Read how we track down bugs in Korean game patches and emulators, and how Sodam creates images with AI.',
     '주제별로 읽기':'Browse by topic','개발 기록 읽기':'Read dev notes','전체 글 보기':'Browse all posts','무엇을 해보고 싶으세요?':'What would you like to explore?',
     '한국어 패치와 개발':'Game patches and development','패치를 적용하는 방법부터 글자·저장·화면 문제를 추적한 과정까지.':'Learn how to apply a patch and trace text, save and display issues.','웹 패처 사용법 읽기':'Using the web patcher','나리키리 던전2 v1.1a 수정 기록':'Narikiri Dungeon 2 v1.1a patch notes','검증 결과를 읽는 기준':'How to read test results',

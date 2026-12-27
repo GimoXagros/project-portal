@@ -206,17 +206,22 @@ test('home hides preview controls for an empty catalog or a single game', async 
   assert.doesNotMatch(single, /다음 게임|이전 게임/)
 })
 
-test('catalog exposes populated categories without expanding platform controls', async () => {
+test('catalog shows the platform selector alongside populated categories', async () => {
   const html = await render('ProjectGrid', { projects: projects.filter(p => p.type === 'utility') })
-  assert.match(html, /<\/details>.*class="filter-tabs"/)
+  assert.match(html, /<select id="project-platform".*<\/select>.*class="filter-tabs"/)
+  assert.doesNotMatch(html, /<details/)
   assert.match(html, />호환 계층<\/button>/)
   assert.doesNotMatch(html, />기타<\/button>/)
 })
 
-test('filters retain search, type, platform, reset and native disclosure', async () => {
+test('filters expose the selected platform, separate clear and reset controls and result count', async () => {
   const html = await render('ProjectFilters', { query:'test', type:'emulator', platform:'DS', platforms:['DS','DSi'], resultCount:2 })
-  assert.match(html, /<details class="filter-panel">/)
-  assert.match(html, /필터 · 적용 중/)
+  assert.match(html, /role="search"/)
+  assert.match(html, /aria-label="검색어 지우기"/)
+  assert.match(html, /<label[^>]*for="project-platform">플랫폼/)
+  assert.match(html, /<option value="DS" selected=""/)
+  const empty = await render('ProjectFilters', { query:'', type:'all', platform:'all', platforms:[], resultCount:7 })
+  assert.doesNotMatch(empty, /검색어 지우기|필터 초기화/)
   assert.match(html, /aria-pressed="true"/)
   assert.match(html, /필터 초기화/)
   assert.match(html, /2개 표시/)

@@ -42,7 +42,8 @@ body,.site-shell,.topbar,.mobile-nav,.project-card,.detail-section,.filters,.faq
 .mobile-nav[data-open='true'] { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
 .theme-button > span { display: grid; animation: theme-turn var(--motion-fast) var(--ease-out); }
 .faq-list details[open] > p { animation: archive-enter var(--motion-fast) var(--ease-out); }
-.search-field:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.filter-bar:has(input:focus) { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
+.filter-bar:has(input:focus) input { outline: none; }
 .kicker,.section-index,.card-eyebrow,.reset-button,.all-updates-link { color: var(--accent-strong); }
 .chip { max-width: 100%; overflow-wrap: anywhere; }
 :root[data-theme='dark'] .type-label { background: var(--paper-soft); }

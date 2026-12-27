@@ -113,7 +113,37 @@
 }
 
 /* 2026-10-13: internal reading routes and accessible blog search */
-.archive-find{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;border-bottom:1px solid var(--line)}.archive-find nav{display:flex;flex-wrap:wrap;gap:16px;font-size:13px}.archive-search{display:flex;align-items:center;gap:8px;min-width:0}.archive-search label{font-size:12px;color:var(--muted)}.archive-search input{min-width:0;width:200px;padding:9px 10px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:6px}.archive-search button{padding:9px 12px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:6px;cursor:pointer}.archive-find a:focus-visible,.archive-search input:focus-visible,.archive-search button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:700px){.archive-find{align-items:stretch;flex-direction:column;gap:12px}.archive-search{flex-wrap:wrap}.archive-search label{width:100%}.archive-search input{flex:1;width:auto}}
+.archive-find { display:flex; align-items:center; justify-content:space-between; gap:18px; padding-block:20px; border-bottom:1px solid var(--line); }
+.archive-find nav { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; font-size:14px; font-weight:650; }
+.archive-find nav a { display:inline-flex; align-items:center; min-height:44px; text-underline-offset:5px; }
+.archive-find s_search { display:contents; }
+.archive-search {
+  flex:0 1 54%; display:flex; align-items:center; min-width:0; margin:0; padding:4px;
+  background:var(--surface); border:1px solid color-mix(in srgb,var(--line) 65%,var(--text));
+  border-radius:15px; box-shadow:0 3px var(--line);
+}
+.archive-search label { display:grid; place-items:center; padding:0 10px 0 12px; color:var(--accent); cursor:text; }
+.archive-search label span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.archive-search input { flex:1; width:0; min-width:0; min-height:44px; border:0; padding:0; background:transparent; color:var(--text); font-size:16px; }
+.archive-search input::placeholder { color:var(--muted); opacity:1; }
+.archive-search input::-webkit-search-cancel-button { display:none; }
+.archive-search input:placeholder-shown + .search-clear { display:none; }
+.archive-search button { display:grid; place-items:center; cursor:pointer; min-width:44px; height:44px; padding:0; border:0; }
+.archive-search .search-clear { background:transparent; border-radius:50%; color:var(--muted); font:24px/1 system-ui; }
+.archive-search .search-clear:hover { background:var(--bg); color:var(--text); }
+.archive-search button[type=submit] {
+  padding:0 21px; margin-left:4px; background:#ff9261; color:#281f35; border:1px solid #281f35;
+  border-radius:11px; font-size:15px; font-weight:750; white-space:nowrap;
+}
+.archive-search button[type=submit]:hover { background:#ffbc65; }
+.archive-find a:focus-visible,.archive-search button:focus-visible,.archive-search:has(input:focus) { outline:3px solid var(--accent); outline-offset:3px; }
+.archive-search:has(input:focus) input { outline:none; }
+@media(max-width:740px) {
+  .archive-find { align-items:stretch; flex-direction:column; gap:8px; padding-block:12px 18px; }
+  .archive-find nav { justify-content:space-between; }
+  .archive-search { flex:auto; }
+  .archive-search button[type=submit] { padding:0 15px; }
+}
 
 /* 2026-10-20 — clear reading paths, existing warm archive palette */
 .archive-notice { display:none; }
@@ -210,8 +240,7 @@
   .post-summary{padding:24px 0}
   .post-summary h2{font-size:23px}
   .reading-toc ul{columns:1}
-  .archive-search button,.theme-toggle{min-height:44px;min-width:44px}
-  .archive-search input{min-height:44px}
+  .theme-toggle{min-height:44px;min-width:44px}
 }
 
 /* Project archive · journal cards */
