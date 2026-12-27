@@ -1883,20 +1883,20 @@
     "id": "gba-narikiri3-kor",
     "demo": false,
     "title": "테일즈 오브 더 월드 나리키리 던전3",
-    "titleOriginal": "Tales of the World: Narikiri Dungeon 3 · v1.3c",
-    "subtitle": "일본판 B3TJ 원본용 누적 한국어화 프리릴리즈",
-    "description": "짜알님의 기존 한국어화 1.1을 계승하고 Xagros가 대사·표기와 화면 자원을 보완한 GBA 한국어화 프로젝트입니다. v1.3b는 일본어 원본에 직접 적용하는 16MiB 누적 패치입니다. 설명·대사의 공백과 줄바꿈, 목록 타일 처리를 보완했습니다.",
+    "titleOriginal": "Tales of the World: Narikiri Dungeon 3 · v1.4",
+    "subtitle": "일본판 B3TJ 원본용 누적 한국어화 정식판",
+    "description": "짜알님의 한국어화 1.1을 바탕으로 Xagros가 대사와 표기, 메뉴 그래픽을 다듬었습니다. v1.4에서는 도감과 아이템 목록의 설명이 더 빨리 바뀌고, 상점에서 판매 대금을 모두 받을 수 없을 때는 아이템을 그대로 보유합니다.",
     "type": "korean-patch",
     "platform": [
       "Game Boy Advance"
     ],
-    "status": "beta",
-    "version": "v1.3c",
-    "releasePolicy": "latest-prerelease",
-    "releaseDate": "2026-12-26",
-    "lastUpdated": "2026-12-26",
+    "status": "released",
+    "version": "v1.4",
+    "releasePolicy": "latest-stable",
+    "releaseDate": "2026-12-27",
+    "lastUpdated": "2026-12-27",
     "repository": "https://github.com/GimoXagros/gba-narikiri3-kor",
-    "releaseUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3c",
+    "releaseUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.4",
     "issuesUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/issues",
     "homepage": "",
     "coverImage": "",
@@ -1938,8 +1938,8 @@
       }
     ],
     "features": [
-      "아이템·도감 설명과 대사의 공백·줄바꿈 보완",
-      "목록 타일 슬롯 소진 시 대체 출력과 커서 동작 수정",
+      "몬스터 도감과 아이템·의상 목록에서 선택한 항목의 설명을 더 빠르게 표시",
+      "상점의 판매 금액 표시를 바로잡고 소지금 한도를 넘는 거래는 취소",
       "일본판 원본에 바로 적용하는 16MiB 누적 패치"
     ],
     "scope": [
@@ -1952,9 +1952,9 @@
       "파일 선택과 다운로드를 지원하는 최신 웹 브라우저"
     ],
     "compatibility": [
-      "공개 v1.3b 기록: 격리 빌드와 ZIP 적용기의 결과가 동일한 16MiB·최종 해시로 재현",
-      "mGBA·VBA-Next에서 정상 진행, 첫 저장과 새 프로세스 불러오기 확인 기록",
-      "고정 목록 검사에서 도감 복귀 25프레임·재진입 31프레임 확인. 전체 게임 성능을 뜻하지 않음"
+      "mGBA와 VBA Next에서 첫 전투와 필드 복귀, 새 게임의 첫 저장과 재실행 후 불러오기를 확인했습니다.",
+      "두 에뮬레이터에서 몬스터 도감의 선택 항목을 총 716회 바꿨습니다. v1.3c에서는 화면 갱신에 4프레임이 걸렸고 v1.4에서는 모두 2프레임이 걸렸습니다.",
+      "목록 동작과 상점의 소지금 한도는 검수용 세이브로 확인했습니다. 판매가 완료되거나 취소된 뒤 저장하고 다시 실행한 6회 모두 소지금과 아이템 수량이 유지됐습니다."
     ],
     "installGuide": [
       "웹 패처에서 적용할 버전을 선택하고 해당 버전의 입력 ROM 조건을 확인합니다.",
@@ -1963,8 +1963,8 @@
       "사용할 에뮬레이터 또는 기기에 결과 ROM을 배치하고, 세이브 파일명과 프로젝트의 호환성 안내를 확인합니다."
     ],
     "notes": [
-      "v1.3b 실기 검수는 배포 후 진행 예정이며 현재 미실행입니다. 전체 게임·모든 분기·모든 기기의 무오류를 보증하지 않습니다.",
-      "VBA-Next에서 첫 부팅 프레임은 검은 화면으로 달라졌으며, 이후 2~180프레임과 표시 시작 시점은 동일하다는 공개 검증 기록이 있습니다.",
+      "실기와 처음부터 엔딩까지의 연속 플레이는 검증하지 않았습니다.",
+      "VBA Next에서 체스터의 제작 항목을 선택할 때 아래쪽 화살표가 한 프레임 일찍 사라졌습니다. 바로 다음 프레임은 비교 화면과 같았습니다.",
       "이전 버전의 실기 보고를 새 버전의 직접 검증으로 승계하지 않습니다. 과거 기록은 변경 내역에 보존합니다.",
       "기존 한국어판에 덧붙이지 말고 수정하지 않은 일본판 원본에 한 번 적용하세요. ROM과 저장파일은 백업한 별도 복사본으로 사용하세요.",
       "ROM·BIOS·저장파일·전체 대사집은 제공하지 않습니다."
@@ -1996,6 +1996,10 @@
       {
         "label": "v1.3c 결과 SHA-256",
         "value": "8a01b00d4bba41909583ead9cbe71451f5ff8756e497243ee0412f1b6ac1fc38"
+      },
+      {
+        "label": "v1.4 결과 SHA-256",
+        "value": "34fbde0b2685cfb9f167c24ac8873d5146648c0c59f85c77eb2fbe88820fb8d4"
       }
     ],
     "tags": [
@@ -2011,8 +2015,33 @@
       "engine": "RomPatcher.js",
       "engineVersion": "v3.2.1",
       "format": "BPS",
-      "defaultVersion": "v1.3c",
+      "defaultVersion": "v1.4",
       "versions": [
+        {
+          "version": "v1.4",
+          "prerelease": false,
+          "releaseDate": "2026-12-27",
+          "releaseUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.4",
+          "title": "v1.4 정식판 — 목록 표시 속도 개선과 상점 판매 오류 수정",
+          "summary": "도감과 아이템 목록의 설명이 더 빨리 바뀝니다. 상점에선 실제로 받을 금액을 표시하고 소지금 한도를 넘는 판매는 취소합니다.",
+          "source": {
+            "label": "B3TJ 일본판 원본",
+            "size": 16777216,
+            "sha256": "d083d66b818b1353a449af7f1dd4232b490c254a4107951a3749973d03a0a394"
+          },
+          "patch": {
+            "filename": "ND3_B3TJ_K_v1.4_FROM_J.bps",
+            "path": "patches/gba-narikiri3-kor/v1.4/ND3_B3TJ_K_v1.4_FROM_J.bps",
+            "url": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/download/v1.4/ND3_B3TJ_K_v1.4_FROM_J.bps",
+            "size": 525789,
+            "sha256": "b927490a46428645fabe8443b030864ed1705e77b8cd35efb321e12a667cc9ec"
+          },
+          "output": {
+            "filename": "gba-narikiri3-kor-v1.4.gba",
+            "size": 16777216,
+            "sha256": "34fbde0b2685cfb9f167c24ac8873d5146648c0c59f85c77eb2fbe88820fb8d4"
+          }
+        },
         {
           "version": "v1.3c",
           "releaseDate": "2026-12-26",

@@ -389,6 +389,16 @@
       "FFR BETA3 already has the EEPROM save code. Do not apply this recovery tool on top of v0.9b."
     ]
   },
+  "gba-narikiri3-kor-v1-4": {
+    "title": "v1.4 stable release — faster lists and shop fixes",
+    "summary": "Descriptions update faster in the monster guide and item list. Shops show the correct payout and cancel sales that would exceed the gald limit.",
+    "changes": [
+      "This release includes the v1.3c fix for overlapping text when scrolling. The monster guide now updates in two frames instead of four when the selection changes.",
+      "Selling two Orange Gels at Mao’s shop now shows the correct payout of 25 gald. The display previously showed 24 gald.",
+      "Both shops cancel the entire sale if the proceeds would put you over the gald limit, even if you confirm the sale. Your items and gald stay unchanged.",
+      "Tests in mGBA and VBA Next covered the first battle, the return to the field, the first save and reloading it after a restart. List and shop limit tests used synthetic saves. Physical hardware and a full playthrough remain untested."
+    ]
+  },
   "gba-narikiri3-kor-v1-3b": {
     "title": "Spacing, line breaks and lists",
     "summary": "A cumulative patch for the Japanese original producing a 16 MiB file. Improves spacing, line breaks and list tile rendering.",
