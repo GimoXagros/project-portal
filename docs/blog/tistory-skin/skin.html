@@ -102,7 +102,16 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
       <s_list><div class="list-heading"><p class="eyebrow">WORK JOURNAL</p><h1>[##_list_conform_##]</h1><p>[##_list_count_##]개의 글</p></div><div class="post-list"><s_list_empty><p class="empty-message">아직 이 목록에 공개된 글이 없습니다. <a href="/category">전체 글 보기</a></p></s_list_empty><s_list_rep><article class="post-summary"><span class="eyebrow">[##_list_rep_category_##] · [##_list_rep_regdate_##]</span><h2><a href="[##_list_rep_link_##]">[##_list_rep_title_text_##]</a></h2><p>[##_list_rep_summary_##]</p><a class="read-more" href="[##_list_rep_link_##]">글 읽기</a></article></s_list_rep></div></s_list>
       <s_article_rep>
         <s_index_article_rep><article class="post-summary"><span class="eyebrow">[##_article_rep_category_##] · [##_article_rep_simple_date_##]</span><h2><a href="[##_article_rep_link_##]">[##_article_rep_title_##]</a></h2><p>[##_article_rep_summary_##]</p><a class="read-more" href="[##_article_rep_link_##]">글 읽기</a><s_tag_label><span hidden class="index-tags">[##_tag_label_rep_##]</span></s_tag_label></article></s_index_article_rep>
-        <s_permalink_article_rep><article class="post-detail"><header><a class="eyebrow" href="[##_article_rep_category_link_##]">[##_article_rep_category_##]</a><h1>[##_article_rep_title_##]</h1><p class="post-meta">[##_article_rep_simple_date_##] · [##_article_rep_author_##]</p></header><div class="article-body">[##_article_rep_desc_##]</div><s_tag_label><div class="tag-list">[##_tag_label_rep_##]</div></s_tag_label><p><a class="gx-button" href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noopener noreferrer">♡ 소담이 이모티콘으로 응원하기</a></p><div class="article-outro"><strong>이어서 읽기</strong><p>관심 있는 주제에서 다음 기록을 찾아보세요.</p><nav class="outro-links" aria-label="다음 읽을거리"><a href="/2">자료실 이용 안내</a><a href="/category">전체 글 보기</a></nav></div><section class="comments" aria-label="댓글"><s_rp>[##_comment_group_##]</s_rp></section></article></s_permalink_article_rep>
+        <s_permalink_article_rep><article class="post-detail"><header>
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <ol>
+              <li><a href="/" aria-label="홈"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-8H9v8H3Z"/></svg></a></li>
+              <li class="all-posts"><a href="/category#journal">전체 글</a></li>
+              <li><a class="post-category" href="[##_article_rep_category_link_##]#journal">[##_article_rep_category_##]</a></li>
+              <li aria-current="page"><span>[##_article_rep_title_##]</span></li>
+            </ol>
+          </nav>
+          <h1>[##_article_rep_title_##]</h1><p class="post-meta">[##_article_rep_simple_date_##] · [##_article_rep_author_##]</p></header><div class="article-body">[##_article_rep_desc_##]</div><s_tag_label><div class="tag-list">[##_tag_label_rep_##]</div></s_tag_label><p><a class="gx-button" href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noopener noreferrer">♡ 소담이 이모티콘으로 응원하기</a></p><div class="article-outro"><strong>이어서 읽기</strong><p>관심 있는 주제에서 다음 기록을 찾아보세요.</p><nav class="outro-links" aria-label="다음 읽을거리"><a href="/2">자료실 이용 안내</a><a href="/category">전체 글 보기</a></nav></div><section class="comments" aria-label="댓글"><s_rp>[##_comment_group_##]</s_rp></section></article></s_permalink_article_rep>
       </s_article_rep>
       <s_page_rep><article class="post-detail"><h1>[##_article_rep_title_##]</h1><div class="article-body">[##_article_rep_desc_##]</div></article></s_page_rep>
       <s_notice_rep><article class="post-detail"><span class="eyebrow">NOTICE · [##_notice_rep_simple_date_##]</span><h1><a href="[##_notice_rep_link_##]">[##_notice_rep_title_##]</a></h1><div class="article-body">[##_notice_rep_desc_##]</div></article></s_notice_rep>
@@ -171,7 +180,11 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   const toggle = header.querySelector('.gx-menu')
   const more = nav.querySelector('.journal-menu')
   const small = matchMedia('(max-width: 1024px)')
-  const path = document.querySelector('.post-detail header a')?.pathname || location.pathname
+  const category = document.querySelector('.breadcrumb .post-category')
+  if (category && (!category.textContent.trim() || !category.pathname.startsWith('/category/'))) {
+    category.closest('li').remove()
+  }
+  const path = category?.isConnected ? category.pathname : location.pathname
   const current = Array.from(nav.querySelectorAll('a')).find(a =>
     a.origin === location.origin && a.pathname === path)
   current?.setAttribute('aria-current', path === location.pathname ? 'page' : 'location')
@@ -390,7 +403,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   if (!pair && query === active) { try { localStorage.setItem(key,active) } catch {} }
   select.value = active
   document.documentElement.lang = active
-  document.querySelectorAll('.gx-nav a, .gx-footer nav a, .gx-hero a[href^="/category"]').forEach(link => {
+  document.querySelectorAll('.gx-nav a, .gx-footer nav a, .breadcrumb a, .gx-hero a[href^="/category"]').forEach(link => {
     if (link.origin !== location.origin && link.origin !== 'https://gimoxagros.github.io') return
     const url = new URL(link.href)
     url.searchParams.set('lang', active)
@@ -590,7 +603,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   const words = {
     '홈':'Home','더 보기':'More','메뉴':'Menu','웹 포털':'Project portal','제보':'Feedback','기록':'Journal','개발기록':'Development notes','콘텐츠 제작기록':'Creative journal','가이드':'Guides',
     '소담의 작업 자료실':"Sodam’s archive",'블로그에서 사용 방법을 읽고, 포털에서 버전을 선택해 다운로드하거나 웹 패치를 적용하세요.':'Read the guides here, then visit the portal to choose a version, download a release or apply a patch.',
-    '본문 바로가기':'Skip to content','주요 메뉴':'Main navigation','개발 기록':'Development notes','콘텐츠 제작 기록':'Creative journal','이용 안내':'Guides','프로젝트 안내':'Project guides','설치·사용 가이드':'Setup and usage','글 찾기':'Find articles','처음 오셨나요? 주제별 읽기':'Start here: browse by topic','전체 글':'All posts','블로그 글 검색':'Search the blog','검색어 지우기':'Clear search','검색':'Search',
+    '본문 바로가기':'Skip to content','현재 위치':'Breadcrumb','주요 메뉴':'Main navigation','개발 기록':'Development notes','콘텐츠 제작 기록':'Creative journal','이용 안내':'Guides','프로젝트 안내':'Project guides','설치·사용 가이드':'Setup and usage','글 찾기':'Find articles','처음 오셨나요? 주제별 읽기':'Start here: browse by topic','전체 글':'All posts','블로그 글 검색':'Search the blog','검색어 지우기':'Clear search','검색':'Search',
     '소담의 작업 노트':"Sodam’s notebook",'레트로 게임과':'Retro games and','AI 제작 기록':'AI creations','게임을 한글화하고 에뮬레이터 오류를 고친 과정을 기록합니다. 소담의 AI 이미지 제작 이야기도 함께 읽어 보세요.':'Read how we track down bugs in Korean game patches and emulators, and how Sodam creates images with AI.',
     '주제별로 읽기':'Browse by topic','개발 기록 읽기':'Read dev notes','전체 글 보기':'Browse all posts','무엇을 해보고 싶으세요?':'What would you like to explore?',
     '한국어 패치와 개발':'Game patches and development','패치를 적용하는 방법부터 글자·저장·화면 문제를 추적한 과정까지.':'Learn how to apply a patch and trace text, save and display issues.','웹 패처 사용법 읽기':'Using the web patcher','나리키리 던전2 v1.1a 수정 기록':'Narikiri Dungeon 2 v1.1a patch notes','검증 결과를 읽는 기준':'How to read test results',
@@ -605,7 +618,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
   while (walker.nextNode()) {
     const node = walker.currentNode
-    if (!node.parentElement || node.parentElement.closest('script,style,textarea,select,.article-body,.comments,.post-summary h2,.post-summary p,.post-detail h1')) continue
+    if (!node.parentElement || node.parentElement.closest('script,style,textarea,select,.article-body,.comments,.post-summary h2,.post-summary p,.post-detail h1,.breadcrumb [aria-current]')) continue
     const value = node.textContent.trim()
     const translated = Object.hasOwn(words,value) ? words[value] : (/^[\d,]+개의 글$/.test(value) ? value.replace('개의 글',' posts') : null)
     if (translated) node.textContent = node.textContent.replace(value,translated)

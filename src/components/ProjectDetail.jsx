@@ -1,6 +1,6 @@
 import { useLanguage } from '../hooks/useLanguage'
 import GithubIcon from './icons/GithubIcon'
-import { ArrowLeft, ArrowUpRight, CalendarDays } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CalendarDays, House } from 'lucide-react'
 import DownloadSection from './DownloadSection'
 import { lazy } from 'react'
 import HashInfo from './HashInfo'
@@ -49,7 +49,13 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
   const installation = <Steps items={project.installGuide} />
   return <main className="project-detail project-branded" id="main-content" style={projectBrandStyle(project)}>
     <div className="detail-hero">
-      <button className="back-button" type="button" onClick={onBack}><ArrowLeft size={18} /> {t('프로젝트 목록', 'All projects')}</button>
+      <nav className="breadcrumb" aria-label={t('현재 위치', 'Breadcrumb')}>
+        <ol>
+          <li><a href="#top" aria-label={t('홈', 'Home')}><House size={18} aria-hidden="true" /></a></li>
+          <li><a href="#projects">{t('프로젝트 목록', 'All projects')}</a></li>
+          <li aria-current="page"><span>{project.title}</span></li>
+        </ol>
+      </nav>
       <div className="detail-hero-grid">
         <ProjectLogo project={project} context="detail" />
         <div className="detail-heading-copy">

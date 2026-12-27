@@ -235,6 +235,18 @@ test('cards use subtitles and summarize platforms without losing names', async (
   assert.match(html,/title="DS, DSi, 3DS"/); assert.match(html,/>\+1</)
 })
 
+test('project breadcrumbs link home and the catalog and end with the current title', async () => {
+  for (const project of projects) {
+    const html = await render('ProjectDetail', { project })
+    const trail = html.match(/<nav class="breadcrumb" aria-label="현재 위치">(.*?)<\/nav>/)?.[1]
+    assert.ok(trail?.includes('href="#top" aria-label="홈"'))
+    assert.ok(trail.includes('href="#projects">프로젝트 목록</a>'))
+    assert.ok(trail.endsWith('<li aria-current="page"><span>' + escape(project.title) + '</span></li></ol>'))
+    assert.equal(occurrences(trail, '<a '), 2)
+  }
+  assert.doesNotMatch(await render('ProjectDetail', { project: null }), /class="breadcrumb"/)
+})
+
 test('detail has one copy of notes, real jump targets and one compact update', async () => {
   for (const project of projects) {
     const changelog = changelogFor(project.id)

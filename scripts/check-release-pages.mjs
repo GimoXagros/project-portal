@@ -212,6 +212,15 @@ try {
       const picker = page.locator(project.webPatcher ? '#patch-version' : '#download-version')
       const versions = project.webPatcher?.versions || project.downloadVersions
       await picker.waitFor({ state: 'visible' })
+      const trail = page.locator('.project-detail .breadcrumb')
+      const checkTrail = async (name, home, catalog) => {
+        assert.equal(await trail.getAttribute('aria-label'), name)
+        assert.equal(await trail.getByRole('link', { name: home, exact: true }).getAttribute('href'), '#top')
+        assert.equal(await trail.getByRole('link', { name: catalog, exact: true }).getAttribute('href'), '#projects')
+        assert.equal(await trail.locator('[aria-current=page]').textContent(), await page.locator('main h1').textContent())
+        assert.ok(await trail.evaluate(el => el.scrollWidth <= el.clientWidth))
+      }
+      await checkTrail('Breadcrumb', 'Home', 'All projects')
       assert.equal(await picker.inputValue(), project.version, project.id)
       assert.equal(await page.locator('.detail-facts dd').first().innerText(), getStatusLabel(project.status, (_, en) => en))
       const gallery = page.locator('#project-media')
@@ -281,7 +290,17 @@ try {
       await picker.selectOption(project.version)
       await page.locator('.language-select').selectOption('ko')
       assert.equal(await picker.inputValue(), project.version)
+      await checkTrail('현재 위치', '홈', '프로젝트 목록')
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), project.id + ' overflow')
+      if (project === projects[0]) {
+        await trail.getByRole('link', { name: '프로젝트 목록' }).press('Enter')
+        await page.locator('#projects').waitFor()
+        assert.equal(new URL(page.url()).hash, '#projects')
+        await page.goBack()
+        await trail.getByRole('link', { name: '홈' }).click()
+        await page.locator('#top').waitFor()
+        assert.equal(new URL(page.url()).hash, '#top')
+      }
     }
     assert.deepEqual(errors, [])
     await page.close()

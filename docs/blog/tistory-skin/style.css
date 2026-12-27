@@ -289,3 +289,33 @@
   .page-nav :is(.far,.gap) { display: none; }
   .page-nav .page-position { display: block; width: 100%; text-align: center; margin-top: 10px; font-size: .84rem; color: var(--muted); }
 }
+
+.breadcrumb ol {
+  display: flex; align-items: center; margin: 0; padding: 0; list-style: none;
+  color: var(--muted); font-size: .9rem; font-weight: 600; line-height: 1.4;
+}
+.breadcrumb li { display: flex; align-items: center; min-width: 0; }
+.breadcrumb li + li::before {
+  content: ''; flex: none; width: 6px; height: 6px; margin: 0 14px 0 10px;
+  border: solid var(--muted); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
+}
+.breadcrumb a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: inherit; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere;
+}
+.breadcrumb li:first-child a {
+  justify-content: center; width: 44px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+}
+.breadcrumb li a:hover { color: var(--accent); border-color: currentColor; text-decoration: underline; text-underline-offset: 4px; }
+.breadcrumb a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.breadcrumb [aria-current] { flex: 1; color: var(--accent); font-weight: 750; }
+.breadcrumb [aria-current] span {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden; word-break: keep-all; overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .breadcrumb .all-posts:has(+ li .post-category) { display: none; }
+  .breadcrumb ol { font-size: .84rem; }
+  .breadcrumb li + li::before { margin: 0 10px 0 6px; }
+}
