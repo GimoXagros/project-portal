@@ -270,7 +270,10 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   const legacy = { ko: '/52', en: '/53' }
   const tags = [...document.querySelectorAll('.post-detail .tag-list a')]
   const originals = [...new Set(tags.map(a => /^en-of-([1-9]\d*)$/.exec(a.textContent.trim())?.[1]).filter(Boolean))]
-  const pair = Object.values(legacy).includes(path) ? legacy
+  // One English article covers six more Narikiri Dungeon 2 notes.
+  const nd2Sections = { 32: 'nd2-october', 33: 'nd2-saves', 38: 'nd2-input', 41: 'nd2-dialogue', 46: 'nd2-download', 55: 'nd2-v11d' }
+  const pair = nd2Sections[postId] ? { ko: path, en: '/91#' + nd2Sections[postId] }
+    : Object.values(legacy).includes(path) ? legacy
     : postId && originals.length === 1 && originals[0] !== postId ? { ko: '/' + originals[0], en: path } : null
 
   async function findEnglish() {
@@ -311,8 +314,10 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
       } catch { /* Keep the current article readable if the tag index is unavailable. */ }
       finally { select.disabled = false }
     }
-    if (pair) location.assign(pair[next])
-    else {
+    if (pair) {
+      const source = path === '/91' && next === 'ko' && Object.keys(nd2Sections).find(id => '#' + nd2Sections[id] === location.hash)
+      location.assign(source ? '/' + source + '?lang=ko' : pair[next])
+    } else {
       // The query also carries the choice when local storage is unavailable.
       const url = new URL(location.href)
       url.searchParams.set('lang',next)
