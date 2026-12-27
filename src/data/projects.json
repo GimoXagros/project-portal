@@ -1373,20 +1373,20 @@
     "id": "gba-narikiri2-kor",
     "demo": false,
     "title": "테일즈 오브 더 월드 나리키리 던전2",
-    "titleOriginal": "Tales of the World: Narikiri Dungeon 2 · v1.1g",
-    "subtitle": "일본판 AN9J 원본용 누적 한국어화 프리릴리즈",
-    "description": "FFR 팀의 기존 한국어 번역을 바탕으로 Xagros가 보완하는 GBA 한국어화 프로젝트입니다. 스테비아 의상실에서 옷 변화 재료 목록을 한 페이지씩 넘길 때 게임이 멈추던 문제를 고쳤습니다. 일반 아이템 목록에서도 긴 이름이 끝까지 표시됩니다. 일본어 원본에 직접 적용하는 8MiB 누적 패치입니다.",
+    "titleOriginal": "Tales of the World: Narikiri Dungeon 2 · v1.2",
+    "subtitle": "일본판 AN9J 원본용 누적 한국어화 정식판",
+    "description": "FFR 팀의 한국어 번역을 바탕으로 Xagros가 보완한 GBA 한국어화 정식판입니다. 원래 의상으로 돌아오면 TP가 지나치게 늘어나던 문제와 이전 저장 파일의 이름이 깨지던 문제를 고쳤습니다. 의상실에서 재료 목록을 넘길 때 중복 처리도 줄였습니다. 일본어 원본에 직접 적용하는 8MiB 누적 패치입니다.",
     "type": "korean-patch",
     "platform": [
       "Game Boy Advance"
     ],
-    "status": "beta",
-    "version": "v1.1g",
-    "releasePolicy": "latest-prerelease",
-    "releaseDate": "2026-12-23",
-    "lastUpdated": "2026-12-23",
+    "status": "released",
+    "version": "v1.2",
+    "releasePolicy": "latest-stable",
+    "releaseDate": "2026-12-27",
+    "lastUpdated": "2026-12-27",
     "repository": "https://github.com/GimoXagros/gba-narikiri2-kor",
-    "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1g",
+    "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.2",
     "issuesUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/issues",
     "homepage": "",
     "coverImage": "",
@@ -1423,6 +1423,9 @@
       }
     ],
     "features": [
+      "의상을 바꿨다가 원래 의상으로 돌아올 때 TP가 과도하게 늘어나는 오류 수정",
+      "이전 저장 파일의 영문 이름과 회복 아이템 사용 후 이름 표시 오류 수정",
+      "의상실 재료 목록에서 같은 글자를 반복해서 찾고 복사하는 작업 축소",
       "옷 변화 재료를 한 페이지씩 넘길 때 발생하던 멈춤 수정",
       "셀시우스·다오스·왈큐레의 대화창 이름 복구",
       "가디언·파수꾼 도적·정보상·행상인·탑의 파수꾼 이름 복구",
@@ -1475,8 +1478,8 @@
         "value": "a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7"
       },
       {
-        "label": "v1.1g 결과 (8388608 bytes) SHA-256",
-        "value": "f10e4fb0b4b58e4b9c657deb56d897e47746b6569ef38a906889d560c100f5a0"
+        "label": "v1.2 결과 (8388608 bytes) SHA-256",
+        "value": "73212b6a2c94f4f0ec28881f3bf1abe04b80bf52c68aaad7005635bfe939ce82"
       }
     ],
     "tags": [
@@ -1492,8 +1495,33 @@
       "engine": "RomPatcher.js",
       "engineVersion": "v3.2.1",
       "format": "BPS",
-      "defaultVersion": "v1.1g",
+      "defaultVersion": "v1.2",
       "versions": [
+        {
+          "version": "v1.2",
+          "title": "v1.2 — 정식판 공개와 TP·이름 표시 오류 수정",
+          "summary": "원래 의상으로 돌아오면 TP가 지나치게 늘어나던 문제와 이전 저장 파일의 이름이 깨지던 문제를 고쳤습니다. 의상실에서 재료 목록을 넘길 때 중복 처리도 줄였습니다.",
+          "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.2",
+          "releaseDate": "2026-12-27",
+          "prerelease": false,
+          "source": {
+            "label": "AN9J 일본판 원본",
+            "size": 8388608,
+            "sha256": "a92c0f6dbb5c013b47b7178e23d81663e3952a10df7b1f68967ebf7bb3b98eb7"
+          },
+          "patch": {
+            "filename": "Xagros_Narikiri2_KOR_v1.2.bps",
+            "path": "patches/gba-narikiri2-kor/v1.2/Xagros_Narikiri2_KOR_v1.2.bps",
+            "url": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/download/v1.2/Xagros_Narikiri2_KOR_v1.2.bps",
+            "size": 383515,
+            "sha256": "03c0f8001499de4798f44f2b8227c947fabea82c25a1add2ac16ccb7bb9d1a3d"
+          },
+          "output": {
+            "filename": "Xagros_Narikiri2_KOR_v1.2.gba",
+            "size": 8388608,
+            "sha256": "73212b6a2c94f4f0ec28881f3bf1abe04b80bf52c68aaad7005635bfe939ce82"
+          }
+        },
         {
           "version": "v1.1g",
           "title": "v1.1g — 옷 변화 목록 멈춤과 아이템 이름 잘림 수정",

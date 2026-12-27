@@ -864,5 +864,15 @@
       "It is because the text left on the screen is covered with a new letter.",
       "Now check the previous screen and the next screen's character compartment, and the directional key and L·R button figure enter the can leave it separately."
     ]
+  },
+  "gba-narikiri2-kor-v1-2": {
+    "title": "Stable release with fixes for TP and character names",
+    "summary": "Fixed excessive TP gains when switching back to a previous costume and garbled names in older saves. The clothing shop now skips redundant work when paging through materials.",
+    "changes": [
+      "Fixed excessive TP gains when switching back to the original costume.",
+      "Fixed English names loaded from older saves and names displayed after using recovery items.",
+      "Reduced repeated character lookups and copies in the clothing shop materials list.",
+      "The resulting 8 MiB ROM is identical to RC10."
+    ]
   }
 }

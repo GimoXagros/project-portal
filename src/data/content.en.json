@@ -450,5 +450,14 @@
   "이번 r15-rc1은 실기 확인 전 시험판입니다.": "This r15-rc1 is a trial version before checking. (Machine translation)",
   "v1.3c 프리릴리스": "v1.3c pre-release",
   "아이템이나 의상 목록을 넘길 때 이전 줄과 새 줄의 글자가 잠깐 섞이는 현상을 고쳤습니다.": "When overloading the item or costume list, the old line and the new line of letters were just mixed. (Machine translation)",
-  "v1.3c 결과 SHA-256": "v1.3c output SHA-256"
+  "v1.3c 결과 SHA-256": "v1.3c output SHA-256",
+  "v1.2 — 정식판 공개와 TP·이름 표시 오류 수정": "v1.2 — Stable release with fixes for TP and character names",
+  "원래 의상으로 돌아오면 TP가 지나치게 늘어나던 문제와 이전 저장 파일의 이름이 깨지던 문제를 고쳤습니다. 의상실에서 재료 목록을 넘길 때 중복 처리도 줄였습니다.": "Fixed excessive TP gains when switching back to a previous costume and garbled names in older saves. The clothing shop now skips redundant work when paging through materials.",
+  "의상을 바꿨다가 원래 의상으로 돌아올 때 TP가 과도하게 늘어나는 오류 수정": "Fixed excessive TP gains when switching back to the original costume.",
+  "이전 저장 파일의 영문 이름과 회복 아이템 사용 후 이름 표시 오류 수정": "Fixed English names loaded from older saves and names displayed after using recovery items.",
+  "의상실 재료 목록에서 같은 글자를 반복해서 찾고 복사하는 작업 축소": "Reduced repeated character lookups and copies in the clothing shop materials list.",
+  "RC10과 동일한 8MiB 결과 ROM 유지": "The resulting 8 MiB ROM is identical to RC10.",
+  "일본판 AN9J 원본용 누적 한국어화 정식판": "Stable cumulative Korean patch for the Japanese AN9J ROM",
+  "FFR 팀의 한국어 번역을 바탕으로 Xagros가 보완한 GBA 한국어화 정식판입니다. 원래 의상으로 돌아오면 TP가 지나치게 늘어나던 문제와 이전 저장 파일의 이름이 깨지던 문제를 고쳤습니다. 의상실에서 재료 목록을 넘길 때 중복 처리도 줄였습니다. 일본어 원본에 직접 적용하는 8MiB 누적 패치입니다.": "This stable GBA patch builds on Team FFR’s Korean translation with updates by Xagros. Fixed excessive TP gains when switching back to a previous costume and garbled names in older saves. The clothing shop now skips redundant work when paging through materials. Apply the cumulative patch directly to the Japanese original to produce an 8 MiB ROM.",
+  "v1.2 결과 (8388608 bytes) SHA-256": "v1.2 output (8388608 bytes) SHA-256"
 }

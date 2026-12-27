@@ -3,6 +3,21 @@
   "displayName": "테일즈 오브 더 월드 나리키리 던전2",
   "entries": [
     {
+      "id": "gba-narikiri2-kor-v1-2",
+      "version": "v1.2",
+      "date": "2026-12-27",
+      "title": "v1.2 — 정식판 공개와 TP·이름 표시 오류 수정",
+      "summary": "원래 의상으로 돌아오면 TP가 지나치게 늘어나던 문제와 이전 저장 파일의 이름이 깨지던 문제를 고쳤습니다. 의상실에서 재료 목록을 넘길 때 중복 처리도 줄였습니다.",
+      "changes": [
+        "의상을 바꿨다가 원래 의상으로 돌아올 때 TP가 과도하게 늘어나는 오류 수정",
+        "이전 저장 파일의 영문 이름과 회복 아이템 사용 후 이름 표시 오류 수정",
+        "의상실 재료 목록에서 같은 글자를 반복해서 찾고 복사하는 작업 축소",
+        "RC10과 동일한 8MiB 결과 ROM 유지"
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.2",
+      "status": "release"
+    },
+    {
       "id": "gba-narikiri2-kor-v1-1g",
       "version": "v1.1g",
       "date": "2026-12-23",
