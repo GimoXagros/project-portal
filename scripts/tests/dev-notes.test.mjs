@@ -2,8 +2,17 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Readable } from 'node:stream'
 import { fetchPosts, readPosts, syncNotes } from '../sync-dev-notes.mjs'
+import { isNoteUrl } from '../validate-data.mjs'
 
 const blog = 'https://gimoxagros.tistory.com'
+test('only English notes can deep-link to a section of a numeric Tistory post', () => {
+  assert.ok(isNoteUrl(blog + '/91#nd2-v11d', 'devNoteEnUrl'))
+  assert.ok(!isNoteUrl(blog + '/55#nd2-v11d', 'devNoteUrl'))
+  for (const suffix of ['/0#notes', '/91?', '/91#', '/91#a#b', '/91#/en', '.example/91#notes']) {
+    assert.ok(!isNoteUrl(blog + suffix, 'devNoteEnUrl'))
+  }
+})
+
 const releaseUrl = 'https://github.com/GimoXagros/GameYob/releases/tag/v0.5.14'
 const post = (id, tags = [], links = [releaseUrl], category = '개발 기록') => `<item>
   <title>${tags.length ? 'Development notes' : '개발 기록'}</title><link>${blog}/${id}</link>

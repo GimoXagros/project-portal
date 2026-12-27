@@ -7,6 +7,13 @@ import { downloadItems, expectedAssetUrl, prereleaseRecord, releaseIdentity, rel
 import { githubRepository } from '../src/utils/reports.js'
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)))
+
+export function isNoteUrl(url, field) {
+  // Consolidated translations link to sections. Korean links get ?lang=ko at render time.
+  return typeof url === 'string' && (field === 'devNoteEnUrl' || !url.includes('#')) &&
+    /^https:\/\/gimoxagros\.tistory\.com\/[1-9]\d*(?:#[a-z][a-z0-9]*(?:-[a-z0-9]+)*)?$/.test(url)
+}
+
 // The CLI and offline tests use the same complete static validation path.
 export function validateData(projectsOverride) {
   const projectsFile = join(root, 'src', 'data', 'projects.json')
@@ -238,7 +245,6 @@ export function validateData(projectsOverride) {
   const changelogProjectIds = new Set()
   const noteGroups = new Set(['general', 'portal'])
   const noteUrls = new Set()
-  const noteUrl = /^https:\/\/gimoxagros\.tistory\.com\/[1-9]\d*$/
 
   for (const file of changelogFiles) {
     const filePath = join(changelogDir, file)
@@ -286,7 +292,7 @@ export function validateData(projectsOverride) {
       previousDate = entry.date
       if (entry.releaseUrl && !remote.test(entry.releaseUrl)) fail(relativeFile, changelog.projectId, `${entry.id}의 releaseUrl은 https://로 시작해야 합니다.`)
       for (const field of ['devNoteUrl', 'devNoteEnUrl']) {
-        if (entry[field] && !noteUrl.test(entry[field])) fail(relativeFile, changelog.projectId, `${entry.id}의 ${field}은 확인된 티스토리 글 주소여야 합니다.`)
+        if (entry[field] && !isNoteUrl(entry[field], field)) fail(relativeFile, changelog.projectId, `${entry.id}의 ${field}은 확인된 티스토리 글 주소여야 합니다.`)
         if (entry[field]) noteUrls.add(entry[field])
       }
       if (entry.status !== undefined && !['release', 'beta', 'prerelease'].includes(entry.status)) fail(relativeFile, changelog.projectId, `${entry.id}.status: actual=${JSON.stringify(entry.status)} expected=release, beta or prerelease`)
@@ -304,8 +310,10 @@ export function validateData(projectsOverride) {
     }
     for (const note of notes) {
       if (!note.ko?.trim() || !note.en?.trim()) fail(relatedFile, group, '두 언어의 링크 제목이 필요합니다.')
-      for (const url of [note.devNoteUrl, ...(note.devNoteEnUrl ? [note.devNoteEnUrl] : [])]) {
-        if (!noteUrl.test(url) || noteUrls.has(url)) fail(relatedFile, group, `잘못되거나 중복된 개발 기록 주소: ${url}`)
+      for (const field of ['devNoteUrl', 'devNoteEnUrl']) {
+        const url = note[field]
+        if (field === 'devNoteEnUrl' && !url) continue
+        if (!isNoteUrl(url, field) || noteUrls.has(url)) fail(relatedFile, group, `잘못되거나 중복된 개발 기록 주소: ${url}`)
         noteUrls.add(url)
       }
     }

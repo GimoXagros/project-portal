@@ -90,11 +90,13 @@
   "gba-narikiri2-kor-v1-1": [
     {
       "devNoteUrl": "https://gimoxagros.tistory.com/38",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/91#nd2-input",
       "ko": "v1.1에서 최적화를 되돌린 이유",
       "en": "Why some optimizations were reverted in v1.1"
     },
     {
       "devNoteUrl": "https://gimoxagros.tistory.com/33",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/91#nd2-saves",
       "ko": "저장 검증 결과와 메뉴 지연 수치 읽기",
       "en": "Interpreting save tests and menu latency"
     },

@@ -83,7 +83,8 @@
         "ko": "https://gimoxagros.tistory.com/58",
         "en": "https://gimoxagros.tistory.com/59"
       },
-      "devNoteUrl": "https://gimoxagros.tistory.com/55"
+      "devNoteUrl": "https://gimoxagros.tistory.com/55",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/91#nd2-v11d"
     },
     {
       "id": "gba-narikiri2-kor-v1-1c",
@@ -130,6 +131,7 @@
       ],
       "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1a",
       "devNoteUrl": "https://gimoxagros.tistory.com/46",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/91#nd2-download",
       "status": "prerelease"
     },
     {
@@ -148,6 +150,7 @@
       ],
       "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1a",
       "devNoteUrl": "https://gimoxagros.tistory.com/41",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/91#nd2-dialogue",
       "status": "prerelease"
     },
     {
@@ -167,7 +170,8 @@
       ],
       "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1",
       "status": "release",
-      "devNoteUrl": "https://gimoxagros.tistory.com/32"
+      "devNoteUrl": "https://gimoxagros.tistory.com/32",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/91#nd2-october"
     },
     {
       "id": "narikiri2-v1-0",
