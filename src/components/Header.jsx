@@ -1,10 +1,17 @@
 import { useLanguage } from '../hooks/useLanguage'
 import GithubIcon from './icons/GithubIcon'
 import { useEffect, useRef, useState } from 'react'
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, CircleHelp, History, House, Info, LayoutGrid, Menu, MessageSquare, Moon, Sun, X } from 'lucide-react'
 import { assetUrl } from '../utils/projectMeta'
 
-const navigation = [['홈', '#top', 'Home'], ['프로젝트', '#projects', 'Projects'], ['업데이트', '#/updates', 'Updates'], ['제보', '#reports', 'Reports'], ['소개', '#about', 'About'], ['FAQ', '#faq', 'FAQ']]
+const navigation = [
+  ['홈', '#top', 'Home', House],
+  ['프로젝트', '#projects', 'Projects', LayoutGrid],
+  ['업데이트', '#/updates', 'Updates', History],
+  ['제보', '#reports', 'Reports', MessageSquare],
+  ['소개', '#about', 'About', Info],
+  ['FAQ', '#faq', 'FAQ', CircleHelp],
+]
 const themeKey = 'project-portal-theme'
 function savedTheme() {
   try { const value = localStorage.getItem(themeKey); return ['light', 'dark'].includes(value) ? value : null } catch { return null }
@@ -47,7 +54,7 @@ export default function Header({ site, routeType, pageKey, onNavigateHome }) {
 
   useEffect(() => {
     if (routeType !== 'home' || !window.IntersectionObserver) return undefined
-    const sections = ['top', 'projects', 'reports', 'about', 'faq'].map((id) => document.getElementById(id)).filter(Boolean)
+    const sections = ['top', 'projects', 'updates', 'reports', 'about', 'faq'].map((id) => document.getElementById(id)).filter(Boolean)
     const update = () => {
       if (performance.now() < spyLock.current) return
       const current = sections.filter((node) => node.getBoundingClientRect().top <= window.innerHeight * .3).at(-1)
@@ -68,25 +75,54 @@ export default function Header({ site, routeType, pageKey, onNavigateHome }) {
   }, [routeType, pageKey])
 
   useEffect(() => {
-    const close = (returnFocus = false) => { setOpen(false); if (returnFocus) menuButton.current?.focus() }
-    const keydown = (event) => { if (event.key === 'Escape' && open) close(true) }
-    const outside = (event) => { if (open && !headerRef.current?.contains(event.target)) close(headerRef.current?.querySelector('.mobile-nav')?.contains(document.activeElement)) }
-    const routeChanged = () => close(false)
-    const resized = () => { if (window.innerWidth > 1024) close(false) }
+    if (!open) return
+    const close = () => setOpen(false)
+    const keydown = (event) => {
+      if (event.key !== 'Escape') return
+      close()
+      menuButton.current?.focus()
+    }
+    const outside = (event) => {
+      if (!headerRef.current?.contains(event.target)) close()
+    }
+    const desktop = matchMedia('(min-width: 1025px)')
     document.addEventListener('keydown', keydown)
     document.addEventListener('pointerdown', outside)
-    window.addEventListener('hashchange', routeChanged)
-    window.addEventListener('resize', resized)
-    return () => { document.removeEventListener('keydown', keydown); document.removeEventListener('pointerdown', outside); window.removeEventListener('hashchange', routeChanged); window.removeEventListener('resize', resized) }
+    document.addEventListener('focusin', outside)
+    window.addEventListener('hashchange', close)
+    desktop.addEventListener('change', close)
+    return () => {
+      document.removeEventListener('keydown', keydown)
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+      window.removeEventListener('hashchange', close)
+      desktop.removeEventListener('change', close)
+    }
   }, [open])
 
-  const follow = (href) => {
+  const current = (href) => {
+    if (routeType === 'home') return (section === '#updates' ? '#/updates' : section) === href ? 'location' : undefined
+    if (routeType === 'project' && href === '#projects') return 'location'
+    if (routeType.startsWith('updates') && href === '#/updates') return 'page'
+  }
+  const closeLinks = () => {
     if (open) menuButton.current?.focus()
     setOpen(false)
+  }
+  const follow = (href) => {
+    closeLinks()
     if (!href.startsWith('#/')) { spyLock.current = performance.now() + 500; setSection(href) }
     onNavigateHome(href)
   }
-  const current = (href) => href === '#/updates' ? (routeType.startsWith('updates') ? 'page' : undefined) : (routeType === 'home' && section === href ? 'location' : undefined)
+  const links = <>
+    {navigation.map(([label, href, english, Icon]) => <button type="button" aria-current={current(href)} key={href} onClick={() => follow(href)}>
+      <Icon className="nav-symbol" size={18} aria-hidden="true" />{t(label, english)}
+    </button>)}
+    <div className="nav-external">
+      <a href={site.blogUrl + '?lang=' + language} onClick={closeLinks}>{t('블로그', 'Blog')} <ArrowUpRight size={15} aria-hidden="true" /></a>
+      {site.githubUrl && <a href={site.githubUrl} target="_blank" rel="noreferrer" onClick={closeLinks}><GithubIcon size={16} aria-hidden="true" /> GitHub</a>}
+    </div>
+  </>
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
     explicitTheme.current = true
@@ -98,10 +134,7 @@ export default function Header({ site, routeType, pageKey, onNavigateHome }) {
     <button className="brand brand-button" type="button" onClick={() => follow('#top')} aria-label={site.name + t(' 홈', ' home')}>
       <img className="archive-icon" src={assetUrl('assets/branding/ICO_rev.1.png')} width="36" height="36" alt="" /><strong>{site.name}</strong>
     </button>
-    <nav className="desktop-nav" aria-label={t('주요 메뉴', 'Main navigation')}>
-      {navigation.map(([label, href, english]) => <button type="button" className={current(href) ? 'active' : ''} aria-current={current(href)} key={href} onClick={() => follow(href)}>{t(label, english)}</button>)}
-      {site.githubUrl && <a href={site.githubUrl} target="_blank" rel="noreferrer"><GithubIcon size={16} aria-hidden="true" /> GitHub</a>}
-    </nav>
+    <nav className="desktop-nav" aria-label={t('주요 메뉴', 'Main navigation')}>{links}</nav>
     <div className="header-actions">
       <select className="language-select" aria-label="언어 / Language" value={language} onChange={event => changeLanguage(event.target.value)}>
         <option value="ko" lang="ko">한국어</option>
@@ -114,10 +147,7 @@ export default function Header({ site, routeType, pageKey, onNavigateHome }) {
         {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
       </button>
     </div>
-    <nav className="mobile-nav" data-open={open} inert={!open} aria-hidden={!open} id="mobile-menu" aria-label={t('모바일 메뉴', 'Mobile navigation')}>
-      {navigation.map(([label, href, english]) => <button type="button" aria-current={current(href)} key={href} onClick={() => follow(href)}>{t(label, english)}<span aria-hidden="true">↘</span></button>)}
-      {site.githubUrl && <a href={site.githubUrl} target="_blank" rel="noreferrer" onClick={() => { setOpen(false); menuButton.current?.focus() }}>GitHub <span aria-hidden="true">↗</span></a>}
-    </nav>
+    <nav className="mobile-nav" data-open={open} inert={!open} aria-hidden={!open} id="mobile-menu" aria-label={t('모바일 메뉴', 'Mobile navigation')}>{links}</nav>
     <div className="scroll-progress" aria-hidden="true" />
   </header>
 }

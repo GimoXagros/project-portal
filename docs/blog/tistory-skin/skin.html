@@ -32,8 +32,30 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   <a class="skip-link" href="#content">본문 바로가기</a>
   <header class="gx-header"><div class="gx-shell header-inner">
     <a class="brand" href="[##_blog_link_##]"><img class="brand-mark brand-icon" src="https://gimoxagros.github.io/project-portal/assets/branding/ICO_rev.1.png" width="48" height="48" alt="" aria-hidden="true"><strong>Sodam's <span>Project Archive</span></strong></a>
-    <nav class="gx-nav" aria-label="주요 메뉴"><a href="https://gimoxagros.github.io/project-portal/#projects">웹 포털</a><details class="journal-menu"><summary>기록</summary><div class="journal-submenu"><a href="/category/프로젝트 안내">프로젝트 안내</a><a href="/category/설치·사용 가이드">가이드</a><a href="/category/개발 기록">개발기록</a><a href="/category/콘텐츠 제작 기록">콘텐츠 제작기록</a></div></details><a href="https://gimoxagros.github.io/project-portal/#reports">제보</a><a href="https://github.com/GimoXagros">GitHub ↗</a></nav>
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="밝은 테마로 변경">◐</button>
+    <nav class="gx-nav" id="gx-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/category/개발 기록">개발 기록</a>
+      <details class="journal-menu">
+        <summary>더 보기</summary>
+        <div class="journal-submenu">
+          <a href="/category/프로젝트 안내">프로젝트 안내</a>
+          <a href="/category/설치·사용 가이드">설치·사용 가이드</a>
+          <a href="/category/콘텐츠 제작 기록">콘텐츠 제작 기록</a>
+          <a href="/category">전체 글</a>
+        </div>
+      </details>
+      <div class="gx-external">
+        <a href="https://gimoxagros.github.io/project-portal/#projects">웹 포털 <span aria-hidden="true">↗</span></a>
+        <a href="https://gimoxagros.github.io/project-portal/#reports">제보 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/GimoXagros">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+    <div class="gx-actions">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="밝은 테마로 변경">◐</button>
+      <button class="gx-menu" type="button" aria-controls="gx-nav" aria-label="메뉴" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M5 5l14 14M5 19L19 5"/></svg>
+      </button>
+    </div>
   </div></header>
   <div class="archive-notice"><div class="gx-shell"><span>ARCHIVE NOTE</span><p>블로그에서 사용 방법을 읽고, 포털에서 버전을 선택해 다운로드하거나 웹 패치를 적용하세요.</p></div></div>
   <div class="gx-shell archive-find"><nav aria-label="글 찾기"><a href="/2">처음 오셨나요? 주제별 읽기</a><a href="/category">전체 글</a></nav><s_search><div class="archive-search" role="search"><label for="archive-search-input">블로그 글 검색</label><input id="archive-search-input" type="search" name="[##_search_name_##]" value="[##_search_text_##]" placeholder="예: 저장 검증, 프롬프트" onkeypress="if(event.keyCode==13){[##_search_onclick_submit_##]}"><button type="button" onclick="[##_search_onclick_submit_##]">검색</button></div></s_search></div>
@@ -74,7 +96,6 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
 </s_t3>
 <script>
 (function(){
-  var portal='https://gimoxagros.github.io/project-portal/';
   var theme=document.getElementById('theme-toggle');
   function themeLabel(){theme.setAttribute('aria-label',document.documentElement.dataset.theme==='dark'?'밝은 테마로 변경':'어두운 테마로 변경')}
   themeLabel();theme.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('gx-blog-theme',next)}catch(e){}themeLabel()});
@@ -83,7 +104,52 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
 </script>
 
 <script>
-(function(){var menu=document.querySelector(".journal-menu");if(!menu)return;document.addEventListener("click",function(e){if(!menu.contains(e.target))menu.open=false});menu.addEventListener("keydown",function(e){if(e.key==="Escape"){menu.open=false;menu.querySelector("summary").focus()}});})();
+(() => {
+  const header = document.querySelector('.gx-header')
+  const nav = header.querySelector('.gx-nav')
+  const actions = header.querySelector('.gx-actions')
+  const toggle = header.querySelector('.gx-menu')
+  const more = nav.querySelector('.journal-menu')
+  const small = matchMedia('(max-width: 1024px)')
+  const path = document.querySelector('.post-detail header a')?.pathname || location.pathname
+  const current = Array.from(nav.querySelectorAll('a')).find(a =>
+    a.origin === location.origin && a.pathname === path)
+  current?.setAttribute('aria-current', path === location.pathname ? 'page' : 'location')
+
+  function display(open) {
+    toggle.setAttribute('aria-expanded', String(open))
+    nav.hidden = small.matches && !open
+    more.open = small.matches
+  }
+  function layout() {
+    toggle.hidden = !small.matches
+    if (small.matches) actions.after(nav)
+    else actions.before(nav)
+    display(false)
+  }
+  layout()
+  small.addEventListener('change', layout)
+  toggle.addEventListener('click', () => display(nav.hidden))
+  function outside(event) {
+    if (!header.contains(event.target)) display(false)
+    else if (!small.matches && !more.contains(event.target)) more.open = false
+  }
+  document.addEventListener('click', outside)
+  document.addEventListener('focusin', outside)
+  header.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return
+    if (small.matches && !nav.hidden) {
+      display(false)
+      toggle.focus()
+    } else if (!small.matches && more.open) {
+      more.open = false
+      more.querySelector('summary').focus()
+    }
+  })
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) display(false)
+  })
+})()
 </script>
 <script>
 /* Progressive reading tools. Original article text and existing IDs stay intact. */
@@ -230,7 +296,6 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   document.documentElement.lang = language
   const select = document.createElement('select')
   select.setAttribute('aria-label', '언어 / Language')
-  select.style.cssText = 'font:inherit;font-size:.85rem;color:inherit;background:var(--paper);border:1px solid currentColor;border-radius:.5rem;padding:.3rem;max-width:6rem'
   select.add(new Option('한국어','ko'))
   select.add(new Option('English','en'))
   select.value = language
@@ -260,6 +325,12 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   if (!pair && query === active) { try { localStorage.setItem(key,active) } catch {} }
   select.value = active
   document.documentElement.lang = active
+  document.querySelectorAll('.gx-nav a').forEach(link => {
+    if (link.origin !== location.origin && link.origin !== 'https://gimoxagros.github.io') return
+    const url = new URL(link.href)
+    url.searchParams.set('lang', active)
+    link.href = url
+  })
   if (document.body.id === 'tt-body-index') {
     const shelf = document.createElement('iframe')
     shelf.id = 'gx-cartridges'
@@ -435,7 +506,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   document.documentElement.classList.remove('gx-filtering')
   if (active !== 'en') return
   const words = {
-    '웹 포털':'Project portal','제보':'Feedback','기록':'Journal','개발기록':'Development notes','콘텐츠 제작기록':'Creative journal','가이드':'Guides',
+    '홈':'Home','더 보기':'More','메뉴':'Menu','웹 포털':'Project portal','제보':'Feedback','기록':'Journal','개발기록':'Development notes','콘텐츠 제작기록':'Creative journal','가이드':'Guides',
     '소담의 작업 자료실':"Sodam’s archive",'블로그에서 사용 방법을 읽고, 포털에서 버전을 선택해 다운로드하거나 웹 패치를 적용하세요.':'Read the guides here, then visit the portal to choose a version, download a release or apply a patch.',
     '본문 바로가기':'Skip to content','주요 메뉴':'Main navigation','개발 기록':'Development notes','콘텐츠 제작 기록':'Creative journal','이용 안내':'Guides','프로젝트 안내':'Project guides','설치·사용 가이드':'Setup and usage','글 찾기':'Find articles','처음 오셨나요? 주제별 읽기':'Start here: browse by topic','전체 글':'All posts','블로그 글 검색':'Search the blog','예: 저장 검증, 프롬프트':'Search topics or titles','검색':'Search',
     '소담의 작업 노트':"Sodam’s notebook",'레트로 게임과':'Retro games and','AI 제작 기록':'AI creations','한국어 패치와 개발 도구, 소담의 AI 이미지 제작 과정을 모았습니다. 사용 방법부터 수정 과정과 확인한 한계까지, 필요한 주제에서 읽어 보세요.':'Explore Korean game patches, emulator development and AI tools. See what changed, how I tested it and which questions remain open.',

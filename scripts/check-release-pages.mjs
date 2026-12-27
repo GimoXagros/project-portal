@@ -20,6 +20,22 @@ try {
     // Keep the checks isolated from GitHub issues, video embeds and analytics.
     await page.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort())
     await page.goto(base + '?lang=ko', { waitUntil: 'domcontentloaded' })
+    const header = page.locator('.topbar')
+    const menu = header.locator('.menu-button')
+    const nav = header.locator('nav:visible')
+    if (width === 390) {
+      await menu.click()
+      await page.keyboard.press('Tab')
+      assert.equal(await nav.locator(':focus').count(), 1)
+      await page.keyboard.press('Escape')
+      assert.equal(await menu.getAttribute('aria-expanded'), 'false')
+      assert.equal(await header.locator('.menu-button:focus').count(), 1)
+      await menu.click()
+    }
+    assert.equal(await nav.getByRole('link', { name: '블로그' }).getAttribute('href'), 'https://gimoxagros.tistory.com/?lang=ko')
+    await nav.getByRole('button', { name: '프로젝트', exact: true }).click()
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false')
+    await page.waitForURL('**#projects')
     const drawer = page.frameLocator('.cartridge-drawer')
     await page.locator('.cartridge-drawer').scrollIntoViewIfNeeded()
     const slots = drawer.getByRole('button')

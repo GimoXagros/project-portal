@@ -38,10 +38,8 @@ body,.site-shell,.topbar,.mobile-nav,.project-card,.detail-section,.filters,.faq
 }
 .topbar[data-scrolled='true'] { border-bottom-color: var(--line-strong); box-shadow: 0 4px 12px #201c1814; backdrop-filter: blur(10px); }
 .scroll-progress { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent); transform: scaleX(var(--scroll-progress,0)); transform-origin: left; pointer-events: none; }
-.mobile-nav { top: 100%; visibility: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity var(--motion-fast),transform var(--motion-fast) var(--ease-out),visibility 0s var(--motion-fast),background-color var(--motion-fast); }
+.mobile-nav { visibility: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity var(--motion-fast),transform var(--motion-fast) var(--ease-out),visibility 0s var(--motion-fast),background-color var(--motion-fast); }
 .mobile-nav[data-open='true'] { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
-.mobile-nav [aria-current] { color: var(--accent-strong); }
-.mobile-nav button > span,.mobile-nav a > span { padding: 0; border: 0; }
 .theme-button > span { display: grid; animation: theme-turn var(--motion-fast) var(--ease-out); }
 .faq-list details[open] > p { animation: archive-enter var(--motion-fast) var(--ease-out); }
 .search-field:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }

@@ -7,9 +7,14 @@
   .detail-layout { grid-template-columns: minmax(0,1fr) 240px; gap: 44px; }
 }
 
+@media (min-width: 1025px) and (max-width: 1130px) {
+  .topbar .brand { max-width: 188px; text-align: left; font-size: .9rem; }
+}
 @media (max-width: 1024px) {
   .section-pad { padding-top: 64px; padding-bottom: 64px; }
   .desktop-nav { display: none; }
+  .topbar .icon-button { width: 44px; height: 44px; }
+  .language-select { min-height: 44px; }
   .menu-button { display: grid; }
   .detail-hero-grid { grid-template-columns: minmax(0,1fr) 220px; gap: 45px; }
   .detail-cover { min-height: 270px; }
@@ -22,9 +27,8 @@
 @media (max-width: 768px) {
   .site-shell { background: var(--paper); }
   .topbar { height: 64px; }
-  .mobile-nav { top: 64px; }
   .brand { gap: 7px; text-align: left; }
-  .brand strong { font-size: .84rem; line-height: 1.2; max-width: 150px; }
+  .brand strong { font-size: .84rem; line-height: 1.2; max-width: 112px; text-wrap: balance; }
   .hero { grid-template-columns: minmax(0,1fr); padding: 34px 6vw 0; gap: 24px; }
   .hero h1 { font-size: clamp(2.2rem,10vw,3.6rem); margin: 12px 0; }
   .hero-copy { font-size: .95rem; }
@@ -58,7 +62,7 @@
 
 @media (max-width: 520px) {
   .section-pad { padding: 48px 20px; }
-  .topbar { padding: 0 16px; }
+  .topbar { padding: 0 12px; gap: 4px; }
   .brand span { width: 34px; height: 34px; }
   .project-cover { min-height: 180px; }
   .filter-bottom label { width: 100%; align-items: flex-start; flex-direction: column; }
@@ -81,7 +85,8 @@
   .brand strong { max-width: 118px; font-size: .72rem; }
   .hero-actions .button { gap: 4px; padding-inline: 9px; font-size: .82rem; }
   .hero h1 { font-size: 10.5vw; }
-  .header-actions { gap: 3px; }.icon-button { width: 36px; height: 36px; }
+  .header-actions { gap: 3px; }
+  .topbar .archive-icon { flex-basis: 30px; width: 30px; height: 30px; }
   .mode-label { font-size: .76rem; }
   .section-heading h2 { font-size: 2.1rem; }
   .footer { grid-template-columns: 1fr; }.footer-actions { grid-column: 1; grid-row: 3; }.footer-meta { grid-column: 1; }
@@ -131,5 +136,4 @@
 
 @media (max-width: 520px) {
   .topbar .brand { min-width: 0; margin-right: 4px; }
-  .topbar .brand img, .header-actions { flex-shrink: 0; }
 }
