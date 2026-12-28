@@ -247,14 +247,14 @@
   },
   "gba-narikiri2-kor-v1-1d": {
     "title": "Quest text and battle results",
-    "summary": "This cumulative patch produces an 8 MiB file from the Japanese original. It revises quest names and objectives and restores Japanese battle-result graphics, including LEVEL UP! Reapply the replacement patch to the original; its output SHA-256 begins with c3d13c14.",
+    "summary": "Revised quest names and objectives and restored the original battle results graphics, including LEVEL UP! These changes are included in v1.2.",
     "changes": [
       "Revised quest names and objective text.",
       "Restored TARGET, HIT, BONUS, EXP, GALD and LEVEL UP! graphics on the battle and rewards screens.",
       "Corrected six entries in the costume catalog.",
       "The public release records checks of three quests in mGBA.",
       "Fixed a freeze in VBA-M when pressing SELECT in the first town.",
-      "If you downloaded v1.1d earlier, patch the original Japanese ROM again. The replacement output's SHA-256 starts with c3d13c14.",
+      "The replacement v1.1d build restored the level-up graphic. Its output SHA-256 begins with c3d13c14.",
       "My Boy! Premium and physical hardware still need testing."
     ]
   },
@@ -874,12 +874,19 @@
   },
   "gba-narikiri2-kor-v1-2": {
     "title": "Stable release with fixes for TP and character names",
-    "summary": "Fixed excessive TP gains when switching back to a previous costume and garbled names in older saves. The clothing shop now skips redundant work when paging through materials.",
+    "summary": "Includes all fixes from v1.1a through v1.1g. Restoring the original costume no longer grants excess TP, and names display correctly in the tested dialogues and menus. The clothing shop now skips redundant work when paging through materials.",
     "changes": [
       "Fixed excessive TP gains when switching back to the original costume.",
-      "Fixed English names loaded from older saves and names displayed after using recovery items.",
+      "Fixed names in dialogue and in menus after using recovery items. Lowercase letters in some older names can still appear as Korean characters in battle.",
       "Reduced repeated character lookups and copies in the clothing shop materials list.",
-      "The resulting 8 MiB ROM is identical to RC10."
+      "The resulting 8 MiB ROM is identical to RC10.",
+      "v1.1a · Corrected 552 of 597 dialogue lines and descriptions reviewed. Fixed a dialogue box that pushed the next line upward.",
+      "v1.1b · Halved word spacing in dialogue and supported small text. Improved the No button and list rendering.",
+      "v1.1c · Moved the skill button settings title down four pixels to give it a top margin.",
+      "v1.1d · Fixed garbled quest objectives and battle information, six costume names and a VBA-M freeze when pressing SELECT in the first town. Restored the original battle and reward graphics.",
+      "v1.1e · Restored five NPC names and aligned Intelligence values in the status screen and the costume and monster guides.",
+      "v1.1f · Restored the names of Celsius, Dhaos and Valkyrie in dialogue.",
+      "v1.1g · Fixed freezes in the costume materials and battle monster lists, clipped item names and incorrect name lengths in job selection."
     ]
   },
   "ai-work-skills-v2026-12-27-1": {
