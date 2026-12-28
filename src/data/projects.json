@@ -1780,15 +1780,15 @@
         "src": "assets/projects/gba-narikiri2-kor/gallery/v1.2/prologue.mp4",
         "poster": "assets/projects/gba-narikiri2-kor/gallery/v1.2/title.png",
         "label": "프롤로그",
-        "caption": "v1.2 · 세계수 앞에서 에이다와 스텔라를 만나는 프롤로그",
-        "note": "무음 · 0:34"
+        "caption": "v1.2 · 세계수 앞에서 에이다와 스텔라를 만납니다. 대사는 글로만 나오고 배경음악과 효과음이 들립니다.",
+        "note": "게임 소리 · 0:34"
       },
       {
         "src": "assets/projects/gba-narikiri2-kor/gallery/v1.2/battle.mp4",
         "poster": "assets/projects/gba-narikiri2-kor/gallery/v1.2/strike.png",
         "label": "보스전",
-        "caption": "v1.2 · 훌리오, 캐로, 민트가 셀시우스, 왈큐레, 다오스와 맞붙는 세 전투의 하이라이트",
-        "note": "무음 · 0:28"
+        "caption": "v1.2 · 훌리오, 캐로, 민트가 셀시우스, 왈큐레, 다오스와 맞붙습니다. 기술 이름을 외치는 일본어 음성과 전투 효과음이 들립니다.",
+        "note": "게임 소리 · 0:28"
       }
     ]
   },

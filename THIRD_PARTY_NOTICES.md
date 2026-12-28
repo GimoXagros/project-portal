@@ -118,7 +118,8 @@ The [v1.2 stable patch](https://github.com/GimoXagros/gba-narikiri2-kor/releases
 - Unmodified file `public/patches/gba-narikiri2-kor/v1.2/Xagros_Narikiri2_KOR_v1.2.bps` (383515 bytes)
 - SHA-256 `03c0f8001499de4798f44f2b8227c947fabea82c25a1add2ac16ccb7bb9d1a3d`
 - The original Japanese AN9J input and patched output are each 8,388,608 bytes.
-- The screenshots and two silent clips in `public/assets/projects/gba-narikiri2-kor/gallery/v1.2/` show the Korean translation in use. The prologue starts from a new game. The boss reel cuts together three encounters at normal speed. Test saves set the starting location for each encounter. No game ROM or save is distributed.
+- The screenshots and two clips in `public/assets/projects/gba-narikiri2-kor/gallery/v1.2/` show the Korean translation in use. The prologue starts from a new game. The boss reel cuts together three encounters at normal speed. Test saves set the starting location for each encounter.
+- Both clips include the game audio recorded alongside gameplay in mGBA. The prologue has text-only dialogue, background music and sound effects. The battles also feature Japanese attack calls. Rights to the game footage and sound remain with their respective owners.
 - Team FFR translated the original text into Korean. Xagros developed the follow-up patch. RanolP and contributors license the Dalmoori font under Apache-2.0. The follow-up tools use the MIT license.
 - Game assets, images and translation rights remain with their respective owners. See the [upstream credits](https://github.com/GimoXagros/gba-narikiri2-kor/blob/v1.2/CREDITS.md).
 - No source ROM, output ROM, save or BIOS is included.
