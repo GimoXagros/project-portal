@@ -108,6 +108,12 @@
   display: flex; gap: 10px; align-items: center; padding: 0 16px; min-height: 50px;
   list-style: none; font-size: .95rem; font-weight: 750; cursor: pointer;
 }
+.reading-percent {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px;
+  font: 700 .72rem/1 ui-monospace, monospace; letter-spacing: -.03em; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--paper-strong) 83%, transparent 88%),
+              conic-gradient(var(--accent-strong) var(--read, 0%), var(--line) 0);
+}
 .detail-jump-links summary::-webkit-details-marker { display: none; }
 .detail-jump-links summary::after {
   content: ''; flex: none; width: 7px; height: 7px; margin: 0 2px 4px 0;
@@ -143,7 +149,7 @@
   .detail-layout.section-pad { row-gap: 20px; padding-top: 24px; }
   .detail-aside { order: 1; }
   .detail-jump-links { position: sticky; top: 72px; }
-  .detail-jump-links summary { padding: 0 12px; gap: 8px; font-size: .88rem; white-space: nowrap; }
+  .detail-jump-links summary { padding: 0 9px; gap: 6px; font-size: .88rem; white-space: nowrap; }
   .detail-jump-links .toc-current {
     display: block; min-width: 0; color: var(--accent-strong); font-weight: 650; text-overflow: ellipsis;
     overflow: hidden; white-space: nowrap; padding-left: 10px; border-left: 1px solid var(--line);

@@ -229,9 +229,18 @@
 }
 .reading-toc a[aria-current] span { color: color-mix(in srgb, var(--accent) 84%, var(--text)); font-weight: 800; }
 .reading-toc :focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 8px; }
-.reading-toc summary::before {
-  content: ''; width: 15px; height: 2px; background: currentColor; flex: none;
-  box-shadow: 0 -5px, 0 5px;
+.reading-progress {
+  position: absolute; inset: auto 0 -1px; height: 3px; background: var(--line); pointer-events: none;
+}
+.reading-progress::before {
+  content: ''; display: block; height: 100%; background: var(--accent);
+  transform: scaleX(var(--scroll-progress,0)); transform-origin: left;
+}
+.reading-percent {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px;
+  font: 700 .72rem/1 ui-monospace, monospace; letter-spacing: -.03em; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--surface) 83%, transparent 88%),
+              conic-gradient(var(--accent) var(--read, 0%), var(--line) 0);
 }
 @media (min-width: 1025px) {
   .post-detail:has(> .reading-toc) {
@@ -247,7 +256,7 @@
   html:has(.reading-toc) { scroll-padding-top: 72px; }
   .reading-toc ~ .article-body :is(h2,h3) { scroll-margin-top: 68px; }
   .reading-toc { top: 72px; margin-bottom: 20px; }
-  .reading-toc summary { padding: 0 12px; gap: 8px; font-size: .88rem; white-space: nowrap; }
+  .reading-toc summary { padding: 0 9px; gap: 6px; font-size: .88rem; white-space: nowrap; }
   .reading-toc .toc-current {
     display: block; min-width: 0; color: var(--accent); font-weight: 650; text-overflow: ellipsis;
     overflow: hidden; white-space: nowrap; padding-left: 10px; border-left: 1px solid var(--line);

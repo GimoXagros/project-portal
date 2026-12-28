@@ -17,13 +17,14 @@ function savedTheme() {
   try { const value = localStorage.getItem(themeKey); return ['light', 'dark'].includes(value) ? value : null } catch { return null }
 }
 
-export default function Header({ site, routeType, pageKey, onNavigateHome }) {
+export default function Header({ site, reading, routeType, pageKey, onNavigateHome }) {
   const { language, changeLanguage, t } = useLanguage()
   const [theme, setTheme] = useState(() => savedTheme() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
   const explicitTheme = useRef(Boolean(savedTheme()))
   const [open, setOpen] = useState(false)
   const [section, setSection] = useState('#top')
   const headerRef = useRef(null)
+  const barRef = useRef(null)
   const menuButton = useRef(null)
   const spyLock = useRef(0)
 
@@ -39,8 +40,24 @@ export default function Header({ site, routeType, pageKey, onNavigateHome }) {
     let frame = 0
     const update = () => {
       frame = 0
-      const height = document.documentElement.scrollHeight - window.innerHeight
-      headerRef.current?.style.setProperty('--scroll-progress', height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0)
+      const article = reading && document.querySelector('.detail-main')
+      const bar = barRef.current
+      if (article) {
+        const offset = Math.max(0, window.scrollY)
+        const remaining = article.getBoundingClientRect().bottom - window.innerHeight
+        const ratio = remaining <= 1 ? 1 : offset / (offset + remaining)
+        const percent = String(Math.floor(ratio * 100))
+        bar.style.setProperty('--scroll-progress', ratio)
+        const meter = document.querySelector('.detail-jump-links .reading-percent')
+        if (meter && meter.textContent !== percent + '%') {
+          bar.setAttribute('aria-valuenow', percent)
+          meter.textContent = percent + '%'
+          meter.style.setProperty('--read', percent + '%')
+        }
+      } else {
+        const height = document.documentElement.scrollHeight - window.innerHeight
+        bar.style.setProperty('--scroll-progress', height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0)
+      }
       if (headerRef.current) headerRef.current.dataset.scrolled = String(window.scrollY > 24)
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
@@ -50,7 +67,7 @@ export default function Header({ site, routeType, pageKey, onNavigateHome }) {
     resize?.observe(document.body)
     schedule()
     return () => { cancelAnimationFrame(frame); resize?.disconnect(); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule) }
-  }, [pageKey])
+  }, [pageKey, reading])
 
   useEffect(() => {
     if (routeType !== 'home' || !window.IntersectionObserver) return undefined
@@ -148,6 +165,8 @@ export default function Header({ site, routeType, pageKey, onNavigateHome }) {
       </button>
     </div>
     <nav className="mobile-nav" data-open={open} inert={!open} aria-hidden={!open} id="mobile-menu" aria-label={t('모바일 메뉴', 'Mobile navigation')}>{links}</nav>
-    <div className="scroll-progress" aria-hidden="true" />
+    <div className="scroll-progress" ref={barRef} aria-hidden={reading ? undefined : true}
+      role={reading ? 'progressbar' : undefined} aria-label={reading ? t('읽기 진행률', 'Reading progress') : undefined}
+      aria-valuenow={reading ? 0 : undefined} />
   </header>
 }

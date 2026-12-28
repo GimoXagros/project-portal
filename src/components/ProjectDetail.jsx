@@ -1,6 +1,6 @@
 import { useLanguage } from '../hooks/useLanguage'
 import GithubIcon from './icons/GithubIcon'
-import { ArrowLeft, ArrowUpRight, CalendarDays, House, List } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CalendarDays, House } from 'lucide-react'
 import DownloadSection from './DownloadSection'
 import { lazy, useEffect, useRef, useState } from 'react'
 import HashInfo from './HashInfo'
@@ -95,7 +95,7 @@ function ProjectContents({ sections }) {
     }
   }}>
     <summary>
-      <List size={18} aria-hidden="true" />{t('목차', 'Contents')}
+      <span className="reading-percent" aria-hidden="true" />{t('목차', 'Contents')}
       <span className="toc-current">{sections[current][1]}</span>
       <span className="toc-count">{current + 1} / {sections.length}</span>
     </summary>
