@@ -252,16 +252,20 @@ try {
           assert.equal(await toc.locator('[aria-current]').getAttribute('aria-controls'), 'reports')
           await summary.press('Escape')
         }
+        await page.locator('.detail-main').evaluate(el => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
+        await page.waitForFunction(() => document.querySelector('.reading-percent')?.textContent === '100%')
+        assert.equal(await progress.getAttribute('aria-valuenow'), '100')
+
+        // Start the return trip from mid-article, after the end-of-article check has settled.
+        await page.evaluate(() => window.scrollTo({ top: window.scrollY / 2, behavior: 'instant' }))
+        await page.locator('.back-to-top.is-floating').waitFor()
         const toTop = footer.getByRole('button', { name: 'Back to top' })
         const before = page.url()
         assert.ok(await toTop.evaluate(el => getComputedStyle(el).position === 'fixed' && el.offsetWidth >= 44))
         await toTop.press('Enter')
-        await page.waitForFunction(() => window.scrollY < 2 && !document.querySelector('.back-to-top.is-floating'))
+        await page.waitForFunction(() => window.scrollY === 0 && document.querySelector('.reading-percent')?.textContent === '0%' && !document.querySelector('.back-to-top.is-floating'))
         assert.equal(await header.locator('.brand:focus').count(), 1)
         assert.equal(page.url(), before)
-        await page.locator('.detail-main').evaluate(el => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
-        await page.waitForFunction(() => document.querySelector('.reading-percent')?.textContent === '100%')
-        assert.equal(await progress.getAttribute('aria-valuenow'), '100')
       }
       assert.equal(await picker.inputValue(), project.version, project.id)
       assert.equal(await page.locator('.detail-facts dd').first().innerText(), getStatusLabel(project.status, (_, en) => en))
