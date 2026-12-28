@@ -334,9 +334,30 @@ try {
         versions.map(v => v.version).sort(), project.id)
       if (versions.length > 1) await picker.selectOption(versions.at(-1).version)
       await picker.selectOption(project.version)
+      const checkShare = async lang => {
+        const trigger = page.locator('.share-trigger')
+        const label = lang === 'ko' ? '프로젝트 공유' : 'Share project'
+        const share = page.getByRole('dialog', { name: label, exact: true })
+        const url = new URL('?lang=' + lang + '#/project/' + project.id, base).href
+        const title = await page.locator('main h1').textContent()
+        await trigger.press('Enter')
+        await share.waitFor()
+        assert.equal(await share.locator('input').inputValue(), url)
+        assert.equal(await share.locator('.share-subject').textContent(), title)
+        assert.ok(await share.evaluate(el => el.scrollWidth <= el.clientWidth))
+        const mail = new URL(await share.locator('a[href^="mailto:"]').getAttribute('href'))
+        const post = new URL(await share.locator('a[target="_blank"]').getAttribute('href'))
+        assert.deepEqual([mail.searchParams.get('subject'), mail.searchParams.get('body')], [title, url])
+        assert.deepEqual([post.searchParams.get('text'), post.searchParams.get('url')], [title, url])
+        await page.keyboard.press('Escape')
+        await share.waitFor({ state: 'hidden' })
+        assert.ok(await trigger.evaluate(el => el === document.activeElement))
+      }
+      await checkShare('en')
       await page.locator('.language-select').selectOption('ko')
       assert.equal(await picker.inputValue(), project.version)
       await checkTrail('현재 위치', '홈', '프로젝트 목록')
+      await checkShare('ko')
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), project.id + ' overflow')
       if (project === projects[0]) {
         await trail.getByRole('link', { name: '프로젝트 목록' }).press('Enter')

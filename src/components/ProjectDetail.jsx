@@ -5,6 +5,7 @@ import DownloadSection from './DownloadSection'
 import { lazy, useEffect, useRef, useState } from 'react'
 import HashInfo from './HashInfo'
 import ProjectLogo from './ProjectLogo'
+import ShareButton from './ShareButton'
 import ScreenshotGallery from './ScreenshotGallery'
 import UpdateTimeline from './UpdateTimeline'
 import ReportCenter from './ReportCenter'
@@ -140,7 +141,10 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
           <h1>{project.title}</h1>
           {project.titleOriginal && <p className="detail-original">{project.titleOriginal}</p>}
           <p className="detail-subtitle">{project.subtitle}</p>
-          {project.repository && <div className="detail-actions"><a className="button ghost" href={project.repository} target="_blank" rel="noreferrer"><GithubIcon size={17} aria-hidden="true" /> {t('GitHub 저장소', 'GitHub repository')}</a></div>}
+          <div className="detail-actions">
+            {project.repository && <a className="button ghost" href={project.repository} target="_blank" rel="noreferrer"><GithubIcon size={17} aria-hidden="true" /> {t('GitHub 저장소', 'GitHub repository')}</a>}
+            <ShareButton project={project} />
+          </div>
         </div>
       </div>
       <dl className="detail-facts">

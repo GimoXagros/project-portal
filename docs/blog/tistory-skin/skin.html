@@ -111,7 +111,31 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
               <li aria-current="page"><span>[##_article_rep_title_##]</span></li>
             </ol>
           </nav>
-          <h1>[##_article_rep_title_##]</h1><p class="post-meta">[##_article_rep_simple_date_##] · [##_article_rep_author_##]</p></header><div class="article-body">[##_article_rep_desc_##]</div><s_tag_label><div class="tag-list">[##_tag_label_rep_##]</div></s_tag_label><p><a class="gx-button" href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noopener noreferrer">♡ 소담이 이모티콘으로 응원하기</a></p><div class="article-outro"><strong>이어서 읽기</strong><p>관심 있는 주제에서 다음 기록을 찾아보세요.</p><nav class="outro-links" aria-label="다음 읽을거리"><a href="/2">자료실 이용 안내</a><a href="/category">전체 글 보기</a></nav></div><section class="comments" aria-label="댓글"><s_rp>[##_comment_group_##]</s_rp></section></article></s_permalink_article_rep>
+          <h1>[##_article_rep_title_##]</h1>
+          <div class="post-tools">
+            <p class="post-meta">[##_article_rep_simple_date_##] · [##_article_rep_author_##]</p>
+            <button type="button" class="share-trigger" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>공유하기</button>
+          </div>
+          <dialog class="share-dialog" aria-labelledby="share-title">
+            <div class="share-panel">
+              <div class="share-heading">
+                <strong id="share-title">게시글 공유</strong>
+                <button type="button" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+              </div>
+              <div class="share-subject"></div>
+              <div class="share-link">
+                <input readonly aria-label="공유 링크">
+                <button type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 12h6M10 7H7a5 5 0 0 0 0 10h3m4-10h3a5 5 0 0 1 0 10h-3"/></svg>링크 복사</button>
+              </div>
+              <div class="share-status" role="status"></div>
+              <div class="share-options">
+                <button type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>앱 공유</button>
+                <a class="share-mail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>이메일</a>
+                <a class="share-x" target="_blank" rel="noopener noreferrer">X <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+              </div>
+            </div>
+          </dialog>
+        </header><div class="article-body">[##_article_rep_desc_##]</div><s_tag_label><div class="tag-list">[##_tag_label_rep_##]</div></s_tag_label><p><a class="gx-button" href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noopener noreferrer">♡ 소담이 이모티콘으로 응원하기</a></p><div class="article-outro"><strong>이어서 읽기</strong><p>관심 있는 주제에서 다음 기록을 찾아보세요.</p><nav class="outro-links" aria-label="다음 읽을거리"><a href="/2">자료실 이용 안내</a><a href="/category">전체 글 보기</a></nav></div><section class="comments" aria-label="댓글"><s_rp>[##_comment_group_##]</s_rp></section></article></s_permalink_article_rep>
       </s_article_rep>
       <s_page_rep><article class="post-detail"><h1>[##_article_rep_title_##]</h1><div class="article-body">[##_article_rep_desc_##]</div></article></s_page_rep>
       <s_notice_rep><article class="post-detail"><span class="eyebrow">NOTICE · [##_notice_rep_simple_date_##]</span><h1><a href="[##_notice_rep_link_##]">[##_notice_rep_title_##]</a></h1><div class="article-body">[##_notice_rep_desc_##]</div></article></s_notice_rep>
@@ -231,6 +255,48 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   var detail = document.querySelector('.post-detail');
   var body = detail && detail.querySelector('.article-body');
   const content = body && document.body.id === 'tt-body-page' && (body.querySelector('.tt_article_useless_p_margin') || body);
+  const dialog = detail?.querySelector('.share-dialog');
+  if (dialog) {
+    const field = dialog.querySelector('input');
+    const status = dialog.querySelector('.share-status');
+    const apps = dialog.querySelector('.share-options button');
+    const title = detail.querySelector('h1').textContent.trim();
+    const label = (ko, en) => document.documentElement.lang === 'en' ? en : ko;
+    apps.hidden = typeof navigator.share !== 'function';
+    detail.querySelector('.share-trigger').addEventListener('click', () => {
+      const address = new URL(location.href);
+      address.search = '?lang=' + document.documentElement.lang;
+      address.hash = '';
+      field.value = address.href;
+      const link = encodeURIComponent(field.value);
+      const subject = encodeURIComponent(title);
+      dialog.querySelector('.share-subject').textContent = title;
+      dialog.querySelector('.share-mail').href = 'mailto:?subject=' + subject + '&body=' + link;
+      dialog.querySelector('.share-x').href = 'https://twitter.com/intent/tweet?text=' + subject + '&url=' + link;
+      status.textContent = '';
+      dialog.showModal();
+    });
+    dialog.querySelector('.share-heading button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    field.addEventListener('click', () => field.select());
+    dialog.querySelector('.share-link button').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = label('링크를 복사했어요.', 'Link copied.');
+      } catch {
+        field.select();
+        status.textContent = label('선택된 링크를 직접 복사해 주세요.', 'Copy the selected link manually.');
+      }
+    });
+    apps.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await navigator.share({ title, url: field.value });
+      } catch (error) {
+        if (error.name !== 'AbortError') status.textContent = label('공유 창을 열 수 없어요. 링크를 복사해 주세요.', 'Sharing is unavailable. Copy the link instead.');
+      }
+    });
+  }
   const headings = content ? Array.from(content.querySelectorAll('h2,h3')).filter(function (h) {
     return h.textContent.trim() && !h.closest('details, .another_category');
   }) : [];
@@ -693,6 +759,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   document.documentElement.classList.remove('gx-filtering')
   if (active !== 'en') return
   const words = {
+    '공유하기':'Share','게시글 공유':'Share post','닫기':'Close','공유 링크':'Share link','링크 복사':'Copy link','앱 공유':'Apps','이메일':'Email',
     '홈':'Home','더 보기':'More','메뉴':'Menu','웹 포털':'Project portal','제보':'Feedback','기록':'Journal','개발기록':'Development notes','콘텐츠 제작기록':'Creative journal','가이드':'Guides',
     '소담의 작업 자료실':"Sodam’s archive",'블로그에서 사용 방법을 읽고, 포털에서 버전을 선택해 다운로드하거나 웹 패치를 적용하세요.':'Read the guides here, then visit the portal to choose a version, download a release or apply a patch.',
     '본문 바로가기':'Skip to content','현재 위치':'Breadcrumb','주요 메뉴':'Main navigation','개발 기록':'Development notes','콘텐츠 제작 기록':'Creative journal','이용 안내':'Guides','프로젝트 안내':'Project guides','설치·사용 가이드':'Setup and usage','글 찾기':'Find articles','처음 오셨나요? 주제별 읽기':'Start here: browse by topic','전체 글':'All posts','블로그 글 검색':'Search the blog','검색어 지우기':'Clear search','검색':'Search',
