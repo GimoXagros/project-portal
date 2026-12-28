@@ -7,36 +7,58 @@ function Preview({ screenshot }) {
   return screenshot.src ? <img src={assetUrl(screenshot.src)} alt={screenshot.alt} loading="lazy" decoding="async" /> : <div className={`screenshot-placeholder tone-${screenshot.tone || 'slate'}`} role="img" aria-label={screenshot.alt}><span>LAYOUT PREVIEW</span><strong>{screenshot.label || 'DEMO SCREEN'}</strong><small>NO COPYRIGHTED GAME IMAGE</small></div>
 }
 
-export default function ScreenshotGallery({ screenshots = [], video }) {
+export default function ScreenshotGallery({ screenshots = [], videos = [] }) {
   const { t } = useLanguage()
-  const [index, setIndex] = useState(video ? -1 : 0)
+  const [index, setIndex] = useState(videos.length ? -1 : 0)
+  const [clip, setClip] = useState(0)
   const player = useRef(null)
   const viewer = useRef(null)
   const shot = screenshots[index]
+  const video = videos[clip]
   if (!shot && !video) return null
 
   const poster = video?.poster || screenshots[0]?.src
   const step = delta => setIndex(i => (i + delta + screenshots.length) % screenshots.length)
   const counter = shot && <span className="gallery-count">{index + 1} / {screenshots.length}</span>
+  const multiple = videos.length > 1
+  const clips = videos.map((item, i) => {
+    const image = item.poster || screenshots[0]?.src
+    return <button type="button" key={item.src} aria-pressed={!shot && clip === i}
+      aria-controls="gallery-stage" aria-label={multiple ? undefined : t('영상 보기', 'Show video')}
+      onClick={() => {
+        if (clip !== i) player.current?.pause()
+        setClip(i)
+        setIndex(-1)
+      }}>
+      <span className="gallery-poster">
+        {image && <img src={assetUrl(image)} alt="" loading="lazy" />}
+        <Play size={28} fill="currentColor" aria-hidden="true" />
+      </span>
+      {multiple && <span>{item.label}{item.note && <small>{item.note}</small>}</span>}
+    </button>
+  })
 
   return <section className="detail-section" id="project-media" aria-labelledby="gallery-title">
     <div className="detail-section-title"><span>GALLERY</span><h2 id="gallery-title">{t('화면 자료', 'Media')}</h2></div>
     <figure className="gallery">
-      <div className="gallery-stage">
-        {video && <video ref={player} hidden={!!shot} controls playsInline preload="none" poster={assetUrl(poster)} aria-label={video.caption} src={assetUrl(video.src)} />}
+      <div className="gallery-stage" id="gallery-stage">
+        {video && <video key={video.src} ref={player} hidden={!!shot} controls playsInline preload="none" poster={assetUrl(poster)} aria-label={video.caption} src={assetUrl(video.src)} />}
         {shot && <button type="button" onClick={() => viewer.current.showModal()} aria-label={t(`${shot.alt} 확대`, `Enlarge: ${shot.alt}`)}>
           <Preview screenshot={shot} /><Maximize2 className="expand-icon" size={19} />
         </button>}
       </div>
-      {!!screenshots.length && <div className="gallery-strip" role="group" aria-labelledby="gallery-title">
-        {video && <button type="button" aria-pressed={!shot} onClick={() => setIndex(-1)} aria-label={t('영상 보기', 'Show video')}>
-          {poster && <img src={assetUrl(poster)} alt="" loading="lazy" />}
-          <Play size={28} fill="currentColor" aria-hidden="true" />
-        </button>}
-        {screenshots.map((item, i) => <button type="button" key={item.src || i} aria-pressed={index === i}
-          aria-label={item.alt} onClick={() => { player.current?.pause(); setIndex(i) }}>
-          {item.src ? <Preview screenshot={item} /> : i + 1}
-        </button>)}
+      {(!!screenshots.length || multiple) && <div className="gallery-strip" role="group" aria-labelledby="gallery-title">
+        {multiple && <div>
+          <div className="gallery-hint">{t('영상을 고르고 위에서 재생하세요.', 'Choose a clip, then press play above.')}</div>
+          <div className="gallery-clips">{clips}</div>
+        </div>}
+        {!!screenshots.length && <div className="gallery-frames">
+          {!multiple && clips}
+          {screenshots.map((item, i) => <button type="button" key={item.src || i} aria-pressed={index === i}
+            aria-label={item.alt} onClick={() => { player.current?.pause(); setIndex(i) }}>
+            {item.src ? <Preview screenshot={item} /> : i + 1}
+          </button>)}
+        </div>}
       </div>}
       <figcaption aria-live="polite" aria-atomic="true">{counter || <Play size={16} aria-hidden="true" />}{shot ? shot.label || shot.alt : video.caption}</figcaption>
     </figure>

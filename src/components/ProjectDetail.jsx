@@ -9,7 +9,7 @@ import ShareButton from './ShareButton'
 import ScreenshotGallery from './ScreenshotGallery'
 import UpdateTimeline from './UpdateTimeline'
 import ReportCenter from './ReportCenter'
-import { projectBrandStyle, getStatusLabel, getTypeLabel } from '../utils/projectMeta'
+import { projectBrandStyle, projectVideos, getStatusLabel, getTypeLabel } from '../utils/projectMeta'
 
 const BrowserPatcher = lazy(() => import('./BrowserPatcher'))
 
@@ -114,11 +114,12 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
   const { t } = useLanguage()
   if (!project) return <main className="not-found section-pad" id="main-content"><span>404</span><h1>{t('프로젝트를 찾을 수 없습니다.', 'Project not found')}</h1><p>{t('주소가 바뀌었거나 데이터에서 제거된 항목입니다.', 'This project may have moved or is no longer listed.')}</p><button className="button primary" type="button" onClick={onBack}><ArrowLeft size={18} /> {t('아카이브로 돌아가기', 'Back to the archive')}</button></main>
   const patcher = project.webPatcher || project.prerelease?.webPatcher
+  const videos = projectVideos(project)
   const translation = project.communityTranslation
   const hasHashes = project.originalHash || project.patchHash || project.patchedHash || project.hashes?.length
   const hasConditions = ['requirements', 'compatibility', 'scope', 'notes'].some((field) => project[field]?.length)
   const sections = [
-    ['overview', t('개요', 'Overview')], ...(project.screenshots?.length || project.video ? [['project-media', t('화면 자료', 'Media')]] : []), ...(patcher ? [['browser-patcher', t('웹 패처', 'Web patcher')]] : []), ...(patcher && !project.downloadEnabled ? [] : [['download', project.sourceInstall ? t('저장소 설치', 'Install from source') : t('다운로드', 'Downloads')]]),
+    ['overview', t('개요', 'Overview')], ...(project.screenshots?.length || videos.length ? [['project-media', t('화면 자료', 'Media')]] : []), ...(patcher ? [['browser-patcher', t('웹 패처', 'Web patcher')]] : []), ...(patcher && !project.downloadEnabled ? [] : [['download', project.sourceInstall ? t('저장소 설치', 'Install from source') : t('다운로드', 'Downloads')]]),
     ...(project.installGuide?.length ? [['installation', t('설치', 'Installation')]] : []),
     ...(translation ? [['community-translation', t('번역 참여', 'Contribute a translation')]] : []),
     ...(hasConditions ? [['conditions', t('검증·제한', 'Compatibility')]] : []), ...(hasHashes ? [['integrity', t('무결성', 'File integrity')]] : []),
@@ -164,7 +165,7 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
       </div>
       <div className="detail-main">
         <section className="detail-section intro-section" id="overview"><div className="detail-section-title"><h2>{t('프로젝트 개요', 'Project overview')}</h2></div><p className="lead-description">{project.description}</p><ListBlock title={t('핵심 기능', 'Key features')} items={project.features} /></section>
-        <ScreenshotGallery key={project.id} screenshots={project.screenshots} video={project.video} />
+        <ScreenshotGallery key={project.id} screenshots={project.screenshots} videos={videos} />
         {patcher && <BrowserPatcher project={project} />}
         {(!patcher || project.downloadEnabled) && <DownloadSection project={project} />}
         <p><a className="button ghost" href="https://api.market.ogq.me/da/iv/65e7a87a969a1" target="_blank" rel="noreferrer">{t('♡ 소담이 이모티콘으로 응원하기', '♡ Support Sodam with stickers')} <ArrowUpRight size={16} aria-hidden="true" /></a></p>

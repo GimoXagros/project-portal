@@ -234,13 +234,32 @@
 .gallery figcaption { display: flex; gap: 10px; align-items: baseline; margin-top: 12px; line-height: 1.55; font-size: .93rem; }
 .gallery-count,.gallery figcaption svg { flex: none; color: var(--accent-strong); font: 700 .85rem var(--mono); }
 .gallery figcaption svg { align-self: flex-start; margin-top: 3px; }
-.gallery-strip { display: grid; grid-template-columns: repeat(auto-fit,minmax(68px,1fr)); gap: 12px; padding: 4px; margin-top: 12px; }
+.gallery-strip { display: grid; gap: 16px; padding: 4px; margin-top: 12px; }
+.gallery-frames,.gallery-clips { display: grid; grid-template-columns: repeat(auto-fit,minmax(68px,1fr)); gap: 12px; }
 .gallery-strip button { width: 100%; min-width: 0; aspect-ratio: 3 / 2; min-height: 44px; cursor: pointer; }
+.gallery-poster { display: block; position: relative; height: 100%; }
+.gallery-hint { color: var(--muted); margin-bottom: 10px; font-size: .9rem; }
+.gallery-clips { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.gallery-clips button {
+  display: flex; gap: 12px; align-items: center; aspect-ratio: auto; min-height: 56px; padding-right: 6px;
+  background: var(--paper-strong); color: var(--ink); border: 1px solid var(--line); font-size: .95rem; font-weight: 700;
+}
+.gallery-clips .gallery-poster { width: 84px; height: auto; aspect-ratio: 3 / 2; }
+.gallery-clips small { display: block; margin-top: 3px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gallery-clips button[aria-pressed=true] { color: var(--accent-strong); }
 .gallery-strip button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--paper-strong), 0 0 0 4px var(--accent-strong); }
 .gallery-strip button:hover { outline: 2px solid var(--ink); outline-offset: 2px; }
+.gallery-strip button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .gallery-strip svg { position: absolute; inset: 0; margin: auto; border-radius: 50%; padding: 6px; color: #fff; background: #15111ccc; }
 @container (max-width: 560px) {
-  .gallery-strip { grid-template-columns: repeat(auto-fit,minmax(60px,1fr)); gap: 10px; }
+  .gallery-frames { grid-template-columns: repeat(auto-fit,minmax(60px,1fr)); gap: 10px; }
+  .gallery-clips button { gap: 8px; font-size: .875rem; }
+  .gallery-clips .gallery-poster { width: 60px; }
+}
+@container (max-width: 348px) {
+  .gallery-clips button { flex-direction: column; padding: 0 0 6px; }
+  .gallery-clips .gallery-poster { width: 100%; }
+  .gallery-frames:not(:first-child) { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 .lightbox {
   width: min(1100px,100%); max-width: 100%; max-height: 100dvh; padding: 56px 12px 12px;

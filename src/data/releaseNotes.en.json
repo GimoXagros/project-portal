@@ -391,32 +391,29 @@
   },
   "gba-narikiri3-kor-v1-4": {
     "title": "v1.4 stable release — faster lists and shop fixes",
-    "summary": "Descriptions update faster in the monster guide and item list. Shops show the correct payout and cancel sales that would exceed the gald limit.",
+    "summary": "Includes the dialogue spacing, menu graphics and list fixes from v1.3a through v1.3c. Guide and item descriptions update faster. Shops show the correct payout and cancel sales that would exceed the gald limit.",
     "changes": [
-      "This release includes the v1.3c fix for overlapping text when scrolling. The monster guide now updates in two frames instead of four when the selection changes.",
+      "v1.3a improved dialogue spacing and menu graphics. v1.3b refined line breaks in descriptions and dialogue, list rendering and cursor movement.",
+      "v1.3c fixed overlapping text when scrolling through items and costumes. In v1.4 the monster guide updates the selected entry in two frames, down from four.",
       "Selling two Orange Gels at Mao’s shop now shows the correct payout of 25 gald. The display previously showed 24 gald.",
       "Both shops cancel the entire sale if the proceeds would put you over the gald limit, even if you confirm the sale. Your items and gald stay unchanged.",
       "Tests in mGBA and VBA Next covered the first battle, the return to the field, the first save and reloading it after a restart. List and shop limit tests used synthetic saves. Physical hardware and a full playthrough remain untested."
     ]
   },
   "gba-narikiri3-kor-v1-3b": {
-    "title": "Spacing, line breaks and lists",
-    "summary": "A cumulative patch for the Japanese original producing a 16 MiB file. Improves spacing, line breaks and list tile rendering.",
+    "title": "Line breaks and list rendering (included in v1.4)",
+    "summary": "Adjusted spacing and line breaks in descriptions and dialogue and improved list rendering.",
     "changes": [
-      "This cumulative 16 MiB patch applies directly to the Japanese original. It improves spacing and line breaks in descriptions and dialogue, and handles list tiles more reliably.",
-      "Apply once to an unmodified Japanese original. Work with backed-up copies of your ROM and save.",
-      "Hardware, every story branch and extended end-to-end play have not been fully tested. See the public release for the exact test scope and limitations.",
-      "Improved list tile handling, fallback rendering when tile slots run out, and cursor behavior.",
-      "The release records a first save and a load in a separate process in mGBA and VBA-Next. The final build was not tested on physical hardware."
+      "Refined cursor movement and the fallback for lists that run out of space for text tiles.",
+      "Tests in mGBA and VBA Next covered the first save and reloading it in a new process. Hardware and full playthrough tests were still pending."
     ]
   },
   "gba-narikiri3-kor-v1-3a": {
-    "title": "Dialogue spacing and menu graphics",
-    "summary": "A 16 MiB prerelease with half-width spacing, wrapping and menu graphic fixes. Some list transitions still differ in timing.",
+    "title": "Dialogue spacing and menu graphics (included in v1.4)",
+    "summary": "Added half-width spaces to dialogue and refined line breaks and menu graphics.",
     "changes": [
-      "This 16 MiB pre-release improves half-width spacing, line breaks and menu graphics. Some list transitions still have timing differences.",
-      "Apply once to an unmodified Japanese original. Work with backed-up copies of your ROM and save.",
-      "Hardware, every story branch and extended end-to-end play have not been fully tested. See the public release for the exact test scope and limitations."
+      "Some list transitions still showed differences in text timing.",
+      "Physical hardware, every story branch and a full playthrough were outside the scope of these tests."
     ]
   },
   "gba-narikiri3-kor-webpatch-verification-20261021": {
@@ -868,11 +865,11 @@
     ]
   },
   "gba-narikiri3-kor-v1-3c": {
-    "title": "v1.3c pre-release",
-    "summary": "When overloading the item or costume list, the old line and the new line of letters were just mixed. (Machine translation)",
+    "title": "Overlapping text in lists (included in v1.4)",
+    "summary": "Fixed a brief overlap between old and new text when scrolling through items or costumes.",
     "changes": [
-      "It is because the text left on the screen is covered with a new letter.",
-      "Now check the previous screen and the next screen's character compartment, and the directional key and L·R button figure enter the can leave it separately."
+      "New letters were overwriting text still visible on the screen.",
+      "The renderer now checks tile use on both screens and reserves space for the direction pad and L and R button icons."
     ]
   },
   "gba-narikiri2-kor-v1-2": {

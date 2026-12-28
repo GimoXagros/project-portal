@@ -53,6 +53,10 @@ export function isPrereleaseChannel(release) {
   return release?.releasePolicy === 'latest-prerelease' || release?.releasePolicy === 'pinned-prerelease'
 }
 
+export function projectVideos({ video, videos }) {
+  return videos ?? (video ? [video] : [])
+}
+
 export function assetUrl(path) {
   if (!path || /^(https?:|data:|blob:)/i.test(path)) return path
   return `${import.meta.env.BASE_URL}${path.replace(/^\.?\//, '')}`
