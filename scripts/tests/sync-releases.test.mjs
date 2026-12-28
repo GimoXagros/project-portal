@@ -79,6 +79,24 @@ test('adding releases preserves the order of retired and public entries on the s
   assert.deepEqual(entries.map(e => e.version), ['v3', 'v2', 'old-rc', old])
 })
 
+test('Narikiri 2 retains archived preview notes without restoring retired patch choices', async () => {
+  const p = json('projects').find(p => p.id === 'gba-narikiri2-kor')
+  const entries = json('changelogs/' + p.id).entries
+  const retired = entries.filter(e => /^v1\.1[a-g]$/.test(e.version))
+  const stable = entries.find(e => e.version === 'v1.2')
+  for (const entry of retired) {
+    assert.equal(entry.status, 'prerelease')
+    assert.equal(entry.releaseUrl, p.repository + '/blob/main/docs/V12_PACKAGE.md#' + entry.version.replace('.', ''))
+    assert.ok(stable.changes.some(line => line.startsWith(entry.version)))
+  }
+  const previews = [...new Set(retired.map(e => e.version))].map(tag_name => ({
+    tag_name, prerelease: true, published_at: '2026-12-23', html_url: p.repository + '/releases/tag/' + tag_name,
+  }))
+  assert.equal(previews.length, 7)
+  assert.equal(await updateProject(p, entries, previews, p.version, context()), false)
+  assert.ok(p.webPatcher.versions.every(v => !/^v1\.1[a-g]$/.test(v.version)))
+})
+
 test('promotion of the last preview switches the primary channel to stable', async () => {
   const p = project(), entries = [], ctx = context()
   p.releasePolicy = 'latest-prerelease'

@@ -111,71 +111,17 @@ Unmodified public asset from [gba-narikiri3-kor v1.2](https://github.com/GimoXag
 - Prior Korean translation 1.1: 짜알; follow-up work: Xagros. Dalmoori font: RanolP and contributors, Apache-2.0. Inherited tools: MIT. Game, translation, and image rights remain separate. See the tagged CREDITS.md and LICENSE.
 - No source ROM, output ROM, save or BIOS is included.
 
-## gba-narikiri2-kor v1.1g BPS
+## Narikiri Dungeon 2 v1.2 BPS and gameplay captures
 
-Unmodified public asset from [v1.1g](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1g).
+The [v1.2 stable patch](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.2) incorporates the changes from the retired v1.1a through v1.1g previews.
 
-- File: `public/patches/gba-narikiri2-kor/v1.1g/Xagros_Narikiri2_KOR_v1.1g.bps`
-- Size: `381769 bytes`
-- SHA-256: `48ad8ae53892d6b086887add570a89d8f0d7e388fa6a358605d0498121d25ef2`
-- Input: AN9J 일본판 원본 (8388608 bytes); output: 8388608 bytes.
-- Prior Korean translation: FFR team; follow-up work: Xagros. Dalmoori: RanolP and contributors, Apache-2.0; inherited tools: MIT. Game, translation and image rights remain separate. See [upstream credits](https://github.com/GimoXagros/gba-narikiri2-kor/blob/v1.1g/CREDITS.md).
-- No source/output ROM, save or BIOS is included.
-
-## gba-narikiri2-kor v1.1f BPS
-
-Unmodified public asset from [v1.1f](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1f).
-
-- File: `public/patches/gba-narikiri2-kor/v1.1f/Xagros_Narikiri2_KOR_v1.1f.bps`
-- Size: `381532 bytes`
-- SHA-256: `3472ea75fc25d877c2c9cda699056ff049f38a1ac534ae9f242dbc21fafe47d5`
-- Input: AN9J 일본판 원본 (8388608 bytes); output: 8388608 bytes.
-- Prior Korean translation: FFR team; follow-up work: Xagros. Dalmoori: RanolP and contributors, Apache-2.0; inherited tools: MIT. Game, translation and image rights remain separate. See [upstream credits](https://github.com/GimoXagros/gba-narikiri2-kor/blob/v1.1f/CREDITS.md).
-- No source/output ROM, save or BIOS is included.
-
-## gba-narikiri2-kor v1.1e BPS
-
-Unmodified public asset from [v1.1e](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1e).
-
-- File: `public/patches/gba-narikiri2-kor/v1.1e/Xagros_Narikiri2_KOR_v1.1e.bps`
-- Size: `381498 bytes`
-- SHA-256: `052ac90f0beeb00f98945d91bff55eeae0e0650738bb007ec37a68537e82c6a7`
-- Input: AN9J 일본판 원본 (8388608 bytes); output: 8388608 bytes.
-- Prior Korean translation: FFR team; follow-up work: Xagros. Dalmoori: RanolP and contributors, Apache-2.0; inherited tools: MIT. Game, translation and image rights remain separate. See [upstream credits](https://github.com/GimoXagros/gba-narikiri2-kor/blob/v1.1e/CREDITS.md).
-- No source/output ROM, save or BIOS is included.
-
-## gba-narikiri2-kor v1.1d BPS
-
-Unmodified public asset from [v1.1d](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1d).
-
-- File: `public/patches/gba-narikiri2-kor/v1.1d/Xagros_Narikiri2_KOR_v1.1d.bps`
-- Size: `381332 bytes`
-- SHA-256: `fd8b75ac1944f5921726b109ad6466c2c4067be842d04889b42f775cba35b50a`
-- Input: AN9J 일본판 원본 (8388608 bytes); output: 8388608 bytes.
-- Prior Korean translation: FFR team; follow-up work: Xagros. Dalmoori: RanolP and contributors, Apache-2.0; inherited tools: MIT. Game, translation and image rights remain separate. See [upstream credits](https://github.com/GimoXagros/gba-narikiri2-kor/blob/v1.1d/CREDITS.md).
-- No source/output ROM, save or BIOS is included.
-
-## gba-narikiri2-kor v1.1c BPS
-
-Unmodified public asset from [v1.1c](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1c).
-
-- File: `public/patches/gba-narikiri2-kor/v1.1c/Xagros_Narikiri2_KOR_v1.1c.bps`
-- Size: `383088 bytes`
-- SHA-256: `18407507b181b0e24d53313e03b032f0140fdf111e804901ae69c11cfb7d0d98`
-- Input: AN9J 일본판 원본 (8388608 bytes); output: 8388608 bytes.
-- Prior Korean translation: FFR team; follow-up work: Xagros. Dalmoori: RanolP and contributors, Apache-2.0; inherited tools: MIT. Game, translation and image rights remain separate. See [upstream credits](https://github.com/GimoXagros/gba-narikiri2-kor/blob/v1.1c/CREDITS.md).
-- No source/output ROM, save or BIOS is included.
-
-## gba-narikiri2-kor v1.1b BPS
-
-Unmodified public asset from [v1.1b](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1b).
-
-- File: `public/patches/gba-narikiri2-kor/v1.1b/Xagros_Narikiri2_KOR_v1.1b.bps`
-- Size: `383084 bytes`
-- SHA-256: `98e885adbc075ff0e953abb6e49dd5e03cd12dd07c755e9e7dde230408446eaf`
-- Input: AN9J 일본판 원본 (8388608 bytes); output: 8388608 bytes.
-- Prior Korean translation: FFR team; follow-up work: Xagros. Dalmoori: RanolP and contributors, Apache-2.0; inherited tools: MIT. Game, translation and image rights remain separate. See [upstream credits](https://github.com/GimoXagros/gba-narikiri2-kor/blob/v1.1b/CREDITS.md).
-- No source/output ROM, save or BIOS is included.
+- Unmodified file `public/patches/gba-narikiri2-kor/v1.2/Xagros_Narikiri2_KOR_v1.2.bps` (383515 bytes)
+- SHA-256 `03c0f8001499de4798f44f2b8227c947fabea82c25a1add2ac16ccb7bb9d1a3d`
+- The original Japanese AN9J input and patched output are each 8,388,608 bytes.
+- The screenshots and two silent clips in `public/assets/projects/gba-narikiri2-kor/gallery/v1.2/` show the Korean translation in use. The prologue starts from a new game. The boss reel cuts together three encounters at normal speed. Test saves set the starting location for each encounter. No game ROM or save is distributed.
+- Team FFR translated the original text into Korean. Xagros developed the follow-up patch. RanolP and contributors license the Dalmoori font under Apache-2.0. The follow-up tools use the MIT license.
+- Game assets, images and translation rights remain with their respective owners. See the [upstream credits](https://github.com/GimoXagros/gba-narikiri2-kor/blob/v1.2/CREDITS.md).
+- No source ROM, output ROM, save or BIOS is included.
 
 ## gba-narikiri3-kor v1.4 BPS
 

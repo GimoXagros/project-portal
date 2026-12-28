@@ -70,12 +70,14 @@ npm run preview
 
 빌드 결과는 `dist/`에 생성됩니다. 설치 이후 `validate:data`, `test`, `lint`, `build`는 오프라인으로 실행할 수 있습니다.
 
-- `npm run validate:data`: id, 실제 달력 날짜, 정식·프리릴리즈 채널과 최신 changelog의 버전·URL·날짜 일치, 릴리스 정책과 고정 사유, 고정 태그 다운로드 URL, 중복 파일명, 바이트 크기 형식, SHA-256, 이미지 참조를 정적으로 검사합니다.
+- `npm run validate:data`: id, 실제 달력 날짜, 정식·프리릴리즈 채널과 최신 changelog의 버전·URL·날짜 일치, 릴리스 정책과 고정 사유, 고정 태그 다운로드 URL, 중복 파일명, 바이트 크기 형식, SHA-256, 이미지와 영상 참조를 정적으로 검사합니다.
 - `npm run verify:releases`: **네트워크가 필요**합니다. GitHub `/releases/latest`로 최신 정식 릴리스를, 공개 릴리스 목록으로 최신 프리릴리즈를 조회해 날짜·URL·자산명·크기·digest를 비교합니다. 파일을 다운로드하거나 JSON을 자동 수정하지 않습니다.
 - `npm run check`: 정적 검증 → test → 원격 검증 → lint → build 순서로 전체 검사합니다. 각 단계와 build는 한 번만 수행합니다.
 - `npm test`: 날짜, 최신 릴리스 누락·고정 정책·정적 검증·원격 오류 처리, 실제 JSX의 빈 데이터 렌더링, reduced-motion 정적 규칙을 외부 API 호출 없이 테스트합니다.
 
-나리키리2의 기본 웹 패치는 **v1.2 정식판 (8MiB)**, 나리키리3은 **v1.4 정식판 (16MiB)**입니다. 나리키리2는 v1.1g·v1.1f·v1.1e·v1.1d·v1.1c·v1.1b 등 기존 시험판을 유지합니다. 나리키리3은 v1.4·v1.3·v1.2와 시험판 v1.1a를 제공합니다. v1.4에 통합된 v1.3a~v1.3c는 변경 기록만 남겨 두었습니다. [RomPatcher.js](https://github.com/marcrobledo/RomPatcher.js) v3.2.1의 BPS 모듈을 사용합니다. 최신 버전은 수정하지 않은 일본판 AN9J(2편)·B3TJ(3편) 원본에 직접 적용하며 구버전은 선택한 버전의 입력 조건을 따릅니다. 버전을 바꾸면 이전 입력과 결과를 폐기합니다. 원본은 서버로 전송하지 않고 브라우저 메모리에서만 처리하며 원본·내장 패치·결과의 크기와 SHA-256이 모두 일치해야 결과 저장 링크를 만듭니다. 출처·권리 고지는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 보존합니다.
+나리키리2의 기본 웹 패치는 **v1.2 정식판 (8MiB)**, 나리키리3은 **v1.4 정식판 (16MiB)**입니다. 나리키리2 v1.1a부터 v1.1g까지의 수정은 [v1.2에 통합](https://github.com/GimoXagros/gba-narikiri2-kor/blob/main/docs/V12_PACKAGE.md#v11a)했습니다. 일곱 시험판은 업데이트 기록과 개발 노트만 남겼습니다. v1.1, v1.0과 v0.9부터 v0.9d까지는 계속 선택할 수 있습니다. 나리키리3은 v1.4·v1.3·v1.2와 시험판 v1.1a를 제공합니다. v1.4에 통합된 v1.3a~v1.3c는 변경 기록만 남겨 두었습니다.
+
+[RomPatcher.js](https://github.com/marcrobledo/RomPatcher.js) v3.2.1의 BPS 모듈을 사용합니다. 최신 버전은 수정하지 않은 일본판 AN9J(2편)·B3TJ(3편) 원본에 직접 적용하며 구버전은 선택한 버전의 입력 조건을 따릅니다. 버전을 바꾸면 이전 입력과 결과를 폐기합니다. 원본은 서버로 전송하지 않고 브라우저 메모리에서만 처리하며 원본·내장 패치·결과의 크기와 SHA-256이 모두 일치해야 결과 저장 링크를 만듭니다. 출처·권리 고지는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 보존합니다.
 
 원격 검증은 선택적으로 `GITHUB_TOKEN`을 사용합니다. 토큰과 내부 전송 오류 원문은 로그에 출력하지 않습니다. 요청은 한 번에 하나씩, 요청·응답 본문 읽기를 포함해 15초 제한이며 네트워크/서버 오류는 최대 세 번 시도합니다. `RELEASE_NOT_FOUND`(404), `RATE_LIMIT`(호출 제한), `API_SERVER`(5xx), `TIMEOUT`, `NETWORK`, `INVALID_RESPONSE`, `API_ACCESS`를 데이터 불일치와 구분하고 실패 시 종료 코드 1을 반환합니다. GitHub가 digest를 제공하지 않으면 SHA 원격 비교 생략을 명시하며 로컬 형식은 계속 검사합니다. 장애나 호출 제한도 배포를 중단하므로 원인을 확인한 뒤 재실행하세요.
 
@@ -83,7 +85,7 @@ npm run preview
 
 홈 화면의 검색 목록과 최근 업데이트는 빌드할 때 `vite.config.js`가 프로젝트와 변경 이력 JSON에서 추려 냅니다. 상세 정보와 전체 변경 이력은 각 화면을 처음 열 때 불러옵니다. 웹 패처가 있는 프로젝트에서만 패처 화면을 불러오며, RomPatcher.js 엔진은 패치 적용 시 처음 실행합니다.
 
-날짜는 API `published_at`의 YYYY-MM-DD 부분(UTC 기준)을 보존합니다. 화면에서 다시 시간대 변환하지 않습니다. Hero는 유효한 `lastUpdated`의 최댓값을 계산하고 타임라인도 날짜로 정렬하므로 프로젝트 배열 순서에 의존하지 않습니다. 나리키리2 v1.1g의 공개일은 **2026-12-23**입니다.
+날짜는 API `published_at`의 YYYY-MM-DD 부분(UTC 기준)을 보존합니다. 화면에서 다시 시간대 변환하지 않습니다. Hero는 유효한 `lastUpdated`의 최댓값을 계산하고 타임라인도 날짜로 정렬하므로 프로젝트 배열 순서에 의존하지 않습니다. 나리키리2 v1.2의 공개일은 **2026-12-27**입니다.
 
 ## 폴더 구조
 

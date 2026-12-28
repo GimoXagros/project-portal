@@ -7,12 +7,19 @@
       "version": "v1.2",
       "date": "2026-12-27",
       "title": "v1.2 — 정식판 공개와 TP·이름 표시 오류 수정",
-      "summary": "원래 의상으로 돌아오면 TP가 지나치게 늘어나던 문제와 이전 저장 파일의 이름이 깨지던 문제를 고쳤습니다. 의상실에서 재료 목록을 넘길 때 중복 처리도 줄였습니다.",
+      "summary": "v1.1a부터 v1.1g까지의 수정을 통합했습니다. 원래 의상으로 돌아올 때 TP가 지나치게 늘어나던 문제와 대화창과 메뉴의 이름 표시 오류를 고치고, 의상실 재료 목록의 중복 처리를 줄였습니다.",
       "changes": [
         "의상을 바꿨다가 원래 의상으로 돌아올 때 TP가 과도하게 늘어나는 오류 수정",
-        "이전 저장 파일의 영문 이름과 회복 아이템 사용 후 이름 표시 오류 수정",
+        "대화창과 회복 아이템 사용 후 메뉴의 이름 표시 수정. 이전 저장 파일의 영문 소문자가 전투 중 한글로 표시되는 사례가 남아 있습니다.",
         "의상실 재료 목록에서 같은 글자를 반복해서 찾고 복사하는 작업 축소",
-        "RC10과 동일한 8MiB 결과 ROM 유지"
+        "RC10과 동일한 8MiB 결과 ROM 유지",
+        "v1.1a · 대사와 설명문 597개 중 552개를 교정하고, 다음 문장이 밀려 올라가던 대화창 수정",
+        "v1.1b · 대사와 일부 소형 문구의 단어 간격을 절반으로 줄이고, ‘아니요’ 버튼과 목록 표시 개선",
+        "v1.1c · 기술 버튼 설정 화면의 제목을 4px 아래로 옮겨 위쪽 여백 확보",
+        "v1.1d · 의뢰 목표와 전투 정보창의 글자 깨짐, 의상 이름 6곳, VBA-M의 첫 마을 SELECT 멈춤 수정. 전투와 보상 화면의 원본 그래픽 복원",
+        "v1.1e · NPC 5명의 이름을 복구하고 상태창과 의상·몬스터 도감의 지력 수치 정렬",
+        "v1.1f · 셀시우스, 다오스, 왈큐레의 대화창 이름 복구",
+        "v1.1g · 의상실 재료 목록과 전투용 몬스터 선택 중 멈춤, 긴 아이템 이름 잘림, 직업 선택 화면의 이름 길이 오류 수정"
       ],
       "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.2",
       "devNoteUrl": "https://gimoxagros.tistory.com/94",
@@ -30,10 +37,11 @@
         "일반 아이템 목록에서 긴 이름이 잘리던 문제 수정",
         "전투용 몬스터 선택 목록의 글자 타일 부족 문제 수정"
       ],
-      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1g",
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/blob/main/docs/V12_PACKAGE.md#v11g",
       "devNoteUrl": "https://gimoxagros.tistory.com/87",
       "devNoteEnUrl": "https://gimoxagros.tistory.com/88",
-      "status": "prerelease"
+      "status": "prerelease",
+      "sourceLabel": "v1.2에 통합된 변경 기록 보기"
     },
     {
       "id": "gba-narikiri2-kor-v1-1f",
@@ -45,8 +53,9 @@
         "셀시우스·다오스·왈큐레의 대화창 이름 복구",
         "기존 문자열 시작 위치와 포인터 10,371개 유지"
       ],
-      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1f",
-      "status": "prerelease"
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/blob/main/docs/V12_PACKAGE.md#v11f",
+      "status": "prerelease",
+      "sourceLabel": "v1.2에 통합된 변경 기록 보기"
     },
     {
       "id": "gba-narikiri2-kor-v1-1e",
@@ -59,8 +68,9 @@
         "상태창·의상 도감·몬스터 도감의 지력 수치 정렬",
         "가상 mGBA와 VBA-M에서 중단 저장을 불러와 세 NPC 대화 확인"
       ],
-      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1e",
-      "status": "prerelease"
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/blob/main/docs/V12_PACKAGE.md#v11e",
+      "status": "prerelease",
+      "sourceLabel": "v1.2에 통합된 변경 기록 보기"
     },
     {
       "id": "gba-narikiri2-kor-v1-1d",
@@ -74,17 +84,18 @@
         "의상 도감 표기 6곳 수정",
         "공개 릴리스 기록에서 mGBA로 의뢰 3건 확인",
         "VBA-M에서 첫 마을 SELECT 입력 뒤 멈추던 문제 수정",
-        "이전에 받은 v1.1d도 일본판 원본에서 다시 패치하세요. 교체본 결과의 SHA-256은 c3d13c14로 시작합니다.",
+        "레벨 상승 표시를 복원한 v1.1d 교체본의 결과 SHA-256은 c3d13c14로 시작합니다.",
         "My Boy! Premium과 실기에서의 동작은 추가 확인이 필요합니다."
       ],
-      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1d",
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/blob/main/docs/V12_PACKAGE.md#v11d",
       "status": "prerelease",
       "gameplayNotes": {
         "ko": "https://gimoxagros.tistory.com/58",
         "en": "https://gimoxagros.tistory.com/59"
       },
       "devNoteUrl": "https://gimoxagros.tistory.com/55",
-      "devNoteEnUrl": "https://gimoxagros.tistory.com/91#nd2-v11d"
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/91#nd2-v11d",
+      "sourceLabel": "v1.2에 통합된 변경 기록 보기"
     },
     {
       "id": "gba-narikiri2-kor-v1-1c",
@@ -100,8 +111,9 @@
         "ROM 음원·오디오 코드는 변경하지 않음. 기존 mGBA 시험 코어와 별도 참조 코어의 결과를 구분",
         "VBA 기술 설정 진입의 검은 화면과 최종 실기 미검증 한계 유지"
       ],
-      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1c",
-      "status": "prerelease"
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/blob/main/docs/V12_PACKAGE.md#v11c",
+      "status": "prerelease",
+      "sourceLabel": "v1.2에 통합된 변경 기록 보기"
     },
     {
       "id": "gba-narikiri2-kor-v1-1b",
@@ -114,8 +126,9 @@
         "수정하지 않은 일본판 원본에 한 번 적용하며 기존 ROM·저장은 백업한 사본으로 사용합니다.",
         "실기·전체 분기·장시간 전편 진행 검증은 완료로 간주하지 않습니다. 공개 릴리스의 확인 범위와 한계를 따릅니다."
       ],
-      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1b",
-      "status": "prerelease"
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/blob/main/docs/V12_PACKAGE.md#v11b",
+      "status": "prerelease",
+      "sourceLabel": "v1.2에 통합된 변경 기록 보기"
     },
     {
       "id": "gba-narikiri2-kor-webpatch-verification-20261021",
@@ -129,10 +142,11 @@
         "다운로드 이벤트 경로 미확보. 새 파일명·저장 시각으로 대상을 식별한 뒤 Python hashlib으로 디스크 파일을 직접 대조",
         "게임 부팅·플레이·세이브 호환·실물 기기·다른 PC 검사는 미실행. 이전 검증과 미확인 범위는 그대로 보존"
       ],
-      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1a",
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/blob/main/docs/V12_PACKAGE.md#v11a",
       "devNoteUrl": "https://gimoxagros.tistory.com/46",
       "devNoteEnUrl": "https://gimoxagros.tistory.com/91#nd2-download",
-      "status": "prerelease"
+      "status": "prerelease",
+      "sourceLabel": "v1.2에 통합된 변경 기록 보기"
     },
     {
       "id": "gba-narikiri2-kor-v1-1a",
@@ -148,10 +162,11 @@
         "v1.1 실행·성능 기록을 이번 검증으로 승계하지 않으며 미확인 범위의 이슈 #4 유지",
         "v1.1 ROM에 덧붙이지 말고 일본어 원본에 적용. 기존 SAV 백업 및 다른 ROM 버전 강제저장 상태 재사용 금지"
       ],
-      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.1a",
+      "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/blob/main/docs/V12_PACKAGE.md#v11a",
       "devNoteUrl": "https://gimoxagros.tistory.com/41",
       "devNoteEnUrl": "https://gimoxagros.tistory.com/91#nd2-dialogue",
-      "status": "prerelease"
+      "status": "prerelease",
+      "sourceLabel": "v1.2에 통합된 변경 기록 보기"
     },
     {
       "id": "gba-narikiri2-kor-v1-1",
