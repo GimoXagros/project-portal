@@ -279,6 +279,8 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
     dialog.querySelector('.share-heading button').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     field.addEventListener('click', () => field.select());
+    // Tistory appends the article source to copies that bubble to document.
+    field.addEventListener('copy', event => event.stopPropagation());
     dialog.querySelector('.share-link button').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(field.value);
