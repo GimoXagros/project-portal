@@ -7,6 +7,7 @@ import { sortUpdates } from '../src/utils/dates.js'
 
 const read = name => JSON.parse(readFileSync(new URL('../src/data/' + name + '.json', import.meta.url)))
 const projects = read('projects')
+const reading = read('reading')
 const english = read('releaseNotes.en')
 const live = process.argv.includes('--live')
 const server = live ? null : await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
@@ -364,10 +365,20 @@ try {
         await share.waitFor({ state: 'hidden' })
         assert.ok(await trigger.evaluate(el => el === document.activeElement))
       }
+      const checkReading = async lang => {
+        const links = page.locator('#project-reading .journal-picks a')
+        const ids = reading.topics[project.id]?.[lang]?.slice(0, 3) || []
+        const cards = await links.evaluateAll(nodes => nodes.map(a => [a.href, a.querySelector('strong').textContent,
+          a.querySelector('time').dateTime, a.clientWidth >= a.scrollWidth && a.offsetHeight >= 44]))
+        assert.deepEqual(cards, ids.map(id => [`https://gimoxagros.tistory.com/${id}?lang=${lang}`,
+          reading.posts[id].title, reading.posts[id].date, true]), project.id + ' reading links')
+      }
+      await checkReading('en')
       await checkShare('en')
       await page.locator('.language-select').selectOption('ko')
       assert.equal(await picker.inputValue(), project.version)
       await checkTrail('현재 위치', '홈', '프로젝트 목록')
+      await checkReading('ko')
       await checkShare('ko')
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), project.id + ' overflow')
       if (project === projects[0]) {

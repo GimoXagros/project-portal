@@ -429,6 +429,29 @@ test('development note links follow language on the home feed and timeline, and 
   }
 })
 
+test('reading lists have unique, localized destinations after excluding the current post', () => {
+  const { topics, posts } = JSON.parse(readFileSync(new URL('../../src/data/reading.json', import.meta.url)))
+  const articles = Object.values(topics).flatMap(topic => topic.articles)
+  assert.equal(new Set(articles).size, articles.length)
+  for (const project of projects) {
+    for (const lang of ['ko', 'en']) assert.ok(topics[project.id]?.[lang].length >= 3, project.id)
+  }
+  for (const topic of Object.values(topics)) {
+    for (const lang of ['ko', 'en']) {
+      const ids = topic[lang]
+      if (!ids.length) continue
+      assert.equal(ids.length, new Set(ids).size)
+      for (const article of topic.articles) assert.ok(ids.filter(id => article !== id).length >= 3)
+      for (const id of ids) {
+        const post = posts[id]
+        assert.ok(Number.isSafeInteger(id) && articles.includes(id) && post?.title, String(id))
+        assert.equal(/[가-힣]/.test(post.title), lang === 'ko', post.title)
+        assert.equal(new Date(post.date).toISOString().slice(0, 10), post.date)
+      }
+    }
+  }
+})
+
 test('historical development notes are reachable from the matching release or the general index', async () => {
   const { LanguageContext } = await server.ssrLoadModule('/src/hooks/useLanguage.js')
   const { default: UpdatesPage } = await server.ssrLoadModule('/src/components/UpdatesPage.jsx')

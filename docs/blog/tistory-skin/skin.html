@@ -464,32 +464,6 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
     wrap.appendChild(tools);
     wrap.appendChild(pre);
   });
-  var related = {
-    '3': [['41','나리키리 던전2 v1.1a 수정·배포 기록'],['12','자동 검사와 실기 검증의 차이']],
-    '26': [['40','얼굴과 빛을 다시 다듬은 창가 사진'],['44','설정화에서 넓힌 2D 소담 가을 룩북']],
-    '29': [['42','설치 후 훅 실행이 막힐 때'],['30','작업별로 AI 스킬을 나누는 방법']],
-    '36': [['39','장면을 바꾸는 루미 프롬프트 3종'],['40','기준 이미지를 고른 창가 사진 제작 과정']],
-    '39': [['36','정사각형 말포이 코스프레 프롬프트'],['40','표정과 빛을 다듬은 창가 사진']],
-    '40': [['26','얼굴 일관성을 점검하는 기준'],['44','설정화에서 가을 룩북으로 넓힌 2D 소담']],
-    '41': [['38','이전 v1.1에서 되돌린 최적화와 검증 기준'],['12','검증 결과를 읽는 기준']],
-    '42': [['30','작업별로 AI 스킬을 나누는 방법'],['35','윤문 도구의 보존 검사와 한계']],
-    '43': [['44','AI 캐릭터 소담의 가을 룩북'],['40','사진 스타일의 소담을 다듬은 과정']],
-    '44': [['40','사진 스타일의 소담을 다듬은 과정'],['26','얼굴 일관성을 점검하는 기준']]
-  };
-  var outro = detail.querySelector('.article-outro');
-  if (outro && related[postId]) {
-    var links = document.createElement('ul');
-    links.className = 'related-reading';
-    related[postId].forEach(function (item) {
-      var li = document.createElement('li');
-      var link = document.createElement('a');
-      link.href = '/' + item[0];
-      link.textContent = item[1];
-      li.appendChild(link);
-      links.appendChild(li);
-    });
-    outro.querySelector('strong').after(links);
-  }
 })();
 
 </script>
@@ -563,7 +537,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   if (!pair && query === active) { try { localStorage.setItem(key,active) } catch {} }
   select.value = active
   document.documentElement.lang = active
-  document.querySelectorAll('.gx-nav a, .gx-footer nav a, .breadcrumb a, .gx-hero a[href^="/category"]').forEach(link => {
+  document.querySelectorAll('.gx-nav a, .gx-footer nav a, .breadcrumb a, .gx-hero a[href^="/category"], .outro-links a[href="/category"]').forEach(link => {
     if (link.origin !== location.origin && link.origin !== 'https://gimoxagros.github.io') return
     const url = new URL(link.href)
     url.searchParams.set('lang', active)
@@ -759,6 +733,52 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
 
 
   document.documentElement.classList.remove('gx-filtering')
+  const outro = document.querySelector('.post-detail .article-outro')
+  if (postId && outro) {
+    const root = 'https://gimoxagros.github.io/project-portal/journal/'
+    const css = document.createElement('link')
+    css.rel = 'stylesheet'
+    css.href = root + 'reading.css'
+    document.head.append(css)
+    // Keep the original archive links available if the portal is offline.
+    fetch(root + 'reading.json', { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout?.(7000) })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (!data) return
+        const { topics, posts } = data
+        const id = Number(postId)
+        const original = Number(pair?.ko.slice(1))
+        const name = document.querySelector('.post-detail h1').textContent.toLowerCase().replaceAll(' ', '')
+        const series = name.match(/(?:나리키리던전|narikiridungeon)([23])/)
+        const key = series ? 'gba-narikiri' + series[1] + '-kor'
+          : /디지몬|digimon/.test(name) ? 'gba-dbs1.5-porting'
+          : Object.keys(topics).find(key => name.includes(key.replaceAll('-', '')))
+        const groupFor = n => Object.values(topics).find(topic => topic.articles.includes(n))
+        const subject = groupFor(id) || groupFor(original) || topics[key] || topics.portal
+        const ids = subject[active].filter(n => n !== id && Number.isSafeInteger(n) && posts[n]).slice(0, 3)
+        if (!ids.length) return
+        const list = document.createElement('ul')
+        list.className = 'journal-picks'
+        for (const n of ids) {
+          const { title, date, art } = posts[n]
+          const item = document.createElement('li')
+          item.innerHTML = '<a><span class="journal-art" aria-hidden="true"></span><time></time><strong></strong></a>'
+          const link = item.querySelector('a')
+          link.href = '/' + n + '?lang=' + active
+          link.hreflang = active
+          link.querySelector('span').dataset.art = art
+          const stamp = link.querySelector('time')
+          stamp.dateTime = date
+          stamp.textContent = date.replaceAll('-', '.')
+          link.querySelector('strong').textContent = title
+          list.append(item)
+        }
+        const heading = document.createElement('h2')
+        heading.textContent = !subject.en.length ? '관련 제작 기록' : active === 'en' ? 'Related development notes' : '관련 개발 기록'
+        outro.querySelector('strong').replaceWith(heading)
+        outro.querySelector('p').replaceWith(list)
+      }).catch(() => {})
+  }
   if (active !== 'en') return
   const words = {
     '공유하기':'Share','게시글 공유':'Share post','닫기':'Close','공유 링크':'Share link','링크 복사':'Copy link','앱 공유':'Apps','이메일':'Email',
@@ -833,7 +853,6 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
     a.href = '/?lang=en#reading-paths'
     a.textContent = 'Browse by topic'
   })
-  document.querySelector('.related-reading')?.remove()
 })()
 </script>
 </body>

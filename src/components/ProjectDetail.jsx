@@ -5,6 +5,7 @@ import DownloadSection from './DownloadSection'
 import { lazy, useEffect, useRef, useState } from 'react'
 import HashInfo from './HashInfo'
 import ProjectLogo from './ProjectLogo'
+import reading from '../data/reading.json'
 import ShareButton from './ShareButton'
 import ScreenshotGallery from './ScreenshotGallery'
 import UpdateTimeline from './UpdateTimeline'
@@ -110,8 +111,34 @@ function ProjectContents({ sections }) {
   </details>
 }
 
+function ProjectReading({ ids }) {
+  const { t, language } = useLanguage()
+  const blog = 'https://gimoxagros.tistory.com'
+  return <section id="project-reading" className="detail-section" aria-labelledby="reading-title">
+    <div className="journal-heading">
+      <h2 id="reading-title">{t('관련 개발 기록', 'Related development notes')}</h2>
+      <a href={blog + '/category/개발 기록?lang=' + language} target="_blank" rel="noreferrer">
+        {t('개발 기록 전체 보기', 'All development notes')} <ArrowUpRight size={16} aria-hidden="true" />
+      </a>
+    </div>
+    <ul className="journal-picks">
+      {ids.slice(0, 3).map(id => {
+        const { title, date, art } = reading.posts[id]
+        return <li key={id}>
+          <a href={blog + '/' + id + '?lang=' + language} hrefLang={language} target="_blank" rel="noreferrer">
+            <span className="journal-art" data-art={art} aria-hidden="true" />
+            <time dateTime={date}>{date.replaceAll('-', '.')}</time>
+            <strong>{title}</strong>
+          </a>
+        </li>
+      })}
+    </ul>
+  </section>
+}
+
 export default function ProjectDetail({ project, changelog, onBack, onOpenUpdates }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const picks = reading.topics[project?.id]?.[language]
   if (!project) return <main className="not-found section-pad" id="main-content"><span>404</span><h1>{t('프로젝트를 찾을 수 없습니다.', 'Project not found')}</h1><p>{t('주소가 바뀌었거나 데이터에서 제거된 항목입니다.', 'This project may have moved or is no longer listed.')}</p><button className="button primary" type="button" onClick={onBack}><ArrowLeft size={18} /> {t('아카이브로 돌아가기', 'Back to the archive')}</button></main>
   const patcher = project.webPatcher || project.prerelease?.webPatcher
   const videos = projectVideos(project)
@@ -124,6 +151,7 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
     ...(translation ? [['community-translation', t('번역 참여', 'Contribute a translation')]] : []),
     ...(hasConditions ? [['conditions', t('검증·제한', 'Compatibility')]] : []), ...(hasHashes ? [['integrity', t('무결성', 'File integrity')]] : []),
     ['reports', t('제보', 'Reports')], ['project-changelog', t('업데이트', 'Updates')], ...(project.credits?.length || project.license ? [['credits', t('Credits·라이선스', 'Credits and license')]] : []),
+    ...(picks?.length ? [['project-reading', t('개발 기록', 'Dev notes')]] : []),
   ]
   const installation = <Steps items={project.installGuide} />
   return <main className="project-detail project-branded" id="main-content" style={projectBrandStyle(project)}>
@@ -188,6 +216,7 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
         <ReportCenter project={project} />
         <section className="detail-section project-changelog-section" id="project-changelog" aria-labelledby="project-changelog-title"><div className="detail-section-title"><h2 id="project-changelog-title">{t('최신 업데이트', 'Latest update')}</h2></div><UpdateTimeline changelog={changelog} compact limit={1} /><button className="button ghost" type="button" onClick={() => onOpenUpdates(project.id)}>{t('전체 업데이트 기록 보기', 'View release history')} <ArrowUpRight size={17} /></button></section>
         {(project.credits?.length > 0 || project.license) && <section className="detail-section credit-card" id="credits"><div className="detail-section-title"><h2>{t('Credits·라이선스', 'Credits and license')}</h2></div>{project.credits?.length > 0 && <ul>{project.credits.map((credit, index) => <li key={index}>{typeof credit === 'string' ? credit : <><span>{credit.role}</span><a href={credit.url} target="_blank" rel="noreferrer">{credit.name}</a></>}</li>)}</ul>}{project.license && <p>{project.license}</p>}</section>}
+        {picks?.length > 0 && <ProjectReading ids={picks} />}
       </div>
     </div>
   </main>

@@ -8,6 +8,10 @@ import { sortUpdates } from './src/utils/dates.js'
 // Keep search and the latest update on the home page without shipping the archives.
 const catalog = {
   name: 'portal-catalog',
+  // Tistory reads the same editorial picks as the project detail page.
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'journal/reading.json', source: readFileSync('src/data/reading.json') })
+  },
   resolveId(id) {
     if (id === 'virtual:catalog') return '\0virtual:catalog'
   },
