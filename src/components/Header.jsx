@@ -38,25 +38,27 @@ export default function Header({ site, reading, routeType, pageKey, onNavigateHo
 
   useEffect(() => {
     let frame = 0
+    const toTop = document.querySelector('.back-to-top')
+    const footer = toTop?.closest('footer')
     const update = () => {
       frame = 0
       const article = reading && document.querySelector('.detail-main')
       const bar = barRef.current
+      const offset = Math.max(0, window.scrollY)
+      const remaining = (article ? article.getBoundingClientRect().bottom : document.documentElement.scrollHeight - window.scrollY) - window.innerHeight
+      const ratio = remaining <= 1 ? 1 : offset / (offset + remaining)
+      const floating = offset > Math.min(480, window.innerHeight * .75) && footer?.getBoundingClientRect().top > window.innerHeight
+      toTop?.classList.toggle('is-floating', Boolean(floating))
+      if (floating) toTop.style.setProperty('--position', ratio * 100 + '%')
+      bar.style.setProperty('--scroll-progress', !article && !offset ? 0 : ratio)
       if (article) {
-        const offset = Math.max(0, window.scrollY)
-        const remaining = article.getBoundingClientRect().bottom - window.innerHeight
-        const ratio = remaining <= 1 ? 1 : offset / (offset + remaining)
         const percent = String(Math.floor(ratio * 100))
-        bar.style.setProperty('--scroll-progress', ratio)
         const meter = document.querySelector('.detail-jump-links .reading-percent')
         if (meter && meter.textContent !== percent + '%') {
           bar.setAttribute('aria-valuenow', percent)
           meter.textContent = percent + '%'
           meter.style.setProperty('--read', percent + '%')
         }
-      } else {
-        const height = document.documentElement.scrollHeight - window.innerHeight
-        bar.style.setProperty('--scroll-progress', height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0)
       }
       if (headerRef.current) headerRef.current.dataset.scrolled = String(window.scrollY > 24)
     }

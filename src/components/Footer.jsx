@@ -42,7 +42,11 @@ export default function Footer({ site }) {
     <div className="footer-base">
       <small>© {currentYear} {site.authorName} · {t('비영리 개인 자료실', 'Non-commercial personal archive')}</small>
       {site.githubUrl && <a href={site.githubUrl} target="_blank" rel="noreferrer" aria-label={t('GitHub 방문', 'Visit GitHub')}><GithubIcon size={18} aria-hidden="true" />GitHub</a>}
-      <button type="button" onClick={backToTop}>{t('맨 위로', 'Back to top')}<ArrowUp size={16} aria-hidden="true" /></button>
+      <span className="top-slot">
+        <button className="back-to-top" type="button" onClick={backToTop} aria-label={t('맨 위로', 'Back to top')}>
+          <span>{t('맨 위로', 'Back to top')}</span><ArrowUp size={21} strokeWidth={2.3} aria-hidden="true" />
+        </button>
+      </span>
     </div>
   </footer>
 }

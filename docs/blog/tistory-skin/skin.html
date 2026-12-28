@@ -154,17 +154,17 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
         <a href="/pages/개인정보처리방침">개인정보처리방침</a>
         <a href="[##_rss_url_##]">RSS</a>
         <a href="/manage">관리</a>
-        <button type="button">맨 위로 <span aria-hidden="true">↑</span></button>
+        <span class="top-slot">
+          <button class="back-to-top" type="button" aria-label="맨 위로">
+            <span>맨 위로</span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+          </button>
+        </span>
       </div>
     </div>
   </footer>
 </s_t3>
 <script>
 (function(){
-  document.querySelector('.footer-base button').addEventListener('click', function () {
-    document.querySelector('.gx-header .brand').focus({ preventScroll: true })
-    window.scrollTo({ top: 0 })
-  })
   var theme=document.getElementById('theme-toggle');
   function themeLabel(){theme.setAttribute('aria-label',document.documentElement.dataset.theme==='dark'?'밝은 테마로 변경':'어두운 테마로 변경')}
   themeLabel();theme.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('gx-blog-theme',next)}catch(e){}themeLabel()});
@@ -230,17 +230,22 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   'use strict';
   var detail = document.querySelector('.post-detail');
   var body = detail && detail.querySelector('.article-body');
-  if (!body || document.body.id !== 'tt-body-page') return;
-  var content = body.querySelector('.tt_article_useless_p_margin') || body;
-  var headings = Array.from(content.querySelectorAll('h2,h3')).filter(function (h) {
+  const content = body && document.body.id === 'tt-body-page' && (body.querySelector('.tt_article_useless_p_margin') || body);
+  const headings = content ? Array.from(content.querySelectorAll('h2,h3')).filter(function (h) {
     return h.textContent.trim() && !h.closest('details, .another_category');
-  });
+  }) : [];
   const header = document.querySelector('.gx-header');
+  const footer = document.querySelector('.gx-footer');
+  const toTop = footer.querySelector('.back-to-top');
+  toTop.addEventListener('click', () => {
+    header.querySelector('.brand').focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  });
   const bar = document.createElement('div');
   bar.className = 'reading-progress';
   bar.setAttribute('role', 'progressbar');
   bar.setAttribute('aria-label', '읽기 진행률');
-  header.appendChild(bar);
+  if (content) header.appendChild(bar);
   const meter = document.createElement('span');
   meter.className = 'reading-percent';
   meter.setAttribute('aria-hidden', 'true');
@@ -321,9 +326,13 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   let frame = 0;
   function track() {
     frame = 0;
-    const offset = Math.max(0, header.offsetHeight - detail.getBoundingClientRect().top);
-    const remaining = content.getBoundingClientRect().bottom - innerHeight;
+    const offset = Math.max(0, content ? header.offsetHeight - detail.getBoundingClientRect().top : scrollY);
+    const remaining = (content ? content.getBoundingClientRect().bottom : document.documentElement.scrollHeight - scrollY) - innerHeight;
     const ratio = remaining <= 1 ? 1 : offset / (offset + remaining);
+    const floating = scrollY > Math.min(480, innerHeight * .75) && footer.getBoundingClientRect().top > innerHeight;
+    toTop.classList.toggle('is-floating', floating);
+    if (floating) toTop.style.setProperty('--position', ratio * 100 + '%');
+    if (!content) return;
     const percent = String(Math.floor(ratio * 100));
     trackSection?.();
     bar.style.setProperty('--scroll-progress', ratio);
@@ -341,8 +350,9 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   window.addEventListener('resize', schedule);
   window.addEventListener('load', schedule);
   const observer = new ResizeObserver(schedule);
-  observer.observe(content);
   observer.observe(document.body);
+  if (!content) return;
+  observer.observe(content);
   var postId = location.pathname.replace(/\/$/, '').split('/').pop();
   var promptPosts = ['28', '36', '39', '40'];
   var copyTargets = Array.from(content.querySelectorAll('pre'));
