@@ -177,24 +177,13 @@ Unmodified public asset from [v1.1b](https://github.com/GimoXagros/gba-narikiri2
 - Prior Korean translation: FFR team; follow-up work: Xagros. Dalmoori: RanolP and contributors, Apache-2.0; inherited tools: MIT. Game, translation and image rights remain separate. See [upstream credits](https://github.com/GimoXagros/gba-narikiri2-kor/blob/v1.1b/CREDITS.md).
 - No source/output ROM, save or BIOS is included.
 
-## gba-narikiri3-kor v1.3b BPS
+## gba-narikiri3-kor v1.4 BPS
 
-Unmodified public asset from [v1.3b](https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3b).
+Unmodified public asset from [v1.4](https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.4). This release incorporates the changes from v1.3a, v1.3b and v1.3c. The three earlier test patches are no longer distributed.
 
-- File: `public/patches/gba-narikiri3-kor/v1.3b/ND3_B3TJ_K_v1.3b_FROM_J.bps`
-- Size: `525547 bytes`
-- SHA-256: `6fb69802538dc20137d98e1699cb20b87d57676d36ed945a5d8829f50763c546`
-- Input: B3TJ 일본판 원본 (16777216 bytes); output: 16777216 bytes.
-- Prior Korean translation: 짜알 (1.1); follow-up work: Xagros. Dalmoori: RanolP and contributors, Apache-2.0; inherited tools: MIT. Game, translation and image rights remain separate. See [upstream credits](https://github.com/GimoXagros/gba-narikiri3-kor/blob/v1.3b/CREDITS.md).
-- No source/output ROM, save or BIOS is included.
-
-## gba-narikiri3-kor v1.3a BPS
-
-Unmodified public asset from [v1.3a](https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3a).
-
-- File: `public/patches/gba-narikiri3-kor/v1.3a/ND3_B3TJ_K_v1.3a_FROM_J.bps`
-- Size: `521199 bytes`
-- SHA-256: `4fdaaaa18b65bc97bc352abc6db49d573719333b52444c6a1da2298d02f1300c`
-- Input: B3TJ 일본판 원본 (16777216 bytes); output: 16777216 bytes.
-- Prior Korean translation: 짜알 (1.1); follow-up work: Xagros. Dalmoori: RanolP and contributors, Apache-2.0; inherited tools: MIT. Game, translation and image rights remain separate. See [upstream credits](https://github.com/GimoXagros/gba-narikiri3-kor/blob/v1.3a/CREDITS.md).
+- File: `public/patches/gba-narikiri3-kor/v1.4/ND3_B3TJ_K_v1.4_FROM_J.bps`
+- Size: 525789 bytes
+- SHA-256: b927490a46428645fabe8443b030864ed1705e77b8cd35efb321e12a667cc9ec
+- Input: B3TJ Japanese original (16777216 bytes). Output: 16777216 bytes.
+- Prior Korean translation by 짜알 (1.1), follow-up work by Xagros. Dalmoori by RanolP and contributors (Apache-2.0). Inherited tools are MIT licensed. Game, translation and image rights remain separate. See [upstream credits](https://github.com/GimoXagros/gba-narikiri3-kor/blob/main/CREDITS.md).
 - No source/output ROM, save or BIOS is included.

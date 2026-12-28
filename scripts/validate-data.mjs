@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { isISODate } from '../src/utils/dates.js'
 import { downloadItems, expectedAssetUrl, prereleaseRecord, releaseIdentity, releasePolicy } from './release-utils.mjs'
 import { githubRepository } from '../src/utils/reports.js'
+import { projectVideos } from '../src/utils/projectMeta.js'
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)))
 
@@ -232,8 +233,22 @@ export function validateData(projectsOverride) {
     const hashValues = [project.originalHash, project.patchHash, project.patchedHash, ...(project.hashes || []).map((item) => item.value), ...downloads.map((item) => item.sha256), ...downloadItems(preview || {}).map((item) => item.sha256)].filter(Boolean)
     for (const value of hashValues) if (!sha256.test(value)) fail('src/data/projects.json', project.id, `SHA-256은 64자리 hexadecimal이어야 합니다: ${value}`)
 
-    const imageRefs = [project.coverImage, project.video?.poster, branding?.logo, ...(project.screenshots || []).map((item) => item.src)].filter(Boolean)
+    const videos = projectVideos(project)
+    if (!Array.isArray(videos) || (project.video && project.videos)) {
+      fieldError('videos', videos, 'video or videos array')
+      continue
+    }
+    for (const [i, video] of videos.entries()) {
+      if (typeof video?.src !== 'string' || !/^assets\/[\w./-]+\.mp4$/.test(video.src) || video.src.includes('..') || !existsSync(join(root, 'public', video.src))) {
+        fieldError(`videos[${i}].src`, video?.src, 'existing local MP4')
+      }
+      for (const key of videos.length > 1 ? ['label', 'caption', 'poster'] : ['caption']) {
+        if (typeof video?.[key] !== 'string' || !video[key].trim()) fieldError(`videos[${i}].${key}`, video?.[key], 'non-empty string')
+      }
+    }
+    const imageRefs = [project.coverImage, ...videos.map(video => video?.poster), branding?.logo, ...(project.screenshots || []).map((item) => item.src)].filter(Boolean)
     for (const image of imageRefs) {
+      if (typeof image !== 'string') { fieldError('image', image, 'image path'); continue }
       if (/^(https?:|data:|blob:)/i.test(image)) continue
       const localPath = join(root, 'public', image.replace(/^\.?[\\/]/, ''))
       if (!existsSync(localPath)) fail('src/data/projects.json', project.id, `로컬 이미지가 존재하지 않습니다: ${image}`)

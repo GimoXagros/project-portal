@@ -3,6 +3,17 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { validateData } from '../validate-data.mjs'
 const projects = JSON.parse(readFileSync(new URL('../../src/data/projects.json',import.meta.url),'utf8'))
+test('each gallery clip needs a local file, a poster and a selection label', () => {
+  const data = structuredClone(projects)
+  const [intro, battle] = data.find(p => p.id === 'gba-narikiri3-kor').videos
+  intro.src = 'assets/missing.mp4'
+  battle.poster = 'assets/missing.png'
+  battle.label = ''
+  const errors = validateData(data).errors.join('\n')
+  assert.match(errors, /missing\.mp4/)
+  assert.match(errors, /missing\.png/)
+  assert.match(errors, /videos\[1\]\.label/)
+})
 test('duplicate validator normalizes only exact cross-field sentences',()=>{
   const data = structuredClone(projects)
   data[0].features.push('  Exact   Sentence.  ')

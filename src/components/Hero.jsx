@@ -6,7 +6,7 @@ import { latestDate } from '../utils/dates'
 import { assetUrl } from '../utils/projectMeta'
 
 const highlights = [
-  ['gba-narikiri3-kor', 'play/forest-battle.png'],
+  ['gba-narikiri3-kor', 'v1.4/06-fireball.png'],
   ['gba-narikiri2-kor', 'gallery/world-map.png'],
   ['gba-dbs1.5-porting', 'v104-capture/train-fight.png'],
 ]

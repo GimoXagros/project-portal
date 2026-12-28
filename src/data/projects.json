@@ -1985,29 +1985,40 @@
     },
     "screenshots": [
       {
-        "src": "assets/projects/gba-narikiri3-kor/play/forest-battle.png",
-        "alt": "숲속에서 슬라임을 공격하는 로이드 일행",
-        "label": "숲속에서 슬라임을 공격하는 로이드 일행"
+        "src": "assets/projects/gba-narikiri3-kor/v1.4/01-title.png",
+        "alt": "한글 타이틀과 시작 메뉴"
       },
       {
-        "src": "assets/projects/gba-narikiri3-kor/play/brown-event.png",
-        "alt": "초고대 문명의 유산을 소개하는 브라운 박사",
-        "label": "초고대 문명의 유산을 소개하는 브라운 박사"
+        "src": "assets/projects/gba-narikiri3-kor/v1.4/02-brown.png",
+        "alt": "초고대 문명의 유산을 소개하는 브라운 박사"
       },
       {
-        "src": "assets/projects/gba-narikiri3-kor/play/village-map.png",
-        "alt": "미나클 마을 지도와 이동 경로",
-        "label": "미나클 마을 지도와 이동 경로"
+        "src": "assets/projects/gba-narikiri3-kor/v1.4/03-village.png",
+        "alt": "미나클 광장에 도착한 훌리오"
       },
       {
-        "src": "assets/projects/gba-narikiri3-kor/play/mission-turn.png",
-        "alt": "숲에서 다섯 번째 턴을 맞은 일행",
-        "label": "숲에서 다섯 번째 턴을 맞은 일행"
+        "src": "assets/projects/gba-narikiri3-kor/v1.4/04-companions.png",
+        "alt": "동료 마리와 콩맨을 소개하는 스탄"
       },
       {
-        "src": "assets/projects/gba-narikiri3-kor/gallery/costume-list.png",
-        "label": "의상 목록",
-        "alt": "나리키리 던전 3 한글화 개발판 · 의상 목록"
+        "src": "assets/projects/gba-narikiri3-kor/v1.4/05-tactics.png",
+        "alt": "숲에서 로이드 팀의 행동을 선택하는 전술 메뉴"
+      },
+      {
+        "src": "assets/projects/gba-narikiri3-kor/v1.4/06-fireball.png",
+        "alt": "슬라임을 향해 파이어볼을 날리는 지니어스"
+      },
+      {
+        "src": "assets/projects/gba-narikiri3-kor/v1.4/07-victory.png",
+        "alt": "전투를 마친 로이드 일행과 획득한 경험치·갈드"
+      },
+      {
+        "src": "assets/projects/gba-narikiri3-kor/v1.4/08-costumes.png",
+        "alt": "훌리오와 캐로의 의상 변경 화면"
+      },
+      {
+        "src": "assets/projects/gba-narikiri3-kor/v1.4/09-bestiary.png",
+        "alt": "몬스터 도감에 실린 크라켄의 공격 방식 (검수용 합성 세이브)"
       }
     ],
     "features": [
@@ -2063,14 +2074,6 @@
         "value": "d083d66b818b1353a449af7f1dd4232b490c254a4107951a3749973d03a0a394"
       },
       {
-        "label": "v1.3b 결과 (16777216 bytes) SHA-256",
-        "value": "957002b13e0b2d669ad93cc6598b50ebd9888455768164c6a9b05d1260955886"
-      },
-      {
-        "label": "v1.3c 결과 SHA-256",
-        "value": "8a01b00d4bba41909583ead9cbe71451f5ff8756e497243ee0412f1b6ac1fc38"
-      },
-      {
         "label": "v1.4 결과 SHA-256",
         "value": "34fbde0b2685cfb9f167c24ac8873d5146648c0c59f85c77eb2fbe88820fb8d4"
       }
@@ -2096,7 +2099,7 @@
           "releaseDate": "2026-12-27",
           "releaseUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.4",
           "title": "v1.4 정식판 — 목록 표시 속도 개선과 상점 판매 오류 수정",
-          "summary": "도감과 아이템 목록의 설명이 더 빨리 바뀝니다. 상점에선 실제로 받을 금액을 표시하고 소지금 한도를 넘는 판매는 취소합니다.",
+          "summary": "v1.3a~v1.3c의 대사 간격·메뉴 그림·목록 표시 수정을 한데 담았습니다. 도감과 아이템 설명이 더 빨리 바뀌고, 상점은 판매 대금을 정확히 표시하며 소지금 한도를 넘는 거래를 취소합니다.",
           "source": {
             "label": "B3TJ 일본판 원본",
             "size": 16777216,
@@ -2113,81 +2116,6 @@
             "filename": "gba-narikiri3-kor-v1.4.gba",
             "size": 16777216,
             "sha256": "34fbde0b2685cfb9f167c24ac8873d5146648c0c59f85c77eb2fbe88820fb8d4"
-          }
-        },
-        {
-          "version": "v1.3c",
-          "releaseDate": "2026-12-26",
-          "releaseUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3c",
-          "summary": "아이템이나 의상 목록을 넘길 때 이전 줄과 새 줄의 글자가 잠깐 섞이는 현상을 고쳤습니다.",
-          "title": "v1.3c 프리릴리스",
-          "prerelease": true,
-          "source": {
-            "label": "B3TJ 일본판 원본",
-            "size": 16777216,
-            "sha256": "d083d66b818b1353a449af7f1dd4232b490c254a4107951a3749973d03a0a394"
-          },
-          "patch": {
-            "filename": "ND3_B3TJ_K_v1.3c_FROM_J.bps",
-            "url": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/download/v1.3c/ND3_B3TJ_K_v1.3c_FROM_J.bps",
-            "size": 525521,
-            "sha256": "9df7fdfdb5fd2a37e7d981a794989cc5f4f8ea740f3dc61da064da090ded3752",
-            "path": "patches/gba-narikiri3-kor/v1.3c/ND3_B3TJ_K_v1.3c_FROM_J.bps"
-          },
-          "output": {
-            "filename": "gba-narikiri3-kor-v1.3c.gba",
-            "size": 16777216,
-            "sha256": "8a01b00d4bba41909583ead9cbe71451f5ff8756e497243ee0412f1b6ac1fc38"
-          }
-        },
-        {
-          "version": "v1.3b",
-          "title": "v1.3b — 공백·줄바꿈과 목록 출력 보완",
-          "summary": "일본어 원본에 직접 적용하는 16MiB 누적 패치입니다. 설명·대사의 공백과 줄바꿈, 목록 타일 처리를 보완했습니다.",
-          "releaseUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3b",
-          "releaseDate": "2026-10-30",
-          "prerelease": true,
-          "source": {
-            "label": "B3TJ 일본판 원본",
-            "size": 16777216,
-            "sha256": "d083d66b818b1353a449af7f1dd4232b490c254a4107951a3749973d03a0a394"
-          },
-          "patch": {
-            "filename": "ND3_B3TJ_K_v1.3b_FROM_J.bps",
-            "path": "patches/gba-narikiri3-kor/v1.3b/ND3_B3TJ_K_v1.3b_FROM_J.bps",
-            "url": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/download/v1.3b/ND3_B3TJ_K_v1.3b_FROM_J.bps",
-            "size": 525547,
-            "sha256": "6fb69802538dc20137d98e1699cb20b87d57676d36ed945a5d8829f50763c546"
-          },
-          "output": {
-            "filename": "ND3_B3TJ_K_v1.3b.gba",
-            "size": 16777216,
-            "sha256": "957002b13e0b2d669ad93cc6598b50ebd9888455768164c6a9b05d1260955886"
-          }
-        },
-        {
-          "version": "v1.3a",
-          "title": "v1.3a — 대사 간격과 메뉴 그림 보완",
-          "summary": "반각 공백·줄바꿈과 메뉴 그림을 보완한 16MiB 프리릴리즈입니다. 일부 목록 전환 타이밍 차이가 남아 있습니다.",
-          "releaseUrl": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/tag/v1.3a",
-          "releaseDate": "2026-10-25",
-          "prerelease": true,
-          "source": {
-            "label": "B3TJ 일본판 원본",
-            "size": 16777216,
-            "sha256": "d083d66b818b1353a449af7f1dd4232b490c254a4107951a3749973d03a0a394"
-          },
-          "patch": {
-            "filename": "ND3_B3TJ_K_v1.3a_FROM_J.bps",
-            "path": "patches/gba-narikiri3-kor/v1.3a/ND3_B3TJ_K_v1.3a_FROM_J.bps",
-            "url": "https://github.com/GimoXagros/gba-narikiri3-kor/releases/download/v1.3a/ND3_B3TJ_K_v1.3a_FROM_J.bps",
-            "size": 521199,
-            "sha256": "4fdaaaa18b65bc97bc352abc6db49d573719333b52444c6a1da2298d02f1300c"
-          },
-          "output": {
-            "filename": "ND3_B3TJ_K_v1.3a.gba",
-            "size": 16777216,
-            "sha256": "0008712948a3dd570d817bdcb15ec2c3ae3a12bf06d56047882569f091e66968"
           }
         },
         {
@@ -2267,11 +2195,22 @@
         }
       ]
     },
-    "video": {
-      "src": "assets/projects/gba-narikiri3-kor/play/opening-event-audio.mp4",
-      "poster": "assets/projects/gba-narikiri3-kor/play/brown-event.png",
-      "caption": "v1.3b · 브라운 박사가 두 주인공에게 장치를 소개하는 오프닝 이벤트 (mGBA 녹화, 게임 소리 포함)"
-    }
+    "videos": [
+      {
+        "src": "assets/projects/gba-narikiri3-kor/v1.4/prologue.mp4",
+        "poster": "assets/projects/gba-narikiri3-kor/v1.4/prologue.png",
+        "label": "프롤로그",
+        "caption": "v1.4 · 브라운 박사가 시간 여행 장치에 ‘드림호’라는 이름을 붙이자 훌리오와 캐로가 히어로를 만나러 가자며 기뻐합니다.",
+        "note": "무음 · 0:41"
+      },
+      {
+        "src": "assets/projects/gba-narikiri3-kor/v1.4/battle.mp4",
+        "poster": "assets/projects/gba-narikiri3-kor/v1.4/battle.png",
+        "label": "숲속 전투",
+        "caption": "v1.4 · 숲에서 로이드 일행에게 이동 명령을 내리면 로이드와 지니어스, 콜레트가 슬라임을 상대로 싸웁니다.",
+        "note": "무음 · 0:41"
+      }
+    ]
   },
   {
     "id": "ai-work-skills",

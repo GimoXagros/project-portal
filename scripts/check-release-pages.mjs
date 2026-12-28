@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
-import { getStatusLabel } from '../src/utils/projectMeta.js'
+import { getStatusLabel, projectVideos } from '../src/utils/projectMeta.js'
 import { sortUpdates } from '../src/utils/dates.js'
 
 const read = name => JSON.parse(readFileSync(new URL('../src/data/' + name + '.json', import.meta.url)))
@@ -271,20 +271,30 @@ try {
       assert.equal(await page.locator('.detail-facts dd').first().innerText(), getStatusLabel(project.status, (_, en) => en))
       const gallery = page.locator('#project-media')
       const shots = project.screenshots || []
-      assert.equal(await gallery.count(), Number(!!(shots.length || project.video)))
-      if (shots.length) {
-        const strip = gallery.locator('.gallery-strip')
-        const thumbs = strip.getByRole('button')
-        const offset = Number(!!project.video)
+      const videos = projectVideos(project)
+      assert.equal(await gallery.count(), Number(!!(shots.length || videos.length)))
+      const strip = gallery.locator('.gallery-strip')
+      const thumbs = strip.getByRole('button')
+      const offset = videos.length
+      const stageHeight = () => gallery.locator('.gallery-stage').evaluate(el => el.clientHeight)
+      const height = shots.length || videos.length ? await stageHeight() : 0
+      if (shots.length || videos.length > 1) {
         assert.ok(await strip.evaluate(el => el.scrollWidth <= el.clientWidth))
-        const stageHeight = () => gallery.locator('.gallery-stage').evaluate(el => el.clientHeight)
-        const height = await stageHeight()
         assert.equal(await thumbs.count(), shots.length + offset)
-        if (project.video) {
+        for (const [i, video] of videos.entries()) {
+          if (i) await thumbs.nth(i).press('Enter')
+          assert.equal(await thumbs.nth(i).getAttribute('aria-pressed'), 'true')
+          assert.equal(await strip.locator('[aria-pressed=true]').count(), 1)
           const film = gallery.locator('video')
           assert.ok(await film.isVisible())
-          assert.equal(await film.evaluate(el => el.poster), new URL(project.video.poster || shots[0].src, base).href)
+          assert.equal(await film.evaluate(el => el.poster), new URL(video.poster || shots[0].src, base).href)
+          assert.equal(await film.evaluate(el => el.src), new URL(video.src, base).href)
+          assert.ok(await film.evaluate(el => el.controls && el.playsInline && el.preload === 'none' && el.paused && !el.autoplay))
+          assert.equal(await film.getAttribute('aria-label'), await gallery.locator('figcaption').innerText())
+          assert.equal(await stageHeight(), height)
         }
+      }
+      if (shots.length) {
         for (const [i, shot] of shots.entries()) {
           const thumb = thumbs.nth(i + offset)
           await thumb.click()
@@ -296,7 +306,7 @@ try {
             assert.equal(src, new URL(shot.src, base).href)
           }
         }
-        if (project.video) assert.ok(await gallery.locator('video').isHidden())
+        if (videos.length) assert.ok(await gallery.locator('video').isHidden())
         const zoom = gallery.locator('.gallery-stage button')
         await zoom.click()
         const viewer = gallery.getByRole('dialog')
@@ -310,9 +320,10 @@ try {
         await page.keyboard.press('Escape')
         await viewer.waitFor({ state: 'hidden' })
         assert.ok(await zoom.evaluate(el => el === document.activeElement))
-        if (project.video) {
+        if (videos.length) {
           await thumbs.first().click()
           assert.ok(await gallery.locator('video').isVisible())
+          assert.equal(await gallery.locator('video').evaluate(el => el.src), new URL(videos[0].src, base).href)
         }
       }
       if (project.webPatcher) {

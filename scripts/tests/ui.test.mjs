@@ -107,6 +107,19 @@ test('all projects expose their full public release history from the first recor
   assert.ok(timeline.indexOf('v0.7.7-custom.r7') < timeline.indexOf('v0.7.7-custom.r6'))
 })
 
+test('Narikiri 3 retains the v1.3 test history without retired release links or patch choices', async () => {
+  const game = projects.find(p => p.id === 'gba-narikiri3-kor')
+  assert.deepEqual(game.webPatcher.versions.map(v => v.version), ['v1.4', 'v1.3', 'v1.2', 'v1.1a'])
+  const { getProjectChangelog } = await server.ssrLoadModule('/src/data/changelogs/index.js')
+  for (const language of ['ko', 'en']) {
+    const { entries } = getProjectChangelog(game.id, language)
+    for (const version of ['v1.3a', 'v1.3b', 'v1.3c']) {
+      assert.equal(entries.find(e => e.version === version).releaseUrl, undefined)
+      assert.ok(entries[0].changes.some(change => change.includes(version)))
+    }
+  }
+})
+
 test('Narikiri renders its current stable release with all selectable patch versions', async () => {
   const projects = JSON.parse(readFileSync(new URL('../../src/data/projects.json', import.meta.url), 'utf8'))
   const project = projects.find((item) => item.id === 'gba-narikiri2-kor')
