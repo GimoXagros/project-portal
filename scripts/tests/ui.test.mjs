@@ -255,6 +255,10 @@ test('detail has one copy of notes, real jump targets and one compact update', a
     assert.equal(occurrences(html, 'class="update-marker"'),1)
     assert.match(html,/전체 업데이트 기록 보기/)
     assert.match(html,/페이지 내 빠른 이동/)
+    const toc = html.match(/<details class="detail-jump-links".*?<\/details>/)?.[0]
+    assert.ok(toc?.includes('목차'))
+    assert.equal(occurrences(toc, 'aria-current="location"'), 1)
+    assert.ok(toc.indexOf('aria-controls="reports"') < toc.indexOf('aria-controls="project-changelog"'))
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])
     assert.equal(new Set(ids).size,ids.length)
     for (const hash of project.downloads.map(d=>d.sha256)) assert.ok(html.includes(hash))

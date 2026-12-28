@@ -1,8 +1,8 @@
 import { useLanguage } from '../hooks/useLanguage'
 import GithubIcon from './icons/GithubIcon'
-import { ArrowLeft, ArrowUpRight, CalendarDays, House } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CalendarDays, House, List } from 'lucide-react'
 import DownloadSection from './DownloadSection'
-import { lazy } from 'react'
+import { lazy, useEffect, useRef, useState } from 'react'
 import HashInfo from './HashInfo'
 import ProjectLogo from './ProjectLogo'
 import ScreenshotGallery from './ScreenshotGallery'
@@ -27,9 +27,86 @@ function Steps({ items }) {
 function jumpTo(id) {
   const section = document.getElementById(id)
   const target = section?.querySelector('h2, summary') || section
-  target?.setAttribute('tabindex', '-1')
+  if (target?.matches('summary')) target.parentElement.open = true
+  else target?.setAttribute('tabindex', '-1')
   target?.focus({ preventScroll: true })
   section?.scrollIntoView({ block: 'start' })
+}
+
+function centerSelection(nav) {
+  const selected = nav.querySelector('[aria-current]')
+  nav.scrollTop = selected.offsetTop - nav.clientHeight / 2 + selected.offsetHeight / 2
+}
+
+function ProjectContents({ sections }) {
+  const { t } = useLanguage()
+  const panel = useRef(null)
+  const [current, setCurrent] = useState(0)
+
+  useEffect(() => {
+    const toc = panel.current
+    const wide = window.matchMedia('(min-width: 1025px)')
+    const targets = sections.map(([id]) => document.getElementById(id))
+    function track() {
+      const line = document.querySelector('.topbar').offsetHeight + (wide.matches ? 32 : 88)
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+      const index = targets.findLastIndex(el => el && (atEnd || el.getBoundingClientRect().top <= line))
+      setCurrent(Math.max(0, index))
+    }
+    function layout() {
+      toc.open = wide.matches
+    }
+    function dismiss(event) {
+      if (!wide.matches && !toc.contains(event.target)) toc.open = false
+    }
+    layout()
+    const observer = new ResizeObserver(track)
+    observer.observe(toc.closest('.detail-layout'))
+    wide.addEventListener('change', layout)
+    window.addEventListener('scroll', track, { passive: true })
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    return () => {
+      observer.disconnect()
+      wide.removeEventListener('change', layout)
+      window.removeEventListener('scroll', track)
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+    }
+  }, [sections])
+
+  useEffect(() => {
+    const nav = panel.current.querySelector('nav')
+    if (window.innerWidth > 1024 && !nav.contains(document.activeElement)) centerSelection(nav)
+  }, [current])
+
+  function reveal() {
+    const toc = panel.current
+    if (!toc.open) return
+    const nav = toc.querySelector('nav')
+    centerSelection(nav)
+    if (window.innerWidth <= 1024 && nav.getBoundingClientRect().bottom > window.innerHeight) toc.scrollIntoView({ block: 'start' })
+  }
+
+  return <details className="detail-jump-links" ref={panel} onToggle={reveal} onKeyDown={event => {
+    if (event.key === 'Escape') {
+      panel.current.open = false
+      panel.current.querySelector('summary').focus()
+    }
+  }}>
+    <summary>
+      <List size={18} aria-hidden="true" />{t('목차', 'Contents')}
+      <span className="toc-current">{sections[current][1]}</span>
+      <span className="toc-count">{current + 1} / {sections.length}</span>
+    </summary>
+    <nav aria-label={t('페이지 내 빠른 이동', 'On this page')}>
+      {sections.map(([id, label], index) => <button type="button" key={id}
+        aria-controls={id} aria-current={index === current ? 'location' : undefined}
+        onClick={() => jumpTo(id)}>
+        <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{label}
+      </button>)}
+    </nav>
+  </details>
 }
 
 export default function ProjectDetail({ project, changelog, onBack, onOpenUpdates }) {
@@ -44,7 +121,7 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
     ...(project.installGuide?.length ? [['installation', t('설치', 'Installation')]] : []),
     ...(translation ? [['community-translation', t('번역 참여', 'Contribute a translation')]] : []),
     ...(hasConditions ? [['conditions', t('검증·제한', 'Compatibility')]] : []), ...(hasHashes ? [['integrity', t('무결성', 'File integrity')]] : []),
-    ['project-changelog', t('업데이트', 'Updates')], ['reports', t('제보', 'Reports')], ...(project.credits?.length || project.license ? [['credits', t('Credits·라이선스', 'Credits and license')]] : []),
+    ['reports', t('제보', 'Reports')], ['project-changelog', t('업데이트', 'Updates')], ...(project.credits?.length || project.license ? [['credits', t('Credits·라이선스', 'Credits and license')]] : []),
   ]
   const installation = <Steps items={project.installGuide} />
   return <main className="project-detail project-branded" id="main-content" style={projectBrandStyle(project)}>
@@ -73,8 +150,14 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
         <div><dt>{t('배포일', 'Release date')}</dt><dd>{project.releaseDate || t('미정', 'Unspecified')}</dd></div>
       </dl>
     </div>
-    <nav className="detail-jump-links" aria-label={t('페이지 내 빠른 이동', 'On this page')}>{sections.map(([id, label]) => <button type="button" key={id} onClick={() => jumpTo(id)}>{label}</button>)}</nav>
     <div className="detail-layout section-pad">
+      <div className="detail-rail">
+        <ProjectContents key={project.id} sections={sections} />
+        <aside className="detail-aside" aria-label={t('프로젝트 부가 정보', 'Additional project information')}>
+          {(project.fileSize || project.lastUpdated) && <dl className="aside-facts">{project.fileSize && <div><dt>{t('파일 크기', 'File size')}</dt><dd>{project.fileSize}</dd></div>}{project.lastUpdated && <div><dt><CalendarDays size={15} /> {t('최종 업데이트', 'Last updated')}</dt><dd>{project.lastUpdated}</dd></div>}</dl>}
+          {project.tags?.length > 0 && <div className="chip-row">{project.tags.map((tag) => <span className="chip" key={tag}>#{tag}</span>)}</div>}
+        </aside>
+      </div>
       <div className="detail-main">
         <section className="detail-section intro-section" id="overview"><div className="detail-section-title"><h2>{t('프로젝트 개요', 'Project overview')}</h2></div><p className="lead-description">{project.description}</p><ListBlock title={t('핵심 기능', 'Key features')} items={project.features} /></section>
         <ScreenshotGallery key={project.id} screenshots={project.screenshots} video={project.video} />
@@ -101,11 +184,6 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
         <section className="detail-section project-changelog-section" id="project-changelog" aria-labelledby="project-changelog-title"><div className="detail-section-title"><h2 id="project-changelog-title">{t('최신 업데이트', 'Latest update')}</h2></div><UpdateTimeline changelog={changelog} compact limit={1} /><button className="button ghost" type="button" onClick={() => onOpenUpdates(project.id)}>{t('전체 업데이트 기록 보기', 'View release history')} <ArrowUpRight size={17} /></button></section>
         {(project.credits?.length > 0 || project.license) && <section className="detail-section credit-card" id="credits"><div className="detail-section-title"><h2>{t('Credits·라이선스', 'Credits and license')}</h2></div>{project.credits?.length > 0 && <ul>{project.credits.map((credit, index) => <li key={index}>{typeof credit === 'string' ? credit : <><span>{credit.role}</span><a href={credit.url} target="_blank" rel="noreferrer">{credit.name}</a></>}</li>)}</ul>}{project.license && <p>{project.license}</p>}</section>}
       </div>
-      <aside className="detail-aside" aria-label={t('프로젝트 부가 정보', 'Additional project information')}>
-        {(project.fileSize || project.lastUpdated) && <dl className="aside-facts">{project.fileSize && <div><dt>{t('파일 크기', 'File size')}</dt><dd>{project.fileSize}</dd></div>}{project.lastUpdated && <div><dt><CalendarDays size={15} /> {t('최종 업데이트', 'Last updated')}</dt><dd>{project.lastUpdated}</dd></div>}</dl>}
-        {project.credits?.length > 0 && <button type="button" className="back-button" onClick={() => jumpTo('credits')}>{t('Credits·출처 확인', 'Credits and sources')} <ArrowUpRight size={16} /></button>}
-        {project.tags?.length > 0 && <div className="chip-row">{project.tags.map((tag) => <span className="chip" key={tag}>#{tag}</span>)}</div>}
-      </aside>
     </div>
   </main>
 }

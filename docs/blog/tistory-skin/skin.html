@@ -235,31 +235,82 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   var headings = Array.from(content.querySelectorAll('h2,h3')).filter(function (h) {
     return h.textContent.trim() && !h.closest('details, .another_category');
   });
-  if (headings.length >= 3 && !detail.querySelector('.reading-toc')) {
-    var toc = document.createElement('details');
+  if (headings.length >= 2 && !detail.querySelector('.reading-toc')) {
+    const wide = matchMedia('(min-width: 1025px)');
+    const toc = document.createElement('details');
     toc.className = 'reading-toc';
-    var summary = document.createElement('summary');
-    summary.textContent = '이 글에서 찾기';
-    toc.appendChild(summary);
-    var nav = document.createElement('nav');
+    toc.open = wide.matches;
+    const summary = document.createElement('summary');
+    const current = document.createElement('span');
+    current.className = 'toc-current';
+    const count = document.createElement('span');
+    count.className = 'toc-count';
+    summary.append('목차', current, count);
+    const nav = document.createElement('nav');
     nav.setAttribute('aria-label', '본문 목차');
-    var list = document.createElement('ul');
-    headings.forEach(function (h, index) {
-      if (!h.id) {
+    const hasSections = headings.some(el => el.tagName === 'H2');
+    const links = headings.map(function (h, index) {
+      if (!h.id || document.getElementById(h.id) !== h) {
         var id = 'gx-section-' + (index + 1);
         while (document.getElementById(id)) id += '-heading';
         h.id = id;
       }
-      var li = document.createElement('li');
-      var a = document.createElement('a');
+      const a = document.createElement('a');
       a.href = '#' + encodeURIComponent(h.id);
-      a.textContent = h.textContent.trim();
-      li.appendChild(a);
-      list.appendChild(li);
+      const number = document.createElement('span');
+      number.setAttribute('aria-hidden', 'true');
+      number.textContent = String(index + 1).padStart(2, '0');
+      a.append(number, h.textContent.trim());
+      if (h.tagName === 'H3' && hasSections) a.className = 'toc-child';
+      a.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (!h.hasAttribute('tabindex')) h.tabIndex = -1;
+        h.focus({ preventScroll: true });
+      });
+      nav.appendChild(a);
+      return a;
     });
-    nav.appendChild(list);
-    toc.appendChild(nav);
+    toc.append(summary, nav);
     body.before(toc);
+    let active = -1;
+    function reveal() {
+      if (!toc.open || active < 0) return;
+      const selected = links[active];
+      nav.scrollTop = selected.offsetTop - nav.clientHeight / 2 + selected.offsetHeight / 2;
+    }
+    function track() {
+      const line = wide.matches ? 112 : 156;
+      const index = Math.max(0, headings.findLastIndex(h => h.getBoundingClientRect().top <= line));
+      if (index === active) return;
+      if (active >= 0) links[active].removeAttribute('aria-current');
+      active = index;
+      links[active].setAttribute('aria-current', 'location');
+      current.textContent = headings[active].textContent.trim();
+      count.textContent = (active + 1) + ' / ' + headings.length;
+      if (wide.matches && !nav.contains(document.activeElement)) reveal();
+    }
+    track();
+    window.addEventListener('scroll', track, { passive: true });
+    window.addEventListener('resize', track);
+    window.addEventListener('load', track);
+    wide.addEventListener('change', () => { toc.open = wide.matches; });
+    toc.addEventListener('toggle', () => {
+      reveal();
+      if (toc.open && !wide.matches && nav.getBoundingClientRect().bottom > innerHeight) {
+        toc.scrollIntoView({ block: 'start' });
+      }
+    });
+    toc.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        toc.open = false;
+        summary.focus();
+      }
+    });
+    function dismiss(event) {
+      if (!wide.matches && !toc.contains(event.target)) toc.open = false;
+    }
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
   }
   var postId = location.pathname.replace(/\/$/, '').split('/').pop();
   var promptPosts = ['28', '36', '39', '40'];
@@ -612,13 +663,13 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
     '블로그 글':'Journal posts','작업 기록':'Journal','최근 작업 기록':'Recent posts','개발 과정과 AI 이미지·룩북·가상 여행 제작 기록을 이어서 읽어 보세요.':'Read the latest posts in English.','전체 글 보기 →':'All posts →','글 읽기':'Read post','이어서 읽기':'Keep reading','관심 있는 주제에서 다음 기록을 찾아보세요.':'Find another post on a topic that interests you.','다음 읽을거리':'Related reading','자료실 이용 안내':'Archive guide','댓글':'Comments','태그 모아보기':'Browse tags','방명록':'Guestbook','← 이전':'← Previous','다음 →':'Next →','글 목록 페이지':'Post navigation',
     '만드는 과정까지 함께 남깁니다.':'Behind the projects','이 블로그는 GimoXagros의 개발 기록과 소담의 AI 콘텐츠 제작 과정을 정리합니다. 원본 제작자·번역자와 후속 작업을 구분하며, 프로젝트별 Credits와 라이선스는 포털 및 저장소에서 확인할 수 있습니다. 원본 게임 ROM·BIOS·펌웨어는 제공하지 않습니다.':'This journal documents development by GimoXagros and creative work by Sodam. See the portal and repositories for original authors, translators, subsequent contributions and licenses. Original game ROMs, BIOS files and firmware are not distributed here.',
     '프로젝트 목록':'Projects','업데이트 기록':'Release history','오류 제보':'Report an issue','자주 묻는 질문':'FAQ','블로그':'Blog','맨 위로':'Back to top',
-    '하단 메뉴':'Footer navigation','레트로 게임과 AI 제작, 만드는 과정의 기록.':'A journal of retro game development and AI art.','프로젝트 포털 ↗':'Project portal ↗','소담이 이모티콘으로 응원하기':'Support Sodam with stickers','개인정보처리방침':'Privacy policy','관리':'Manage','이 글에서 찾기':'On this page','본문 목차':'Table of contents','아직 이 목록에 공개된 글이 없습니다.':'There are no published posts here yet.','보호된 글입니다.':'This post is password protected.','글 비밀번호':'Post password','확인':'Submit'
+    '하단 메뉴':'Footer navigation','레트로 게임과 AI 제작, 만드는 과정의 기록.':'A journal of retro game development and AI art.','프로젝트 포털 ↗':'Project portal ↗','소담이 이모티콘으로 응원하기':'Support Sodam with stickers','개인정보처리방침':'Privacy policy','관리':'Manage','목차':'Contents','본문 목차':'Table of contents','아직 이 목록에 공개된 글이 없습니다.':'There are no published posts here yet.','보호된 글입니다.':'This post is password protected.','글 비밀번호':'Post password','확인':'Submit'
   }
   const root = document.body
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
   while (walker.nextNode()) {
     const node = walker.currentNode
-    if (!node.parentElement || node.parentElement.closest('script,style,textarea,select,.article-body,.comments,.post-summary h2,.post-summary p,.post-detail h1,.breadcrumb [aria-current]')) continue
+    if (!node.parentElement || node.parentElement.closest('script,style,textarea,select,.article-body,.comments,.post-summary h2,.post-summary p,.post-detail h1,.breadcrumb [aria-current],.reading-toc nav,.toc-current')) continue
     const value = node.textContent.trim()
     const translated = Object.hasOwn(words,value) ? words[value] : (/^[\d,]+개의 글$/.test(value) ? value.replace('개의 글',' posts') : null)
     if (translated) node.textContent = node.textContent.replace(value,translated)
@@ -647,7 +698,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
         link.textContent = 'Read this post in English'
         note.replaceChildren(link)
       }).catch(() => {})
-      article.before(note)
+      document.querySelector('.post-detail > header').appendChild(note)
     }
   }
   // Keep the three reading paths, with published English destinations.

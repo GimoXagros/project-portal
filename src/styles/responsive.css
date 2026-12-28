@@ -118,15 +118,11 @@
   .warning-note { grid-column: auto; }
 }
 
-@media (max-width: 1024px) {
-  .detail-jump-links { padding-top: 14px; padding-bottom: 14px; }
-}
 @media (max-width: 768px) {
   .detail-hero .logo-detail { min-height: 180px; max-height: 240px; }
 }
 @media (max-width: 520px) {
   .filter-tabs button { padding-inline: 11px; font-size: .85rem; }
-  .detail-jump-links { padding-left: 20px; padding-right: 20px; }
   .detail-section { margin-bottom: 24px; padding: 20px; }
   .download-hash { grid-template-columns: 1fr; }
   .detail-hero h1 { font-size: clamp(2.5rem,10vw,3.5rem); }

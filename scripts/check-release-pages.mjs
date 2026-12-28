@@ -221,6 +221,28 @@ try {
         assert.ok(await trail.evaluate(el => el.scrollWidth <= el.clientWidth))
       }
       await checkTrail('Breadcrumb', 'Home', 'All projects')
+      const toc = page.locator('.detail-jump-links')
+      const targets = await toc.locator('button').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-controls')))
+      assert.deepEqual(targets, await page.locator('.detail-main > section[id]').evaluateAll(nodes => nodes.map(node => node.id)), project.id)
+      if (project === projects[0]) {
+        const summary = toc.locator('summary')
+        if (!await toc.locator('nav').isVisible()) await summary.press('Enter')
+        await toc.getByRole('button', { name: 'Reports', exact: true }).press('Enter')
+        await page.waitForFunction(() => document.querySelector('.detail-jump-links [aria-current="location"]')?.getAttribute('aria-controls') === 'reports')
+        assert.ok(await page.locator('#report-title').evaluate(el => el === document.activeElement && el.getBoundingClientRect().top >= document.querySelector('.topbar').offsetHeight))
+        assert.equal(await toc.locator('nav').isVisible(), width > 1024)
+        if (width <= 1024) {
+          await page.waitForFunction(() => {
+            const reports = document.getElementById('reports')
+            const offset = parseFloat(getComputedStyle(reports).scrollMarginTop) + parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+            return Math.abs(reports.getBoundingClientRect().top - offset) < 2
+          })
+          await summary.click()
+          await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+          assert.equal(await toc.locator('[aria-current]').getAttribute('aria-controls'), 'reports')
+          await summary.press('Escape')
+        }
+      }
       assert.equal(await picker.inputValue(), project.version, project.id)
       assert.equal(await page.locator('.detail-facts dd').first().innerText(), getStatusLabel(project.status, (_, en) => en))
       const gallery = page.locator('#project-media')
