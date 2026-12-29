@@ -7,7 +7,7 @@
   <link rel="alternate" type="application/rss+xml" title="[##_title_##]" href="[##_rss_url_##]">
   <link rel="stylesheet" href="./style.css">
   <style>
-    .post-list ~ .post-summary { display:none }
+    .post-list ~ .post-summary, .gx-actions .shelf-trigger[hidden] { display:none }
     #journal { scroll-margin-top: 6rem }
     #journal .pagination:empty { display:none }
     .gx-filtering #journal :is(.post-list,.pagination,.list-heading p:last-child) { visibility:hidden }
@@ -31,7 +31,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
 <s_t3>
   <a class="skip-link" href="#content">본문 바로가기</a>
   <header class="gx-header"><div class="gx-shell header-inner">
-    <a class="brand" href="[##_blog_link_##]"><img class="brand-mark brand-icon" src="https://gimoxagros.github.io/project-portal/assets/branding/ICO_rev.1.png" width="48" height="48" alt="" aria-hidden="true"><strong>Sodam's <span>Project Archive</span></strong></a>
+    <a class="brand" aria-label="Sodam's Project Archive" href="[##_blog_link_##]"><img class="brand-mark brand-icon" src="https://gimoxagros.github.io/project-portal/assets/branding/ICO_rev.1.png" width="48" height="48" alt="" aria-hidden="true"><strong>Sodam's <span>Project Archive</span></strong></a>
     <nav class="gx-nav" id="gx-nav" aria-label="주요 메뉴">
       <a href="/">홈</a>
       <a href="/category/개발 기록">개발 기록</a>
@@ -51,6 +51,9 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
       </div>
     </nav>
     <div class="gx-actions">
+      <button type="button" class="shelf-trigger" hidden aria-haspopup="dialog" aria-label="최근 본 글과 북마크">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>최근 본 항목</span>
+      </button>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="밝은 테마로 변경">◐</button>
       <button class="gx-menu" type="button" aria-controls="gx-nav" aria-label="메뉴" aria-expanded="false" hidden>
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M5 5l14 14M5 19L19 5"/></svg>
@@ -544,16 +547,31 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
     link.href = url
   })
   if (document.body.id === 'tt-body-index') {
-    const shelf = document.createElement('iframe')
-    shelf.id = 'gx-cartridges'
-    shelf.title = active === 'en' ? 'Cartridge drawer' : '카트리지 서랍'
-    shelf.src = 'https://gimoxagros.github.io/project-portal/drawer.html?lang=' + active
-    shelf.setAttribute('sandbox','allow-scripts allow-top-navigation-by-user-activation')
+    const drawer = document.createElement('iframe')
+    drawer.id = 'gx-cartridges'
+    drawer.title = active === 'en' ? 'Cartridge drawer' : '카트리지 서랍'
+    drawer.src = 'https://gimoxagros.github.io/project-portal/drawer.html?lang=' + active
+    drawer.setAttribute('sandbox','allow-scripts allow-top-navigation-by-user-activation')
     const hero = document.querySelector('.gx-hero')
-    hero?.append(shelf)
+    hero?.append(drawer)
     const search = document.querySelector('.archive-find')
     if (search) hero?.after(search)
   }
+  const journalAssets = 'https://gimoxagros.github.io/project-portal/journal/'
+  const css = document.createElement('link')
+  css.rel = 'stylesheet'
+  css.href = journalAssets + 'reading.css?v=3'
+  document.head.append(css)
+  const trigger = document.querySelector('.gx-actions .shelf-trigger')
+  const shelf = import(journalAssets + 'shelf.js?v=1').then(({ mountShelf }) => {
+    trigger.title = active === 'en' ? 'Recent posts and bookmarks' : '최근 본 글과 북마크'
+    trigger.setAttribute('aria-label', trigger.title)
+    trigger.querySelector('span').textContent = active === 'en' ? 'Recent' : '최근 본 항목'
+    const library = mountShelf(trigger, active)
+    trigger.hidden = false
+    return library
+  }).catch(() => null)
+
   // Tistory paginates before the skin runs. Group the same listing by language
   // before slicing it, including when several pages in a row are translations.
   const list = document.querySelector('#journal .post-list')
@@ -637,6 +655,18 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
       list.replaceChildren(...posts.slice(offset,offset+size).map(card))
       if (!posts.length) {
         const empty = node('p',en ? 'No English posts here yet. ' : '이 목록에는 아직 한국어 글이 없습니다. ', 'empty-message')
+        if (location.pathname.startsWith('/search/')) {
+          empty.textContent = en ? 'No matching posts.' : '검색 결과가 없습니다.'
+          empty.classList.add('search-miss')
+          const retry = node('button', en ? 'Try another search' : '다시 검색', 'search-again')
+          retry.type = 'button'
+          retry.onclick = () => {
+            const field = document.getElementById('archive-search-input')
+            field.focus()
+            field.select()
+          }
+          empty.append(retry)
+        }
         empty.append(link(en ? 'All English posts' : '한국어 글 전체 보기','/category?lang='+lang))
         list.append(empty)
       }
@@ -725,6 +755,8 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
       }
       const article = rows.find(row => row.path === path)
       if (!article) return
+      // Only remember numeric permalinks confirmed by the anonymous public archive.
+      shelf.then(library => library?.visit({ id: postId, title: article.title, language: article.english ? 'en' : 'ko' }))
       const posts = rows.filter(row => row.english === article.english)
       if (posts.length < 2) return
       const index = posts.indexOf(article)
@@ -770,13 +802,8 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
 
   document.documentElement.classList.remove('gx-filtering')
   if (postId && outro) {
-    const root = 'https://gimoxagros.github.io/project-portal/journal/'
-    const css = document.createElement('link')
-    css.rel = 'stylesheet'
-    css.href = root + 'reading.css?v=2'
-    document.head.append(css)
     // Keep the original archive links available if the portal is offline.
-    fetch(root + 'reading.json', { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout?.(7000) })
+    fetch(journalAssets + 'reading.json', { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout?.(7000) })
       .then(response => response.ok ? response.json() : null)
       .then(data => {
         if (!data) return

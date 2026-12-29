@@ -1,4 +1,5 @@
 import { after, test } from 'node:test'
+import { Script } from 'node:vm'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
@@ -14,6 +15,19 @@ const render = async (name, props) => {
   // Streaming SSR separates adjacent text nodes with hydration comments.
   return (await new Response(stream).text()).replaceAll('<!-- -->', '')
 }
+test('the bilingual Tistory skin script parses before deployment', () => {
+  const skin = readFileSync(new URL('../../docs/blog/tistory-skin/skin.html', import.meta.url), 'utf8')
+  const script = skin.match(/<script id="journal-language">([\s\S]+?)<\/script>/)
+  assert.ok(script)
+  assert.doesNotThrow(() => new Script(script[1], { filename: 'journal-language' }))
+})
+
+test('recent visits move to the front without duplicates and keep six entries', async () => {
+  const { remember } = await import('../../src/utils/readingShelf.js')
+  const rows = [1,2,3,4,5,6,7,3].reduce((items, id) => remember(items, { id }), [])
+  assert.deepEqual(rows.map(row => row.id), [3,7,6,5,4,2])
+})
+
 test('empty catalog renders safely', async () => {
   assert.match(await render('ProjectGrid', { projects: [] }), /아직 공개된 프로젝트가 없습니다/)
   assert.equal(await render('Timeline', { projects: [], updates: [] }), '')

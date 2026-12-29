@@ -133,7 +133,7 @@ function App() {
 
   return <div className="site-shell">
     <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); const main = document.getElementById('main-content'); main?.setAttribute('tabindex', '-1'); main?.focus(); main?.scrollIntoView() }}>{t('본문으로 건너뛰기', 'Skip to content')}</a>
-    <Header site={site} reading={Boolean(activeProject)} routeType={route.type} pageKey={pageKey} onNavigateHome={navigateHome} />
+    <Header site={site} projects={projects} activeId={activeProject?.id} reading={Boolean(activeProject)} routeType={route.type} pageKey={pageKey} onNavigateHome={navigateHome} />
     <div className="page-frame" ref={pageRef} key={pageKey}>
       <PageBoundary t={t}>
         <Suspense fallback={<p className="section-pad" role="status">{t('불러오는 중…', 'Loading…')}</p>}>

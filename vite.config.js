@@ -10,6 +10,7 @@ const catalog = {
   name: 'portal-catalog',
   // Tistory reads the same editorial picks as the project detail page.
   generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'journal/shelf.js', source: readFileSync('src/utils/readingShelf.js') })
     this.emitFile({ type: 'asset', fileName: 'journal/reading.json', source: readFileSync('src/data/reading.json') })
   },
   resolveId(id) {

@@ -1,7 +1,8 @@
 import { useLanguage } from '../hooks/useLanguage'
 import GithubIcon from './icons/GithubIcon'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, CircleHelp, History, House, Info, LayoutGrid, Menu, MessageSquare, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, CircleHelp, Clock3, History, House, Info, LayoutGrid, Menu, MessageSquare, Moon, Sun, X } from 'lucide-react'
+import { mountShelf } from '../utils/readingShelf'
 import { assetUrl } from '../utils/projectMeta'
 
 const navigation = [
@@ -17,7 +18,7 @@ function savedTheme() {
   try { const value = localStorage.getItem(themeKey); return ['light', 'dark'].includes(value) ? value : null } catch { return null }
 }
 
-export default function Header({ site, reading, routeType, pageKey, onNavigateHome }) {
+export default function Header({ site, projects, activeId, reading, routeType, pageKey, onNavigateHome }) {
   const { language, changeLanguage, t } = useLanguage()
   const [theme, setTheme] = useState(() => savedTheme() || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
   const explicitTheme = useRef(Boolean(savedTheme()))
@@ -27,6 +28,14 @@ export default function Header({ site, reading, routeType, pageKey, onNavigateHo
   const barRef = useRef(null)
   const menuButton = useRef(null)
   const spyLock = useRef(0)
+  const shelfButton = useRef(null)
+
+  useEffect(() => {
+    const items = projects.map(({ id, title, branding }) => ({ id, title, logo: assetUrl(branding?.logo) }))
+    const shelf = mountShelf(shelfButton.current, language, items)
+    if (activeId) shelf.visit({ id: activeId })
+    return shelf.destroy
+  }, [activeId, language, projects])
 
   useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
   useEffect(() => {
@@ -155,6 +164,10 @@ export default function Header({ site, reading, routeType, pageKey, onNavigateHo
     </button>
     <nav className="desktop-nav" aria-label={t('주요 메뉴', 'Main navigation')}>{links}</nav>
     <div className="header-actions">
+      <button type="button" ref={shelfButton} className="icon-button shelf-trigger" aria-haspopup="dialog"
+        title={t('최근 본 프로젝트와 북마크', 'Recent projects and bookmarks')} aria-label={t('최근 본 프로젝트와 북마크', 'Recent projects and bookmarks')}>
+        <Clock3 size={19} aria-hidden="true" /><span>{t('최근 본 항목','Recent')}</span>
+      </button>
       <select className="language-select" aria-label="언어 / Language" value={language} onChange={event => changeLanguage(event.target.value)}>
         <option value="ko" lang="ko">한국어</option>
         <option value="en" lang="en">English</option>

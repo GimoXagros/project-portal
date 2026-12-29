@@ -42,6 +42,12 @@ export default function ProjectGrid({ projects }) {
       <div className="search-loupe" ref={mountLoupe} aria-hidden="true" />
       <h3>{t('조건에 맞는 프로젝트가 없습니다.', 'No matching projects')}</h3>
       <p>{t('검색어나 필터를 바꾸어 다시 확인해 주세요.', 'Try a different search term or change your filters.')}</p>
+      <button className="search-again" type="button" onClick={() => {
+        setQuery('')
+        setType('all')
+        setPlatform('all')
+        document.getElementById('project-search').focus()
+      }}>{t('모든 프로젝트 보기', 'Browse all projects')}</button>
     </div>}
   </section>
 }
