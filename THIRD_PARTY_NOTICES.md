@@ -115,8 +115,8 @@ Unmodified public asset from [gba-narikiri3-kor v1.2](https://github.com/GimoXag
 
 The [v1.2 stable patch](https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.2) incorporates the changes from the retired v1.1a through v1.1g previews.
 
-- Unmodified file `public/patches/gba-narikiri2-kor/v1.2/Xagros_Narikiri2_KOR_v1.2.bps` (383515 bytes)
-- SHA-256 `03c0f8001499de4798f44f2b8227c947fabea82c25a1add2ac16ccb7bb9d1a3d`
+- Unmodified file `public/patches/gba-narikiri2-kor/v1.2/1058ee76a3c0/Xagros_Narikiri2_KOR_v1.2.bps` (385486 bytes)
+- SHA-256 `1058ee76a3c066a59869e89c5b9119f2b05e8911349e77644af3ed2fbf49113e`
 - The original Japanese AN9J input and patched output are each 8,388,608 bytes.
 - The screenshots and two clips in `public/assets/projects/gba-narikiri2-kor/gallery/v1.2/` show the Korean translation in use. The prologue starts from a new game. The boss reel cuts together three encounters at normal speed. Test saves set the starting location for each encounter.
 - Both clips include the game audio recorded alongside gameplay in mGBA. The prologue has text-only dialogue, background music and sound effects. The battles also feature Japanese attack calls. Rights to the game footage and sound remain with their respective owners.

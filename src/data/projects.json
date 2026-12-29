@@ -1447,7 +1447,7 @@
     "title": "테일즈 오브 더 월드 나리키리 던전2",
     "titleOriginal": "Tales of the World: Narikiri Dungeon 2 · v1.2",
     "subtitle": "일본판 AN9J 원본용 누적 한국어화 정식판",
-    "description": "FFR 팀의 번역을 바탕으로 Xagros가 보완한 GBA 한국어판입니다. v1.2는 v1.1a부터 v1.1g까지의 수정을 모두 담고, 의상 교체 시 TP가 과도하게 늘어나는 문제와 대화창과 메뉴의 이름 표시 오류를 고쳤습니다. 일본어 원본에 직접 적용하는 8MiB 누적 패치입니다.",
+    "description": "FFR 팀의 한국어 번역을 Xagros가 보완했습니다. v1.2에는 v1.1a부터 v1.1g까지의 수정과 의상 변경 시 TP 보정이 포함됩니다. 12월 29일 교체본에서는 이전 저장의 이름과 장비 창 커서 표시를 고쳤습니다.",
     "type": "korean-patch",
     "platform": [
       "Game Boy Advance"
@@ -1456,7 +1456,7 @@
     "version": "v1.2",
     "releasePolicy": "latest-stable",
     "releaseDate": "2026-12-27",
-    "lastUpdated": "2026-12-27",
+    "lastUpdated": "2026-12-29",
     "repository": "https://github.com/GimoXagros/gba-narikiri2-kor",
     "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.2",
     "issuesUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/issues",
@@ -1500,7 +1500,7 @@
     ],
     "features": [
       "의상을 바꿨다가 원래 의상으로 돌아올 때 TP가 과도하게 늘어나는 오류 수정",
-      "대화창과 회복 아이템 사용 후 메뉴의 이름 표시 수정. 이전 저장 파일의 영문 소문자가 전투 중 한글로 표시되는 사례가 남아 있습니다.",
+      "이전 저장에서 전투 하단, 장비 창, 일부 의뢰 대사의 영문 소문자와 가나 이름 표시 수정",
       "의상실 재료 목록에서 같은 글자를 반복해서 찾고 복사하는 작업 축소",
       "옷 변화 재료를 한 페이지씩 넘길 때 발생하던 멈춤 수정",
       "셀시우스·다오스·왈큐레의 대화창 이름 복구",
@@ -1555,7 +1555,7 @@
       },
       {
         "label": "v1.2 결과 (8388608 bytes) SHA-256",
-        "value": "73212b6a2c94f4f0ec28881f3bf1abe04b80bf52c68aaad7005635bfe939ce82"
+        "value": "00321594e0893ee9f9111e160b78970f27110259ac92fd4c1accd9543544c090"
       }
     ],
     "tags": [
@@ -1575,8 +1575,8 @@
       "versions": [
         {
           "version": "v1.2",
-          "title": "v1.2 — 정식판 공개와 TP·이름 표시 오류 수정",
-          "summary": "v1.1a부터 v1.1g까지의 수정을 통합했습니다. 원래 의상으로 돌아올 때 TP가 지나치게 늘어나던 문제와 대화창과 메뉴의 이름 표시 오류를 고치고, 의상실 재료 목록의 중복 처리를 줄였습니다.",
+          "title": "v1.2 — 이전 저장의 이름과 장비 창 커서 수정",
+          "summary": "12월 29일에 v1.2 패치를 교체했습니다. 이전 저장에서 영문 소문자와 일본어 가나 이름이 깨지던 문제를 고치고 장비 해제 창의 커서가 한 프레임 늦게 나타나던 현상을 해결했습니다. 패치하지 않은 일본어 원본에 직접 적용하세요.",
           "releaseUrl": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/tag/v1.2",
           "releaseDate": "2026-12-27",
           "prerelease": false,
@@ -1587,15 +1587,15 @@
           },
           "patch": {
             "filename": "Xagros_Narikiri2_KOR_v1.2.bps",
-            "path": "patches/gba-narikiri2-kor/v1.2/Xagros_Narikiri2_KOR_v1.2.bps",
+            "path": "patches/gba-narikiri2-kor/v1.2/1058ee76a3c0/Xagros_Narikiri2_KOR_v1.2.bps",
             "url": "https://github.com/GimoXagros/gba-narikiri2-kor/releases/download/v1.2/Xagros_Narikiri2_KOR_v1.2.bps",
-            "size": 383515,
-            "sha256": "03c0f8001499de4798f44f2b8227c947fabea82c25a1add2ac16ccb7bb9d1a3d"
+            "size": 385486,
+            "sha256": "1058ee76a3c066a59869e89c5b9119f2b05e8911349e77644af3ed2fbf49113e"
           },
           "output": {
             "filename": "Xagros_Narikiri2_KOR_v1.2.gba",
             "size": 8388608,
-            "sha256": "73212b6a2c94f4f0ec28881f3bf1abe04b80bf52c68aaad7005635bfe939ce82"
+            "sha256": "00321594e0893ee9f9111e160b78970f27110259ac92fd4c1accd9543544c090"
           }
         },
         {
