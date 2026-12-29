@@ -316,7 +316,8 @@ try {
           assert.ok(await film.isVisible())
           assert.equal(await film.evaluate(el => el.poster), new URL(video.poster || shots[0].src, base).href)
           assert.equal(await film.evaluate(el => el.src), new URL(video.src, base).href)
-          assert.ok(await film.evaluate(el => el.controls && el.playsInline && el.preload === 'none' && el.paused && !el.autoplay))
+          assert.ok(await film.evaluate(el => el.controls && el.playsInline && el.paused && !el.autoplay))
+          assert.equal(await film.getAttribute('preload'), i === 0 ? 'none' : 'metadata')
           assert.equal(await film.getAttribute('aria-label'), await gallery.locator('figcaption').innerText())
           assert.equal(await stageHeight(), height)
         }
@@ -350,6 +351,7 @@ try {
         if (videos.length) {
           await thumbs.first().click()
           assert.ok(await gallery.locator('video').isVisible())
+          assert.equal(await gallery.locator('video').getAttribute('preload'), 'metadata')
           assert.equal(await gallery.locator('video').evaluate(el => el.src), new URL(videos[0].src, base).href)
         }
       }

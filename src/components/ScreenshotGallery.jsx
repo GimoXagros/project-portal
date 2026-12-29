@@ -10,7 +10,8 @@ function Preview({ screenshot }) {
 export default function ScreenshotGallery({ screenshots = [], videos = [] }) {
   const { t } = useLanguage()
   const [index, setIndex] = useState(videos.length ? -1 : 0)
-  const [clip, setClip] = useState(0)
+  const [selectedClip, setClip] = useState(null)
+  const clip = selectedClip ?? 0
   const player = useRef(null)
   const viewer = useRef(null)
   const shot = screenshots[index]
@@ -42,7 +43,7 @@ export default function ScreenshotGallery({ screenshots = [], videos = [] }) {
     <div className="detail-section-title"><span>GALLERY</span><h2 id="gallery-title">{t('화면 자료', 'Media')}</h2></div>
     <figure className="gallery">
       <div className="gallery-stage" id="gallery-stage">
-        {video && <video key={video.src} ref={player} hidden={!!shot} controls playsInline preload="none" poster={assetUrl(poster)} aria-label={video.caption} src={assetUrl(video.src)} />}
+        {video && <video key={video.src} ref={player} hidden={!!shot} controls playsInline preload={selectedClip === null ? 'none' : 'metadata'} poster={assetUrl(poster)} aria-label={video.caption} src={assetUrl(video.src)} />}
         {shot && <button type="button" onClick={() => viewer.current.showModal()} aria-label={t(`${shot.alt} 확대`, `Enlarge: ${shot.alt}`)}>
           <Preview screenshot={shot} /><Maximize2 className="expand-icon" size={19} />
         </button>}
