@@ -113,7 +113,9 @@
 @media (max-width: 520px) {
   .project-card-body { padding: 20px; }.logo-update { width: 82px; height: 82px; }
   .detail-section { padding: 21px; }
-  .detail-actions { display: grid; }.detail-actions .button { width: 100%; }
+  .detail-actions { display: grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .detail-actions > a { grid-column:1/-1; }
+  .detail-actions .button { width:100%; min-width:0; padding-inline:6px; }
   .detail-hero .logo-detail { min-height: 220px; }
   .warning-note { grid-column: auto; }
 }

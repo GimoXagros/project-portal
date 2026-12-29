@@ -15,3 +15,5 @@ export function sortUpdates(entries = []) {
   return entries.filter((entry) => isISODate(entry.date)).slice().sort((a, b) =>
     b.date.localeCompare(a.date) || (b.version || '').localeCompare(a.version || '', 'en', { numeric: true }) || (a.id || '').localeCompare(b.id || ''))
 }
+
+export const releasePageSize = 5

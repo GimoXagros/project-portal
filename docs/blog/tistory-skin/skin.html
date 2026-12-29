@@ -7,7 +7,7 @@
   <link rel="alternate" type="application/rss+xml" title="[##_title_##]" href="[##_rss_url_##]">
   <link rel="stylesheet" href="./style.css">
   <style>
-    .post-list ~ .post-summary, .gx-actions .shelf-trigger[hidden] { display:none }
+    .post-list ~ .post-summary, .gx-actions :is(.shelf-trigger,.finder-trigger)[hidden] { display:none }
     #journal { scroll-margin-top: 6rem }
     /* A responsive ad can retain its old width during rotation. Its iframe sets
        max-width:none inline, overriding the usual article iframe rule. */
@@ -56,6 +56,9 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
       </div>
     </nav>
     <div class="gx-actions">
+      <button type="button" class="finder-trigger" aria-haspopup="dialog" aria-label="통합 검색" hidden>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
       <button type="button" class="shelf-trigger" hidden aria-haspopup="dialog" aria-label="최근 본 글과 북마크">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>최근 본 항목</span>
       </button>
@@ -565,10 +568,15 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   const journalAssets = 'https://gimoxagros.github.io/project-portal/journal/'
   const css = document.createElement('link')
   css.rel = 'stylesheet'
-  css.href = journalAssets + 'reading.css?v=5'
+  css.href = journalAssets + 'reading.css?v=6'
   document.head.append(css)
   const trigger = document.querySelector('.gx-actions .shelf-trigger')
-  const shelf = import(journalAssets + 'shelf.js?v=3').then(({ mountShelf, mountReadingPreferences }) => {
+  const shelf = import(journalAssets + 'shelf.js?v=4').then(({ mountShelf, mountReadingPreferences, mountFinder, mountBookmark }) => {
+    const find = document.querySelector('.gx-actions .finder-trigger')
+    if (mountFinder) {
+      mountFinder(find, active, { portal: new URL('../',journalAssets).href, blog: location.origin + '/', journal: true })
+      find.hidden = false
+    }
     trigger.title = active === 'en' ? 'Recent posts and bookmarks' : '최근 본 글과 북마크'
     trigger.setAttribute('aria-label', trigger.title)
     trigger.querySelector('span').textContent = active === 'en' ? 'Recent' : '최근 본 항목'
@@ -576,11 +584,21 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
     trigger.hidden = false
     const share = document.querySelector('.post-detail .post-tools .share-trigger')
     if (share) {
+      share.title = active === 'en' ? 'Share' : '공유하기'
+      share.setAttribute('aria-label',share.title)
       const group = document.createElement('div')
       share.before(group)
       mountReadingPreferences(group, active)
     }
-    return library
+    return { ...library, visit(entry) {
+      library.visit(entry)
+      if (!share || !mountBookmark) return
+      const pin = document.createElement('button')
+      pin.type = 'button'
+      pin.className = 'page-bookmark'
+      share.before(pin)
+      mountBookmark(pin, active, entry)
+    } }
   }).catch(() => null)
 
   // Tistory paginates before the skin runs. Group the same listing by language

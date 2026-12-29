@@ -5,7 +5,7 @@ import DownloadSection from './DownloadSection'
 import { lazy, useEffect, useRef, useState } from 'react'
 import HashInfo from './HashInfo'
 import ProjectLogo from './ProjectLogo'
-import { mountReadingPreferences } from '../utils/readingShelf'
+import { mountBookmark, mountReadingPreferences } from '../utils/readingShelf'
 import reading from '../data/reading.json'
 import ShareButton from './ShareButton'
 import ScreenshotGallery from './ScreenshotGallery'
@@ -165,6 +165,10 @@ function ProjectReading({ ids }) {
 
 export default function ProjectDetail({ project, changelog, onBack, onOpenUpdates }) {
   const { t, language } = useLanguage()
+  const bookmark = useRef(null)
+  useEffect(() => {
+    if (project) return mountBookmark(bookmark.current, language, { id: project.id })
+  }, [project, language])
   const picks = reading.topics[project?.id]?.[language]
   if (!project) return <main className="not-found section-pad" id="main-content"><span>404</span><h1>{t('프로젝트를 찾을 수 없습니다.', 'Project not found')}</h1><p>{t('주소가 바뀌었거나 데이터에서 제거된 항목입니다.', 'This project may have moved or is no longer listed.')}</p><button className="button primary" type="button" onClick={onBack}><ArrowLeft size={18} /> {t('아카이브로 돌아가기', 'Back to the archive')}</button></main>
   const patcher = project.webPatcher || project.prerelease?.webPatcher
@@ -199,6 +203,7 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
           <p className="detail-subtitle">{project.subtitle}</p>
           <div className="detail-actions">
             {project.repository && <a className="button ghost" href={project.repository} target="_blank" rel="noreferrer"><GithubIcon size={17} aria-hidden="true" /> {t('GitHub 저장소', 'GitHub repository')}</a>}
+            <button className="button ghost page-bookmark" ref={bookmark} type="button" />
             <ShareButton project={project} />
           </div>
         </div>

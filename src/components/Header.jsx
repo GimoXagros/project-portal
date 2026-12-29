@@ -1,8 +1,8 @@
 import { useLanguage } from '../hooks/useLanguage'
 import GithubIcon from './icons/GithubIcon'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, CircleHelp, Clock3, History, House, Info, LayoutGrid, Menu, MessageSquare, Moon, Sun, X } from 'lucide-react'
-import { mountShelf } from '../utils/readingShelf'
+import { ArrowUpRight, CircleHelp, Clock3, History, House, Info, LayoutGrid, Menu, MessageSquare, Moon, Search, Sun, X } from 'lucide-react'
+import { mountFinder, mountShelf } from '../utils/readingShelf'
 import { assetUrl } from '../utils/projectMeta'
 
 const navigation = [
@@ -29,6 +29,11 @@ export default function Header({ site, projects, activeId, reading, routeType, p
   const menuButton = useRef(null)
   const spyLock = useRef(0)
   const shelfButton = useRef(null)
+  const finderButton = useRef(null)
+
+  useEffect(() => mountFinder(finderButton.current, language, {
+    portal: new URL('./', document.baseURI).href, blog: site.blogUrl,
+  }), [language, site.blogUrl])
 
   useEffect(() => {
     const items = projects.map(({ id, title, branding }) => ({ id, title, logo: assetUrl(branding?.logo) }))
@@ -164,6 +169,8 @@ export default function Header({ site, projects, activeId, reading, routeType, p
     </button>
     <nav className="desktop-nav" aria-label={t('주요 메뉴', 'Main navigation')}>{links}</nav>
     <div className="header-actions">
+      <button type="button" ref={finderButton} className="icon-button finder-trigger" aria-haspopup="dialog"
+        aria-label={t('통합 검색', 'Search archive')}><Search size={19} aria-hidden="true" /></button>
       <button type="button" ref={shelfButton} className="icon-button shelf-trigger" aria-haspopup="dialog"
         title={t('최근 본 프로젝트와 북마크', 'Recent projects and bookmarks')} aria-label={t('최근 본 프로젝트와 북마크', 'Recent projects and bookmarks')}>
         <Clock3 size={19} aria-hidden="true" /><span>{t('최근 본 항목','Recent')}</span>

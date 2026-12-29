@@ -5,8 +5,8 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import UpdateTimeline from './UpdateTimeline'
 import { getProjectChangelog } from '../data/changelogs'
 import { projectBrandStyle } from '../utils/projectMeta'
+import { releasePageSize as pageSize } from '../utils/dates'
 
-const pageSize = 5
 const pageLink = (base, page) => page === 1 ? base : base + '?page=' + page
 
 function Pagination({ base, page, pages }) {

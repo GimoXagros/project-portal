@@ -18,9 +18,55 @@ const button = (label, action, cls) => {
   return el
 }
 
+const shelfKey = projects => projects ? 'gx-project-shelf-v1' : 'gx-post-shelf-v1'
+const toggleEntry = (saved, entry) => saved.some(row => row.id === entry.id)
+  ? saved.filter(row => row.id !== entry.id) : [entry, ...saved]
+
+// An explicit save is independent of the visitor's choice to record history.
+export function mountBookmark(pin, language, entry) {
+  const key = shelfKey(!entry.language)
+  const t = (ko, en) => language === 'en' ? en : ko
+  const label = t('북마크', 'Bookmark')
+  function refresh(toggle = false) {
+    try {
+      let data
+      try { data = JSON.parse(localStorage.getItem(key)) }
+      catch (error) { if (!(error instanceof SyntaxError)) throw error }
+      if (!data || typeof data !== 'object' || Array.isArray(data)) data = {}
+      const saved = Array.isArray(data.saved) ? data.saved.filter(row => row?.id) : []
+      if (toggle) {
+        data.saved = toggleEntry(saved, entry)
+        localStorage.setItem(key, JSON.stringify(data))
+      }
+      const active = (toggle ? data.saved : saved).some(row => row.id === entry.id)
+      pin.disabled = false
+      pin.setAttribute('aria-label', label)
+      pin.setAttribute('aria-pressed', String(active))
+      pin.textContent = active ? t('저장됨', 'Saved') : label
+      pin.title = active ? t('북마크 해제', 'Remove bookmark') : t('북마크 추가', 'Add bookmark')
+    } catch {
+      pin.disabled = true
+      pin.removeAttribute('aria-pressed')
+      pin.textContent = t('저장 불가', 'Cannot save')
+      pin.title = t('브라우저 저장소를 확인해 주세요.', 'Check your browser storage settings.')
+      pin.setAttribute('aria-label', pin.title)
+    }
+  }
+  const sync = event => { if (!event.key || event.key === key) refresh() }
+  pin.onclick = () => refresh(true)
+  window.addEventListener(key, sync)
+  window.addEventListener('storage', sync)
+  refresh()
+  return () => {
+    window.removeEventListener(key, sync)
+    window.removeEventListener('storage', sync)
+    pin.onclick = null
+  }
+}
+
 export function mountShelf(trigger, language, catalog) {
   const projects = Boolean(catalog)
-  const key = projects ? 'gx-project-shelf-v1' : 'gx-post-shelf-v1'
+  const key = shelfKey(projects)
   const t = (ko, en) => language === 'en' ? en : ko
   const project = id => catalog?.find(item => item.id === id)
   const valid = row => projects ? project(row?.id) : typeof row?.id === 'string' && /^[1-9]\d*$/.test(row.id) &&
@@ -151,8 +197,9 @@ export function mountShelf(trigger, language, catalog) {
       const pin = button('', () => {
         read()
         const adding = !saved.some(x => x.id === id)
-        saved = adding ? [entry, ...saved] : saved.filter(x => x.id !== id)
+        saved = toggleEntry(saved, entry)
         persist()
+        window.dispatchEvent(new Event(key))
         render(adding ? t('북마크에 추가했어요.', 'Bookmark added.') : t('북마크에서 지웠어요.', 'Bookmark removed.'))
         const buttons = list.querySelectorAll('button')
         const target = buttons[Math.min(index, buttons.length - 1)] || savedTab
@@ -255,3 +302,166 @@ export function mountReadingPreferences(group, language) {
 
 // Older journal skins still import this name from the shared module.
 export { mountReadingPreferences as mountReadingSize }
+
+// Native links keep normal tab navigation and open-in-new-tab behavior.
+export function mountFinder(trigger, language, { portal, blog, journal = false }) {
+  const t = (ko, en) => language === 'en' ? en : ko
+  const title = t('통합 검색', 'Search archive')
+  trigger.setAttribute('aria-label', title)
+  trigger.setAttribute('aria-keyshortcuts', 'Control+k Meta+k')
+  trigger.title = title + ' (Ctrl / ⌘ K)'
+  const dialog = node('dialog', '', 'gx-shelf quick-finder')
+  dialog.setAttribute('aria-label', title)
+  const head = node('div', '', 'shelf-head')
+  const close = button('×', () => dialog.close(), 'shelf-close')
+  close.setAttribute('aria-label', t('닫기', 'Close'))
+  const input = node('input')
+  input.type = 'search'
+  input.placeholder = t('프로젝트, 버전, 추천 글 검색', 'Search projects, versions and posts')
+  input.setAttribute('aria-label', input.placeholder)
+  input.autocomplete = 'off'
+  input.autofocus = true
+  head.append(input, close)
+  const groups = [t('전체', 'All'), t('프로젝트', 'Projects'), t('업데이트', 'Updates'), t('추천 글', 'Picks')]
+  const tabs = node('div', '', 'shelf-tabs')
+  let filter = 0
+  groups.forEach((name, index) => tabs.append(button(name, () => {
+    filter = index
+    render()
+  })))
+  const summary = node('div', '', 'finder-summary')
+  const status = node('span')
+  status.setAttribute('role', 'status')
+  const hint = node('kbd', /Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K')
+  summary.append(status, hint)
+  const list = node('ul')
+  const fullSearch = node('a', '', 'finder-more')
+  dialog.append(head, tabs, summary, list, fullSearch)
+
+  let entries, loading, failed
+  const normalize = str => str.normalize('NFKC').toLowerCase().replace(/\s+/g, '')
+  function index({ projects, updates, notes }) {
+    const project = id => projects.find(p => p.id === id)
+    const aliases = p => [p.id, p.ko, p.en]
+    const route = path => (journal ? portal + '?lang=' + language : '') + '#/' + path
+    const results = []
+    function add(type, label, meta, href, terms) {
+      results.push({ type, label, meta, href, match: normalize([label, meta, ...terms].join('|')) })
+    }
+    for (const p of projects) {
+      add(1, p[language], p.version, route('project/' + encodeURIComponent(p.id)), [...aliases(p), p.keywords])
+    }
+    for (const post of notes) {
+      if (post.lang !== language || !/^[1-9]\d*$/.test(post.id)) continue
+      add(3, post.title, post.date, blog + post.id + '?lang=' + language, post.projects.flatMap(id => aliases(project(id))))
+    }
+    for (const entry of updates) {
+      const p = project(entry.project)
+      const page = entry.page > 1 ? '?page=' + entry.page : ''
+      add(2, entry[language], p[language] + ' · ' + entry.version,
+        route('updates/' + encodeURIComponent(p.id) + page), [...aliases(p), entry.ko, entry.en])
+    }
+    return results
+  }
+  function render() {
+    const query = input.value.trim()
+    const terms = query.split(/\s+/).map(normalize)
+    Array.from(tabs.children).forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === filter)))
+    fullSearch.href = blog + (query ? 'search/' + encodeURIComponent(query) : 'category') + '?lang=' + language
+    fullSearch.textContent = query ? t('블로그 전체에서 검색 ↗', 'Search the full blog ↗') : t('블로그 전체 글 보기 ↗', 'Browse all posts ↗')
+    list.replaceChildren()
+    if (failed) {
+      status.textContent = t('검색 목록을 불러오지 못했어요.', 'Could not load search results.')
+      const row = node('li', '', 'shelf-empty')
+      row.append(button(t('다시 시도', 'Retry'), () => { input.focus(); load() }))
+      list.append(row)
+      return
+    }
+    if (!entries) {
+      status.textContent = t('검색 목록을 불러오는 중…', 'Loading search index…')
+      return
+    }
+    const matches = entries.filter(row => (!filter || row.type === filter) && terms.every(term => row.match.includes(term)))
+    status.textContent = t('검색 결과 ' + matches.length + '건', matches.length + ' results')
+    if (!matches.length) {
+      const empty = node('li', t('다른 검색어나 분류로 찾아보세요.', 'Try another term or category.'), 'shelf-empty')
+      empty.append(button(t('검색 초기화', 'Reset search'), () => {
+        input.value = ''
+        filter = 0
+        render()
+        input.focus()
+      }))
+      list.append(empty)
+    }
+    for (const item of matches) {
+      const row = node('li')
+      const a = node('a')
+      a.href = item.href
+      const text = node('strong', item.label)
+      text.prepend(node('small', groups[item.type] + ' · ' + item.meta))
+      a.append(text)
+      row.append(a)
+      list.append(row)
+    }
+    list.scrollTop = 0
+  }
+  input.oninput = render
+  dialog.onclick = event => {
+    if (event.target.closest('a')) dialog.close()
+    else if (event.target === dialog) {
+      const r = dialog.getBoundingClientRect()
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close()
+    }
+  }
+  dialog.onkeydown = event => {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+    const links = Array.from(list.querySelectorAll('a'))
+    if (!links.length) return
+    const i = links.indexOf(event.target)
+    if (i < 0 && event.target !== input) return
+    if (event.key === 'Enter' && event.target === input) links[0].click()
+    else if (event.key === 'ArrowDown') links[(i + 1) % links.length].focus()
+    else if (event.key === 'ArrowUp') (i === 0 ? input : links[i < 0 ? links.length - 1 : i - 1]).focus()
+    else return
+    event.preventDefault()
+  }
+  function open() {
+    if (document.querySelector('dialog[open]')) return
+    input.value = ''
+    filter = 0
+    document.body.append(dialog)
+    dialog.showModal()
+    input.focus()
+    load()
+  }
+  async function load() {
+    failed = false
+    render()
+    if (entries || loading) return
+    loading = true
+    try {
+      const res = await fetch(portal + 'journal/finder.json', { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout?.(8000) })
+      if (!res.ok) throw Error('Search index unavailable')
+      entries = index(await res.json())
+      render()
+    } catch {
+      failed = true
+      render()
+    } finally { loading = false }
+  }
+  dialog.onclose = () => { if (!dialog.open) dialog.remove() }
+  function shortcut(event) {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey || event.isComposing ||
+        (event.code !== 'KeyK' && event.key.toLowerCase() !== 'k') || event.target.isContentEditable ||
+        event.target.closest('input,textarea,select,dialog') || document.querySelector('dialog[open]')) return
+    event.preventDefault()
+    open()
+  }
+  trigger.addEventListener('click', open)
+  document.addEventListener('keydown', shortcut)
+  return () => {
+    trigger.removeEventListener('click', open)
+    document.removeEventListener('keydown', shortcut)
+    dialog.remove()
+  }
+}
