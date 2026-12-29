@@ -314,9 +314,18 @@ try {
           assert.equal(await strip.locator('[aria-pressed=true]').count(), 1)
           const film = gallery.locator('video')
           assert.ok(await film.isVisible())
-          assert.equal(await film.evaluate(el => el.poster), new URL(video.poster || shots[0].src, base).href)
+          const preview = project.id === 'gba-narikiri3-kor' && video.src.endsWith('/battle.mp4')
+          const poster = new URL(video.poster || shots[0].src, base).href
+          if (preview) {
+            assert.equal(await thumbs.nth(i).locator('img').evaluate(img => img.src), poster)
+            assert.equal(await film.getAttribute('poster'), null)
+            assert.equal(await film.evaluate(el => el.currentTime), 0)
+          } else {
+            assert.equal(await film.evaluate(el => el.poster), poster)
+          }
           assert.equal(await film.evaluate(el => el.src), new URL(video.src, base).href)
-          assert.ok(await film.evaluate(el => el.controls && el.playsInline && el.preload === 'none' && el.paused && !el.autoplay))
+          assert.ok(await film.evaluate(el => el.controls && el.playsInline && el.paused && !el.autoplay))
+          assert.equal(await film.getAttribute('preload'), preview ? 'metadata' : 'none')
           assert.equal(await film.getAttribute('aria-label'), await gallery.locator('figcaption').innerText())
           assert.equal(await stageHeight(), height)
         }
@@ -350,6 +359,7 @@ try {
         if (videos.length) {
           await thumbs.first().click()
           assert.ok(await gallery.locator('video').isVisible())
+          assert.equal(await gallery.locator('video').getAttribute('preload'), 'none')
           assert.equal(await gallery.locator('video').evaluate(el => el.src), new URL(videos[0].src, base).href)
         }
       }

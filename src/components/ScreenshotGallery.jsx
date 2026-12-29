@@ -10,7 +10,8 @@ function Preview({ screenshot }) {
 export default function ScreenshotGallery({ screenshots = [], videos = [] }) {
   const { t } = useLanguage()
   const [index, setIndex] = useState(videos.length ? -1 : 0)
-  const [clip, setClip] = useState(0)
+  const [selectedClip, setSelectedClip] = useState(null)
+  const clip = selectedClip ?? 0
   const player = useRef(null)
   const viewer = useRef(null)
   const shot = screenshots[index]
@@ -18,6 +19,7 @@ export default function ScreenshotGallery({ screenshots = [], videos = [] }) {
   if (!shot && !video) return null
 
   const poster = video?.poster || screenshots[0]?.src
+  const preview = selectedClip !== null && video?.previewFirstFrame
   const step = delta => setIndex(i => (i + delta + screenshots.length) % screenshots.length)
   const counter = shot && <span className="gallery-count">{index + 1} / {screenshots.length}</span>
   const multiple = videos.length > 1
@@ -27,7 +29,7 @@ export default function ScreenshotGallery({ screenshots = [], videos = [] }) {
       aria-controls="gallery-stage" aria-label={multiple ? undefined : t('영상 보기', 'Show video')}
       onClick={() => {
         if (clip !== i) player.current?.pause()
-        setClip(i)
+        setSelectedClip(i)
         setIndex(-1)
       }}>
       <span className="gallery-poster">
@@ -42,7 +44,9 @@ export default function ScreenshotGallery({ screenshots = [], videos = [] }) {
     <div className="detail-section-title"><span>GALLERY</span><h2 id="gallery-title">{t('화면 자료', 'Media')}</h2></div>
     <figure className="gallery">
       <div className="gallery-stage" id="gallery-stage">
-        {video && <video key={video.src} ref={player} hidden={!!shot} controls playsInline preload="none" poster={assetUrl(poster)} aria-label={video.caption} src={assetUrl(video.src)} />}
+        {video && <video key={video.src} ref={player} hidden={!!shot} controls playsInline
+          preload={preview ? 'metadata' : 'none'} poster={preview ? undefined : assetUrl(poster)}
+          aria-label={video.caption} src={assetUrl(video.src)} />}
         {shot && <button type="button" onClick={() => viewer.current.showModal()} aria-label={t(`${shot.alt} 확대`, `Enlarge: ${shot.alt}`)}>
           <Preview screenshot={shot} /><Maximize2 className="expand-icon" size={19} />
         </button>}
