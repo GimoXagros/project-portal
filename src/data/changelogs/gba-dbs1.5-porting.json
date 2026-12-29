@@ -36,6 +36,8 @@
     {
       "id": "dbs15-gba-v1-0-0",
       "version": "v1.0.0",
+      "devNoteUrl": "https://gimoxagros.tistory.com/52",
+      "devNoteEnUrl": "https://gimoxagros.tistory.com/53",
       "date": "2026-11-25",
       "title": "GBA 팬 포팅판 첫 정식 배포",
       "summary": "미국판 배틀 스피릿에 적용해 Ver. 1.5를 GBA에서 즐길 수 있습니다.",

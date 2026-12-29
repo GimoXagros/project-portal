@@ -469,6 +469,10 @@ test('historical development notes are reachable from the matching release or th
       const html = Array.from({ length: Math.ceil(entries.length / 5) }, (_, i) => page(project.id, i + 1)).join('')
       const articles = html.split('<article>').slice(1).map(s => s.split('</article>')[0])
       for (const [i, entry] of entries.entries()) {
+        if (entry.id === 'dbs15-gba-v1-0-0') {
+          const post = language === 'ko' ? '52?lang=ko' : '53'
+          assert.ok(articles[i].includes(`href="https://gimoxagros.tistory.com/${post}"`), 'Digimon v1.0.0 ' + language)
+        }
         for (const note of notes[entry.id] || []) {
           const url = !note.devNoteEnUrl ? note.devNoteUrl
             : language === 'en' ? note.devNoteEnUrl : note.devNoteUrl + '?lang=ko'
