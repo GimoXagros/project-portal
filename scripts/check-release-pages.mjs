@@ -407,6 +407,8 @@ try {
       await checkReading('ko')
       await checkShare('ko')
       if (project === projects[0]) {
+        const settings = page.getByRole('button', { name: '읽기 설정' })
+        await settings.click()
         const size = page.getByRole('radiogroup', { name: '본문 글자 크기' })
         const font = () => page.locator('.lead-description').evaluate(p => parseFloat(getComputedStyle(p).fontSize))
         const initial = await font()
@@ -414,8 +416,22 @@ try {
         assert.ok(await font() > initial)
         await size.getByRole('radio', { name: '더 크게' }).check()
         assert.ok(await font() >= initial + 4)
-        await size.getByRole('radio', { name: '기본' }).check()
+        const measure = () => page.locator('.lead-description').evaluate(p => ({
+          width: p.getBoundingClientRect().width,
+          leading: parseFloat(getComputedStyle(p).lineHeight),
+        }))
+        const enlarged = await measure()
+        await page.getByRole('radiogroup', { name: '줄 간격' }).getByRole('radio', { name: '넓게' }).check()
+        await page.getByRole('radiogroup', { name: '본문 너비' }).getByRole('radio', { name: '좁게' }).check()
+        await page.getByRole('button', { name: '완료', exact: true }).click()
+        const adjusted = await measure()
+        assert.ok(adjusted.width < enlarged.width && adjusted.leading > enlarged.leading)
+        await settings.click()
+        await page.getByRole('button', { name: '기본값 복원' }).click()
+        assert.equal(await page.locator('.reading-panel [value=default]:checked').count(), 3)
         assert.equal(await font(), initial)
+        await settings.press('Escape')
+        assert.equal(await settings.getAttribute('aria-expanded'), 'false')
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), project.id + ' overflow')
       if (project === projects[0]) {

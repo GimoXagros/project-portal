@@ -564,10 +564,10 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   const journalAssets = 'https://gimoxagros.github.io/project-portal/journal/'
   const css = document.createElement('link')
   css.rel = 'stylesheet'
-  css.href = journalAssets + 'reading.css?v=4'
+  css.href = journalAssets + 'reading.css?v=5'
   document.head.append(css)
   const trigger = document.querySelector('.gx-actions .shelf-trigger')
-  const shelf = import(journalAssets + 'shelf.js?v=2').then(({ mountShelf, mountReadingSize }) => {
+  const shelf = import(journalAssets + 'shelf.js?v=3').then(({ mountShelf, mountReadingPreferences }) => {
     trigger.title = active === 'en' ? 'Recent posts and bookmarks' : '최근 본 글과 북마크'
     trigger.setAttribute('aria-label', trigger.title)
     trigger.querySelector('span').textContent = active === 'en' ? 'Recent' : '최근 본 항목'
@@ -577,7 +577,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
     if (share) {
       const group = document.createElement('div')
       share.before(group)
-      mountReadingSize(group, active)
+      mountReadingPreferences(group, active)
     }
     return library
   }).catch(() => null)

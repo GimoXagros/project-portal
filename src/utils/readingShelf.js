@@ -4,6 +4,20 @@ export function remember(rows, entry) {
   return [entry, ...rows.filter(row => row.id !== entry.id)].slice(0, limit)
 }
 
+const node = (tag, text, cls) => {
+  const el = document.createElement(tag)
+  if (text) el.textContent = text
+  if (cls) el.className = cls
+  return el
+}
+
+const button = (label, action, cls) => {
+  const el = node('button', label, cls)
+  el.type = 'button'
+  el.onclick = action
+  return el
+}
+
 export function mountShelf(trigger, language, catalog) {
   const projects = Boolean(catalog)
   const key = projects ? 'gx-project-shelf-v1' : 'gx-post-shelf-v1'
@@ -39,18 +53,6 @@ export function mountShelf(trigger, language, catalog) {
     if (dialog.open) render()
   }
 
-  const node = (tag, text, cls) => {
-    const el = document.createElement(tag)
-    if (text) el.textContent = text
-    if (cls) el.className = cls
-    return el
-  }
-  const button = (label, action, cls) => {
-    const el = node('button', label, cls)
-    el.type = 'button'
-    el.onclick = action
-    return el
-  }
   const dialog = node('dialog', '', 'gx-shelf')
   const heading = node('h2', projects ? t('프로젝트 보관함','Project library') : t('글 보관함','Reading list'))
   heading.id = 'gx-shelf-title'
@@ -177,36 +179,79 @@ export function mountShelf(trigger, language, catalog) {
 }
 
 // Shared by the project overview and the journal's article toolbar.
-export function mountReadingSize(group, language) {
-  const key = 'gx-reading-size'
-  const en = language === 'en'
-  const sizes = ['default', 'large', 'larger']
-  const labels = en ? ['Default', 'Large', 'Extra large'] : ['기본', '크게', '더 크게']
-  let selected = 'default'
-  try {
-    const value = localStorage.getItem(key)
-    if (sizes.includes(value)) selected = value
-  } catch { /* The controls still work for the current page. */ }
+export function mountReadingPreferences(group, language) {
+  const t = (ko, en) => language === 'en' ? en : ko
+  const fields = [
+    ['size', t('본문 글자 크기', 'Text size'), ['default', 'large', 'larger'], t(['기본', '크게', '더 크게'], ['Default', 'Large', 'Extra large'])],
+    ['spacing', t('줄 간격', 'Line spacing'), ['compact', 'default', 'loose'], t(['좁게', '기본', '넓게'], ['Tight', 'Default', 'Loose'])],
+    ['width', t('본문 너비', 'Text width'), ['narrow', 'medium', 'default'], t(['좁게', '중간', '기본'], ['Narrow', 'Medium', 'Default'])],
+  ]
+  const panel = node('div', '', 'reading-panel')
+  panel.id = 'gx-reading-panel'
+  const trigger = button(t('읽기 설정', 'Reading settings'), () => toggle(panel.hidden), 'reading-trigger')
+  const icon = node('span', 'Aa')
+  icon.setAttribute('aria-hidden', 'true')
+  trigger.prepend(icon)
+  trigger.setAttribute('aria-controls', panel.id)
+  function toggle(open) {
+    panel.hidden = !open
+    trigger.setAttribute('aria-expanded', String(open))
+    if (!open && group.contains(document.activeElement)) trigger.focus()
+  }
+  toggle(false)
 
-  group.className = 'reading-size'
-  group.setAttribute('role', 'radiogroup')
-  group.setAttribute('aria-label', en ? 'Text size' : '본문 글자 크기')
-  group.replaceChildren(...sizes.map((size, index) => {
-    const option = document.createElement('label')
-    const radio = document.createElement('input')
-    const sample = document.createElement('span')
-    radio.type = 'radio'
-    radio.name = key
-    radio.value = size
-    radio.checked = selected === size
-    radio.setAttribute('aria-label', labels[index])
-    radio.onchange = () => {
-      try { localStorage.setItem(key, size) } catch { /* Session storage is optional. */ }
+  const status = node('span')
+  status.setAttribute('role', 'status')
+  const temporary = t('이 페이지에서만 적용됩니다.', 'Applies to this page only.')
+  function save(input) {
+    try {
+      if (input.value === 'default') localStorage.removeItem(input.name)
+      else localStorage.setItem(input.name, input.value)
+    } catch { status.textContent = temporary }
+  }
+  for (const [field, title, values, labels] of fields) {
+    const key = 'gx-reading-' + field
+    let selected = 'default'
+    try {
+      const value = localStorage.getItem(key)
+      if (values.includes(value)) selected = value
+    } catch { status.textContent = temporary }
+    const row = node('div', '', 'reading-options reading-' + field)
+    row.setAttribute('role', 'radiogroup')
+    row.setAttribute('aria-label', title)
+    row.append(node('strong', title))
+    values.forEach((value, i) => {
+      const label = node('label')
+      const radio = node('input')
+      radio.type = 'radio'
+      radio.name = key
+      radio.value = value
+      radio.checked = selected === value
+      radio.onchange = () => {
+        status.textContent = ''
+        save(radio)
+      }
+      label.append(radio, node('span', labels[i]))
+      row.append(label)
+    })
+    panel.append(row)
+  }
+  const reset = button(t('기본값 복원', 'Reset settings'), () => {
+    status.textContent = t('기본값으로 복원했습니다.', 'Defaults restored.')
+    for (const input of panel.querySelectorAll('input[value=default]')) {
+      input.checked = true
+      save(input)
     }
-    sample.textContent = en ? 'A' : '가'
-    sample.setAttribute('aria-hidden', 'true')
-    option.title = (en ? 'Text size · ' : '본문 크기 · ') + labels[index]
-    option.append(radio, sample)
-    return option
-  }))
+  })
+  const actions = node('div', '', 'reading-actions')
+  actions.append(reset, status, button(t('완료', 'Done'), () => toggle(false)))
+  panel.append(actions)
+  group.className = 'reading-preferences'
+  group.replaceChildren(trigger, panel)
+  group.onkeydown = event => {
+    if (event.key === 'Escape' && !panel.hidden) toggle(false)
+  }
 }
+
+// Older journal skins still import this name from the shared module.
+export { mountReadingPreferences as mountReadingSize }
