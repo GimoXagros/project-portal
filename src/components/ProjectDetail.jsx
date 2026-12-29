@@ -10,7 +10,8 @@ import ShareButton from './ShareButton'
 import ScreenshotGallery from './ScreenshotGallery'
 import UpdateTimeline from './UpdateTimeline'
 import ReportCenter from './ReportCenter'
-import { projectBrandStyle, projectVideos, getStatusLabel, getTypeLabel } from '../utils/projectMeta'
+import { getLocalizedProjects } from '../data/localized'
+import { compareProjects, projectBrandStyle, projectVideos, getStatusLabel, getTypeLabel } from '../utils/projectMeta'
 
 const BrowserPatcher = lazy(() => import('./BrowserPatcher'))
 
@@ -109,6 +110,24 @@ function ProjectContents({ sections }) {
       </button>)}
     </nav>
   </details>
+}
+
+function ProjectNavigation({ projectId }) {
+  const { t, language } = useLanguage()
+  const projects = [...getLocalizedProjects(language)].sort(compareProjects)
+  const index = projects.findIndex(item => item.id === projectId)
+  if (index < 0 || projects.length < 2) return null
+
+  const link = (project, rel, label) => project && (
+    <a rel={rel} href={'#/project/' + encodeURIComponent(project.id)}>
+      <span>{label}</span>
+      <strong>{project.title}</strong>
+    </a>
+  )
+  return <nav className="adjacent-nav" aria-label={t('프로젝트 이동', 'Project navigation')}>
+    {link(projects[index - 1], 'prev', t('이전 프로젝트', 'Previous project'))}
+    {link(projects[index + 1], 'next', t('다음 프로젝트', 'Next project'))}
+  </nav>
 }
 
 function ProjectReading({ ids }) {
@@ -217,6 +236,7 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
         <section className="detail-section project-changelog-section" id="project-changelog" aria-labelledby="project-changelog-title"><div className="detail-section-title"><h2 id="project-changelog-title">{t('최신 업데이트', 'Latest update')}</h2></div><UpdateTimeline changelog={changelog} compact limit={1} /><button className="button ghost" type="button" onClick={() => onOpenUpdates(project.id)}>{t('전체 업데이트 기록 보기', 'View release history')} <ArrowUpRight size={17} /></button></section>
         {(project.credits?.length > 0 || project.license) && <section className="detail-section credit-card" id="credits"><div className="detail-section-title"><h2>{t('Credits·라이선스', 'Credits and license')}</h2></div>{project.credits?.length > 0 && <ul>{project.credits.map((credit, index) => <li key={index}>{typeof credit === 'string' ? credit : <><span>{credit.role}</span><a href={credit.url} target="_blank" rel="noreferrer">{credit.name}</a></>}</li>)}</ul>}{project.license && <p>{project.license}</p>}</section>}
         {picks?.length > 0 && <ProjectReading ids={picks} />}
+        <ProjectNavigation projectId={project.id} />
       </div>
     </div>
   </main>

@@ -557,22 +557,23 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   // Tistory paginates before the skin runs. Group the same listing by language
   // before slicing it, including when several pages in a row are translations.
   const list = document.querySelector('#journal .post-list')
-  if (list) showJournal(active)
+  const outro = document.querySelector('.post-detail .article-outro')
+  if (list || (postId && outro)) showJournal(active)
 
   async function showJournal(lang) {
     const en = lang === 'en'
-    const journal = list.parentElement
-    const count = journal.querySelector('.list-heading p:last-child')
-    const pager = journal.querySelector('.pagination')
+    const journal = list?.parentElement
+    const count = journal?.querySelector('.list-heading p:last-child')
+    const pager = journal?.querySelector('.pagination')
     const home = document.body.id === 'tt-body-index'
     // The Tistory editor renders a srcdoc with an opaque location.
     const current = new URL(location.protocol === 'about:' ? document.querySelector('a.brand').href : location.href)
     const origin = current.origin
-    const pageNumber = Math.max(1, parseInt(current.searchParams.get('page'), 10) || 1)
+    const pageNumber = list ? Math.max(1, parseInt(current.searchParams.get('page'), 10) || 1) : 1
     const categories = { '개발 기록':'Development notes', '콘텐츠 제작 기록':'Creative journal',
       '프로젝트 안내':'Project guides', '설치·사용 가이드':'Setup and usage', '가이드':'Guides', '분류 전체보기':'All posts' }
-    const total = Number(count.textContent.replace(/\D/g, ''))
     const text = (node, selector) => node.querySelector(selector)?.textContent.trim() || ''
+    const postCount = root => Number(text(root, '.list-heading p:last-child').replace(/\D/g, ''))
     function read(root) {
       const translated = new Set()
       for (const tag of root.querySelectorAll('.index-tags a')) {
@@ -595,12 +596,15 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
       }
       return rows
     }
-    const initial = read(journal)
-    const size = (pageNumber === 1 && initial.length) || (home ? 6 : 10)
-    const source = new URL(home ? '/category' : current.href, origin)
+    const source = new URL(home || !list ? '/category' : current.href, origin)
     for (const key of ['lang','page']) source.searchParams.delete(key)
     source.hash = ''
     const cacheKey = 'gx-list-v1:' + source.pathname + source.search
+    // A permalink has no listing. Use the same public archive and cache as the index.
+    let total = list ? postCount(journal) : 0
+    const initial = list ? read(journal) : await fetchPage(1).catch(() => null)
+    if (!initial) return
+    const size = (pageNumber === 1 && initial.length) || (home ? 6 : 10)
     const matches = row => row.english === en
     const node = (tag, label, cls) => {
       const el = document.createElement(tag)
@@ -680,6 +684,7 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
       if (!response.ok || new URL(response.url).origin !== origin) throw Error('List unavailable')
       const template = document.createElement('template')
       template.innerHTML = await response.text()
+      if (!list && n === 1) total = postCount(template.content)
       const rows = read(template.content)
       if (!rows.length) throw Error('Missing post list')
       return rows
@@ -710,6 +715,37 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
       try { sessionStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),rows})) } catch {}
       return rows
     }
+    if (!list) {
+      // Newest first. A translation can sit directly between two posts in the same language.
+      let rows = initial
+      const here = rows.findIndex(row => row.path === path)
+      if (here < 0 || !rows.slice(here + 1).some(row => row.english === rows[here].english)) {
+        try { rows = await collect() }
+        catch { return }
+      }
+      const article = rows.find(row => row.path === path)
+      if (!article) return
+      const posts = rows.filter(row => row.english === article.english)
+      if (posts.length < 2) return
+      const index = posts.indexOf(article)
+      const postLang = article.english ? 'en' : 'ko'
+      const nav = node('nav', '', 'adjacent-nav')
+      nav.setAttribute('aria-label', en ? 'Post navigation' : '게시글 이동')
+      function add(row, rel, label) {
+        if (!row) return
+        const a = link('', row.path + '?lang=' + postLang)
+        a.hreflang = postLang
+        a.rel = rel
+        const title = node('strong', row.title)
+        title.lang = postLang
+        a.append(node('span', label), title)
+        nav.append(a)
+      }
+      add(posts[index + 1], 'prev', en ? 'Older post' : '이전 글')
+      add(posts[index - 1], 'next', en ? 'Newer post' : '다음 글')
+      outro.append(nav)
+      return
+    }
     // Keep body HTML and the native tag index intact for the translation lookup.
     journal.querySelectorAll(':scope > .post-summary').forEach(el=>el.remove())
     const heading = journal.querySelector('.list-heading h1')
@@ -733,12 +769,11 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
 
 
   document.documentElement.classList.remove('gx-filtering')
-  const outro = document.querySelector('.post-detail .article-outro')
   if (postId && outro) {
     const root = 'https://gimoxagros.github.io/project-portal/journal/'
     const css = document.createElement('link')
     css.rel = 'stylesheet'
-    css.href = root + 'reading.css'
+    css.href = root + 'reading.css?v=2'
     document.head.append(css)
     // Keep the original archive links available if the portal is offline.
     fetch(root + 'reading.json', { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout?.(7000) })

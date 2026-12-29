@@ -213,6 +213,20 @@ test('catalog orders featured first, dates descending and keeps ties stable', as
   assert.deepEqual(fixtures.map(p=>p.id), ['a','b','c','d'])
 })
 
+test('detail links follow the catalog order, without wrapping at either end', async () => {
+  const grid = await render('ProjectGrid', { projects })
+  const order = [...grid.matchAll(/data-project-id="([^"]+)"/g)].map(match => match[1])
+  assert.equal(order.length, projects.length)
+  for (const [index, id] of order.entries()) {
+    const html = await render('ProjectDetail', { project: projects.find(project => project.id === id) })
+    const nav = html.match(/<nav class="adjacent-nav"[^>]*>(.*?)<\/nav>/s)?.[1]
+    assert.ok(nav, id)
+    const links = [...nav.matchAll(/rel="(prev|next)" href="#\/project\/([^"]+)"/g)]
+    const expected = [['prev', order[index - 1]], ['next', order[index + 1]]].filter(([, target]) => target)
+    assert.deepEqual(links.map(link => link.slice(1)), expected, id)
+  }
+})
+
 test('home hides preview controls for an empty catalog or a single game', async () => {
   const site = {}
   assert.doesNotMatch(await render('Hero', { site, projects: [] }), /class="game-screen"/)

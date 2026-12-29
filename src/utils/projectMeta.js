@@ -70,3 +70,6 @@ export function projectBrandStyle(project) {
     '--project-dark': branding.accentDark || '#ee7955',
   }
 }
+
+export const compareProjects = (a, b) =>
+  Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || (b.lastUpdated || '').localeCompare(a.lastUpdated || '')

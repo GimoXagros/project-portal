@@ -51,3 +51,30 @@
   .journal-picks a > time { margin:12px 13px 4px; }
   .journal-picks a > strong { padding:0 13px 14px; font-size:1rem; }
 }
+
+.adjacent-nav {
+  display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); margin-top:24px;
+  border:1px solid var(--line); border-radius:14px; overflow:hidden;
+  background:var(--paper,var(--surface));
+}
+nav.adjacent-nav > a {
+  position:relative; display:grid; align-content:center; gap:5px; padding:20px 20px 20px 50px;
+  color:var(--ink,var(--text)); text-decoration:none; word-break:keep-all; overflow-wrap:anywhere;
+}
+.adjacent-nav > a + a { border-inline-start:1px solid var(--line); }
+.adjacent-nav > a[rel="next"] { padding-inline:20px 50px; text-align:right; }
+.adjacent-nav > a::before {
+  content:""; position:absolute; top:50%; left:22px; width:10px; height:10px;
+  border:solid currentColor; border-width:0 0 2px 2px; transform:translateY(-50%) rotate(45deg);
+}
+.adjacent-nav > a[rel="next"]::before { left:auto; right:22px; transform:translateY(-50%) rotate(225deg); }
+.adjacent-nav > a > span { font:700 .84rem/1.45 var(--mono,monospace); color:var(--accent-strong,var(--accent)); }
+.adjacent-nav > a > strong { font-size:1.04rem; font-weight:750; letter-spacing:-.02em; line-height:1.48; text-wrap:pretty; }
+.adjacent-nav > a:is(:hover,:focus-visible) { background:color-mix(in srgb, currentColor 6%, transparent); }
+.adjacent-nav > a:is(:hover,:focus-visible) strong { text-decoration:underline; text-underline-offset:4px; }
+.adjacent-nav > a:focus-visible { outline:3px solid currentColor; outline-offset:-4px; border-radius:12px; }
+@media (max-width:700px) {
+  .adjacent-nav { grid-auto-flow:row; }
+  .adjacent-nav > a + a { border-inline-start:0; border-top:1px solid var(--line); }
+  nav.adjacent-nav > a { padding-block:15px; }
+}

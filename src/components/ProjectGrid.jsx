@@ -4,7 +4,7 @@ import ProjectCard from './ProjectCard'
 import ProjectFilters from './ProjectFilters'
 import SectionHeading from './SectionHeading'
 import { loupe } from '@lucasmarkes/hairline'
-import { filterTypes, getProjectSearchText } from '../utils/projectMeta'
+import { compareProjects, filterTypes, getProjectSearchText } from '../utils/projectMeta'
 
 const category = project => filterTypes.includes(project.type) ? project.type : 'other'
 
@@ -26,7 +26,7 @@ export default function ProjectGrid({ projects }) {
     const matchesType = type === 'all' || category(project) === type
     const matchesPlatform = platform === 'all' || (project.platform || []).includes(platform)
     return matchesQuery && matchesType && matchesPlatform
-  }).sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || (b.lastUpdated || '').localeCompare(a.lastUpdated || '')), [platform, projects, query, type])
+  }).sort(compareProjects), [platform, projects, query, type])
 
   if (!projects.length) return <section className="projects-section section-pad" id="projects" aria-labelledby="projects-title">
     <SectionHeading index="01" eyebrow="ARCHIVE" title={t('프로젝트 아카이브', 'Project archive')} description={t('현재 공개된 프로젝트가 이곳에 표시됩니다.', 'Published projects appear here.')} />
