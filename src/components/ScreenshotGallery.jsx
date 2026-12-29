@@ -19,7 +19,7 @@ export default function ScreenshotGallery({ screenshots = [], videos = [] }) {
   if (!shot && !video) return null
 
   const poster = video?.poster || screenshots[0]?.src
-  const preview = selectedClip !== null && video?.previewFirstFrame
+  const preview = selectedClip !== null
   const step = delta => setIndex(i => (i + delta + screenshots.length) % screenshots.length)
   const counter = shot && <span className="gallery-count">{index + 1} / {screenshots.length}</span>
   const multiple = videos.length > 1
