@@ -44,7 +44,7 @@ export default function ScreenshotGallery({ screenshots = [], videos = [] }) {
     <div className="detail-section-title"><span>GALLERY</span><h2 id="gallery-title">{t('화면 자료', 'Media')}</h2></div>
     <figure className="gallery">
       <div className="gallery-stage" id="gallery-stage">
-        {video && <video key={video.src} ref={player} hidden={!!shot} controls playsInline
+        {video && <video key={video.src} ref={player} hidden={!!shot} controls playsInline onPlay={() => setSelectedClip(clip)}
           preload={preview ? 'metadata' : 'none'} poster={preview ? undefined : assetUrl(poster)}
           aria-label={video.caption} src={assetUrl(video.src)} />}
         {shot && <button type="button" onClick={() => viewer.current.showModal()} aria-label={t(`${shot.alt} 확대`, `Enlarge: ${shot.alt}`)}>
