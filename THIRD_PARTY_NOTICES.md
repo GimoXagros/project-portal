@@ -132,6 +132,6 @@ Unmodified public asset from [v1.4](https://github.com/GimoXagros/gba-narikiri3-
 - Size: 525789 bytes
 - SHA-256: b927490a46428645fabe8443b030864ed1705e77b8cd35efb321e12a667cc9ec
 - Input: B3TJ Japanese original (16777216 bytes). Output: 16777216 bytes.
-- The v1.4 prologue and forest battle clips include the game audio recorded alongside gameplay in mGBA. Rights to the game footage and sound remain with their respective owners.
+- The v1.4 prologue and Barbatos battle clips include game audio recorded alongside gameplay in mGBA. The battle uses a synthetic test save with a full three-member party. Rights to the game footage and sound remain with their respective owners.
 - Prior Korean translation by 짜알 (1.1), follow-up work by Xagros. Dalmoori by RanolP and contributors (Apache-2.0). Inherited tools are MIT licensed. Game, translation and image rights remain separate. See [upstream credits](https://github.com/GimoXagros/gba-narikiri3-kor/blob/main/CREDITS.md).
 - No source/output ROM, save or BIOS is included.
