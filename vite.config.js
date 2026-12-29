@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 import { translate } from './src/utils/translate.js'
 import { releasePageSize, sortUpdates } from './src/utils/dates.js'
 
-// Public titles only. The two sites load this index on the first search.
+// Public metadata only. The two sites load this index on the first search.
 function finderIndex() {
   const read = name => JSON.parse(readFileSync(resolve('src/data', name), 'utf8'))
   const names = read('content.en.json')
@@ -22,11 +22,11 @@ function finderIndex() {
     }))
   }).sort((a, b) => b.date.localeCompare(a.date))
   const { topics, posts } = read('reading.json')
-  const notes = Object.entries(posts).reverse().map(([id, { title, date }]) => {
-    const topic = Object.values(topics).find(item => item.en.includes(+id) || item.ko.includes(+id))
-    return { id, title, date, lang: topic.en.includes(+id) ? 'en' : 'ko',
-      projects: projects.filter(p => topics[p.id]?.articles.includes(+id)).map(p => p.id) }
-  })
+  const notes = read('blogPosts.json').map(post => ({
+    ...post,
+    pick: posts[post.id]?.title,
+    projects: projects.filter(p => topics[p.id]?.articles.includes(+post.id)).map(p => p.id),
+  }))
   return JSON.stringify({ projects, updates, notes })
 }
 

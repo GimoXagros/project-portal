@@ -568,10 +568,10 @@ html[data-theme="light"] #gx-cartridges{color-scheme:light}
   const journalAssets = 'https://gimoxagros.github.io/project-portal/journal/'
   const css = document.createElement('link')
   css.rel = 'stylesheet'
-  css.href = journalAssets + 'reading.css?v=6'
+  css.href = journalAssets + 'reading.css?v=7'
   document.head.append(css)
   const trigger = document.querySelector('.gx-actions .shelf-trigger')
-  const shelf = import(journalAssets + 'shelf.js?v=4').then(({ mountShelf, mountReadingPreferences, mountFinder, mountBookmark }) => {
+  const shelf = import(journalAssets + 'shelf.js?v=5').then(({ mountShelf, mountReadingPreferences, mountFinder, mountBookmark }) => {
     const find = document.querySelector('.gx-actions .finder-trigger')
     if (mountFinder) {
       mountFinder(find, active, { portal: new URL('../',journalAssets).href, blog: location.origin + '/', journal: true })

@@ -8,6 +8,7 @@ import { sortUpdates } from '../src/utils/dates.js'
 const read = name => JSON.parse(readFileSync(new URL('../src/data/' + name + '.json', import.meta.url)))
 const projects = read('projects')
 const reading = read('reading')
+const blogPosts = read('blogPosts')
 const english = read('releaseNotes.en')
 const live = process.argv.includes('--live')
 const server = live ? null : await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
@@ -157,10 +158,30 @@ try {
 
     const finder = page.locator('.quick-finder')
     await page.locator('.finder-trigger').click()
-    const term = finder.locator('input')
+    const term = finder.locator('input[type=search]')
     await finder.locator('li a').first().waitFor()
     await finder.locator('.shelf-tabs button').nth(1).click()
     assert.equal(await finder.locator('li a').count(), projects.length)
+    await finder.locator('.shelf-tabs button').nth(3).click()
+    const results = finder.locator('li a')
+    assert.equal(await results.count(), blogPosts.length)
+    const languageFilter = finder.locator('select')
+    for (const language of ['en', 'ko']) {
+      await languageFilter.selectOption(language)
+      const posts = blogPosts.filter(p => p.lang === language)
+      assert.deepEqual(await results.evaluateAll(links => links.map(a => a.getAttribute('href'))),
+        posts.map(p => 'https://gimoxagros.tistory.com/' + p.id + '?lang=' + language))
+    }
+    await languageFilter.selectOption('')
+    const onlyPicks = finder.locator('input[type=checkbox]')
+    await onlyPicks.check()
+    assert.equal(await results.count(), blogPosts.filter(post => reading.posts[post.id]).length)
+    await onlyPicks.uncheck()
+    const unlisted = blogPosts.find(post => !reading.posts[post.id])
+    if (unlisted) {
+      await term.fill(unlisted.title)
+      assert.ok(await results.evaluateAll((links, id) => links.some(a => a.pathname === '/' + id), unlisted.id))
+    }
     await term.fill('no-such-project')
     await finder.locator('li button').click()
     assert.equal(await term.inputValue(), '')

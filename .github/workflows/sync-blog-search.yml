@@ -1,0 +1,43 @@
+name: Sync public blog search
+
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: portal-content
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Test archive parsing and collect public metadata
+        run: |
+          python3 -B -m unittest discover -s scripts/tests -p 'test_blog_search.py'
+          python3 scripts/sync_blog_search.py
+      - name: Publish only a changed index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- src/data/blogPosts.json
+          if git diff --cached --quiet; then
+            echo "Search index is current."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public Tistory search index'
+          git push origin HEAD:main
+          # Push events created with GITHUB_TOKEN don't trigger the Pages workflow.
+          gh workflow run deploy.yml --ref main

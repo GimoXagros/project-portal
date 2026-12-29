@@ -317,18 +317,27 @@ export function mountFinder(trigger, language, { portal, blog, journal = false }
   close.setAttribute('aria-label', t('닫기', 'Close'))
   const input = node('input')
   input.type = 'search'
-  input.placeholder = t('프로젝트, 버전, 추천 글 검색', 'Search projects, versions and posts')
+  input.placeholder = t('프로젝트, 버전, 블로그 글 검색', 'Search projects, versions and posts')
   input.setAttribute('aria-label', input.placeholder)
   input.autocomplete = 'off'
   input.autofocus = true
   head.append(input, close)
-  const groups = [t('전체', 'All'), t('프로젝트', 'Projects'), t('업데이트', 'Updates'), t('추천 글', 'Picks')]
+  const groups = [t('전체', 'All'), t('프로젝트', 'Projects'), t('업데이트', 'Updates'), t('블로그', 'Blog')]
   const tabs = node('div', '', 'shelf-tabs')
   let filter = 0
   groups.forEach((name, index) => tabs.append(button(name, () => {
     filter = index
     render()
   })))
+  const scope = node('div', '', 'finder-scope')
+  const lang = node('select')
+  lang.setAttribute('aria-label', t('게시글 언어', 'Post language'))
+  const picks = node('input')
+  picks.type = 'checkbox'
+  const only = node('label')
+  only.append(picks, t('추천 글만', 'Picks only'))
+  scope.append(lang, only)
+  lang.onchange = picks.onchange = render
   const summary = node('div', '', 'finder-summary')
   const status = node('span')
   status.setAttribute('role', 'status')
@@ -336,24 +345,39 @@ export function mountFinder(trigger, language, { portal, blog, journal = false }
   summary.append(status, hint)
   const list = node('ul')
   const fullSearch = node('a', '', 'finder-more')
-  dialog.append(head, tabs, summary, list, fullSearch)
+  dialog.append(head, tabs, scope, summary, list, fullSearch)
 
-  let entries, loading, failed
+  let entries, loading, failed, loadedAt
   const normalize = str => str.normalize('NFKC').toLowerCase().replace(/\s+/g, '')
   function index({ projects, updates, notes }) {
     const project = id => projects.find(p => p.id === id)
     const aliases = p => [p.id, p.ko, p.en]
     const route = path => (journal ? portal + '?lang=' + language : '') + '#/' + path
     const results = []
-    function add(type, label, meta, href, terms) {
-      results.push({ type, label, meta, href, match: normalize([label, meta, ...terms].join('|')) })
+    function add(type, label, meta, href, terms, post) {
+      results.push({ type, label, meta, href, lang: post?.lang, pick: post?.pick, match: normalize([label, meta, ...terms].join('|')) })
     }
     for (const p of projects) {
       add(1, p[language], p.version, route('project/' + encodeURIComponent(p.id)), [...aliases(p), p.keywords])
     }
-    for (const post of notes) {
-      if (post.lang !== language || !/^[1-9]\d*$/.test(post.id)) continue
-      add(3, post.title, post.date, blog + post.id + '?lang=' + language, post.projects.flatMap(id => aliases(project(id))))
+    const categories = {
+      '개발 기록': 'Development notes', '프로젝트 안내': 'Project guides', '설치·사용 가이드': 'Setup and usage',
+      '콘텐츠 제작 기록': 'Creative journal', 'AI 콘텐츠 제작 가이드': 'AI creative guides',
+    }
+    const selectedLang = lang.value
+    lang.replaceChildren()
+    for (const [value, name] of [['', t('모든 언어', 'All languages')], ['ko', '한국어'], ['en', 'English']]) {
+      const count = notes.filter(n => !value || n.lang === value).length
+      lang.append(new Option(name + ' · ' + count, value))
+    }
+    lang.value = selectedLang
+    // Search both languages, keeping the current language first within the blog.
+    for (const post of notes.sort((a, b) => Number(b.lang === language) - Number(a.lang === language))) {
+      if (!['ko', 'en'].includes(post.lang) || !/^(?:[1-9]\d*|entry\/[^/?#]+)$/.test(post.id)) continue
+      const category = t(post.category, categories[post.category] || post.category)
+      const meta = [post.lang.toUpperCase(), category, post.date].filter(Boolean).join(' · ')
+      add(3, post.title, meta, blog + post.id + '?lang=' + post.lang,
+        [post.pick, post.category, categories[post.category], ...(post.tags || []), ...post.projects.flatMap(id => aliases(project(id)))], post)
     }
     for (const entry of updates) {
       const p = project(entry.project)
@@ -365,10 +389,11 @@ export function mountFinder(trigger, language, { portal, blog, journal = false }
   }
   function render() {
     const query = input.value.trim()
+    scope.hidden = filter !== 3 || !entries
     const terms = query.split(/\s+/).map(normalize)
     Array.from(tabs.children).forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === filter)))
-    fullSearch.href = blog + (query ? 'search/' + encodeURIComponent(query) : 'category') + '?lang=' + language
-    fullSearch.textContent = query ? t('블로그 전체에서 검색 ↗', 'Search the full blog ↗') : t('블로그 전체 글 보기 ↗', 'Browse all posts ↗')
+    fullSearch.href = blog + (query ? 'search/' + encodeURIComponent(query) : 'category') + '?lang=' + (filter === 3 && lang.value ? lang.value : language)
+    fullSearch.textContent = query ? t('티스토리에서 본문 검색 ↗', 'Search post text on Tistory ↗') : t('블로그 전체 글 보기 ↗', 'Browse all posts ↗')
     list.replaceChildren()
     if (failed) {
       status.textContent = t('검색 목록을 불러오지 못했어요.', 'Could not load search results.')
@@ -381,13 +406,16 @@ export function mountFinder(trigger, language, { portal, blog, journal = false }
       status.textContent = t('검색 목록을 불러오는 중…', 'Loading search index…')
       return
     }
-    const matches = entries.filter(row => (!filter || row.type === filter) && terms.every(term => row.match.includes(term)))
-    status.textContent = t('검색 결과 ' + matches.length + '건', matches.length + ' results')
+    const matches = entries.filter(row => {
+      if (filter && row.type !== filter) return false
+      if (filter === 3 && ((lang.value && lang.value !== row.lang) || (picks.checked && !row.pick))) return false
+      return terms.every(term => row.match.includes(term))
+    })
+    status.textContent = t('검색 결과 ' + matches.length + '건', matches.length + (matches.length === 1 ? ' result' : ' results'))
     if (!matches.length) {
       const empty = node('li', t('다른 검색어나 분류로 찾아보세요.', 'Try another term or category.'), 'shelf-empty')
       empty.append(button(t('검색 초기화', 'Reset search'), () => {
-        input.value = ''
-        filter = 0
+        reset()
         render()
         input.focus()
       }))
@@ -397,7 +425,9 @@ export function mountFinder(trigger, language, { portal, blog, journal = false }
       const row = node('li')
       const a = node('a')
       a.href = item.href
+      if (item.lang) a.hreflang = item.lang
       const text = node('strong', item.label)
+      if (item.lang) text.lang = item.lang
       text.prepend(node('small', groups[item.type] + ' · ' + item.meta))
       a.append(text)
       row.append(a)
@@ -425,10 +455,15 @@ export function mountFinder(trigger, language, { portal, blog, journal = false }
     else return
     event.preventDefault()
   }
-  function open() {
-    if (document.querySelector('dialog[open]')) return
+  function reset() {
     input.value = ''
     filter = 0
+    lang.value = ''
+    picks.checked = false
+  }
+  function open() {
+    if (document.querySelector('dialog[open]')) return
+    reset()
     document.body.append(dialog)
     dialog.showModal()
     input.focus()
@@ -437,15 +472,16 @@ export function mountFinder(trigger, language, { portal, blog, journal = false }
   async function load() {
     failed = false
     render()
-    if (entries || loading) return
+    if (loading || (entries && Date.now() - loadedAt < 300000)) return
     loading = true
     try {
-      const res = await fetch(portal + 'journal/finder.json', { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout?.(8000) })
+      const res = await fetch(portal + 'journal/finder.json', { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout?.(8000) })
       if (!res.ok) throw Error('Search index unavailable')
       entries = index(await res.json())
+      loadedAt = Date.now()
       render()
     } catch {
-      failed = true
+      failed = !entries
       render()
     } finally { loading = false }
   }
