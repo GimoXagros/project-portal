@@ -331,6 +331,10 @@ try {
           if (i === 0) {
             assert.equal(await film.getAttribute('preload'), 'none')
             assert.equal(await film.evaluate(el => el.poster), poster)
+            if (width === 390) {
+              await film.dispatchEvent('play')
+              assert.equal(await film.getAttribute('poster'), null)
+            }
           }
           await thumbs.nth(i).press('Enter')
           assert.equal(await thumbs.nth(i).getAttribute('aria-pressed'), 'true')
