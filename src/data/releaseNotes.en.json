@@ -873,13 +873,13 @@
     ]
   },
   "gba-narikiri2-kor-v1-2": {
-    "title": "Stable release with fixes for TP and character names",
-    "summary": "Includes all fixes from v1.1a through v1.1g. Restoring the original costume no longer grants excess TP, and names display correctly in the tested dialogues and menus. The clothing shop now skips redundant work when paging through materials.",
+    "title": "Legacy save names and equipment cursor timing",
+    "summary": "The December 29 revision of v1.2 restores lowercase letters and Japanese kana in names from older saves. It also fixes a one-frame cursor delay on the Unequip screen. Apply the patch to the original Japanese ROM again.",
     "changes": [
       "Fixed excessive TP gains when switching back to the original costume.",
-      "Fixed names in dialogue and in menus after using recovery items. Lowercase letters in some older names can still appear as Korean characters in battle.",
+      "Restored lowercase letters and Japanese kana from older saves in battle, on the equipment screen and in affected quest dialogue.",
       "Reduced repeated character lookups and copies in the clothing shop materials list.",
-      "The resulting 8 MiB ROM is identical to RC10.",
+      "Fixed a one-frame delay when the Unequip cursor appeared in VBA-M. The ROM stays at 8 MiB with the original string locations.",
       "v1.1a · Corrected 552 of 597 dialogue lines and descriptions reviewed. Fixed a dialogue box that pushed the next line upward.",
       "v1.1b · Halved word spacing in dialogue and supported small text. Improved the No button and list rendering.",
       "v1.1c · Moved the skill button settings title down four pixels to give it a top margin.",
