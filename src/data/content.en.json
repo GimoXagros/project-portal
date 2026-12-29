@@ -449,5 +449,6 @@
   "게임 소리 · 0:34": "Game audio · 0:34",
   "보스전": "Boss battles",
   "게임 소리 · 0:28": "Game audio · 0:28",
-  "v1.2 · 훌리오, 캐로, 민트가 셀시우스, 왈큐레, 다오스와 맞붙습니다. 기술 이름을 외치는 일본어 음성과 전투 효과음이 들립니다.": "v1.2 · Julio, Caro and Mint face Celsius, Valkyrie and Dhaos in three boss battles. The game audio includes Japanese attack calls and combat sound effects."
+  "v1.2 · 훌리오, 캐로, 민트가 셀시우스, 왈큐레, 다오스와 맞붙습니다. 기술 이름을 외치는 일본어 음성과 전투 효과음이 들립니다.": "v1.2 · Julio, Caro and Mint face Celsius, Valkyrie and Dhaos in three boss battles. The game audio includes Japanese attack calls and combat sound effects.",
+  "Windows 개발자 모드 설정 방법을 안내하고 Ubuntu에서 HyperFrames 두 버전을 자동으로 검사합니다.": "The new guide covers Windows Developer Mode, and automated checks now run on two HyperFrames versions on Ubuntu."
 }

@@ -925,5 +925,14 @@
       "For DSpico on 3DS, choose the DSi raster-sync build in DSi mode or the DS build in DS mode.",
       "ARM checks and melonDS in DS mode covered game switching. The freeze after extended play still needs a retest on DSpico hardware."
     ]
+  },
+  "ai-work-skills-v2026-12-29-1": {
+    "title": "HyperFrames checks on Windows and Linux",
+    "summary": "The new guide covers Windows Developer Mode, and automated checks now run on two HyperFrames versions on Ubuntu.",
+    "changes": [
+      "You can install regular skills without turning on Windows Developer Mode.",
+      "HyperFrames 0.10.63 and 0.10.79 each passed 16 checks on Windows 11 and 17 on Ubuntu 24.04.",
+      "The collection still includes 95 skills and now pins HyperFrames to 0.10.79."
+    ]
   }
 }

@@ -2064,21 +2064,21 @@
       "Python 3.10+"
     ],
     "status": "released",
-    "version": "v2026.12.27.1",
+    "version": "v2026.12.29.1",
     "releasePolicy": "latest-stable",
-    "releaseDate": "2026-12-27",
-    "lastUpdated": "2026-12-27",
+    "releaseDate": "2026-12-29",
+    "lastUpdated": "2026-12-29",
     "repository": "https://github.com/GimoXagros/ai-work-skills",
-    "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.27.1",
+    "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.29.1",
     "issuesUrl": "https://github.com/GimoXagros/ai-work-skills/issues",
     "downloadEnabled": true,
     "downloads": [
       {
-        "label": "ai-work-skills-v2026.12.27.1.zip",
-        "filename": "ai-work-skills-v2026.12.27.1.zip",
-        "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.27.1/ai-work-skills-v2026.12.27.1.zip",
-        "size": "3810080 bytes",
-        "sha256": "bf2cda2e8b0c415bb8b27b8f85988601f71b07c005515471c1a54d09879f8faf"
+        "label": "ai-work-skills-v2026.12.29.1.zip",
+        "filename": "ai-work-skills-v2026.12.29.1.zip",
+        "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.29.1/ai-work-skills-v2026.12.29.1.zip",
+        "size": "3823454 bytes",
+        "sha256": "49e4917e6c838360979a3f1ff327cb6c8c0692b8c587be3c843a6ac78848f852"
       }
     ],
     "sourceInstall": false,
@@ -2167,6 +2167,23 @@
     ],
     "featured": false,
     "downloadVersions": [
+      {
+        "version": "v2026.12.29.1",
+        "releaseDate": "2026-12-29",
+        "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.29.1",
+        "summary": "Windows 개발자 모드 설정 방법을 안내하고 Ubuntu에서 HyperFrames 두 버전을 자동으로 검사합니다.",
+        "releasePolicy": "pinned",
+        "pinReason": "사용자가 선택할 수 있는 공개 릴리스 기록",
+        "downloads": [
+          {
+            "label": "ai-work-skills-v2026.12.29.1.zip",
+            "filename": "ai-work-skills-v2026.12.29.1.zip",
+            "url": "https://github.com/GimoXagros/ai-work-skills/releases/download/v2026.12.29.1/ai-work-skills-v2026.12.29.1.zip",
+            "size": "3823454 bytes",
+            "sha256": "49e4917e6c838360979a3f1ff327cb6c8c0692b8c587be3c843a6ac78848f852"
+          }
+        ]
+      },
       {
         "version": "v2026.12.27.1",
         "releaseDate": "2026-12-27",

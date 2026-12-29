@@ -3,6 +3,20 @@
   "displayName": "AI Work Skills",
   "entries": [
     {
+      "id": "ai-work-skills-v2026-12-29-1",
+      "version": "v2026.12.29.1",
+      "date": "2026-12-29",
+      "title": "Windows와 Linux에서 HyperFrames 검사",
+      "summary": "Windows 개발자 모드 설정 방법을 안내하고 Ubuntu에서 HyperFrames 두 버전을 자동으로 검사합니다.",
+      "changes": [
+        "일반 스킬을 설치할 때는 Windows 개발자 모드를 켤 필요가 없습니다.",
+        "HyperFrames 0.10.63과 0.10.79는 각각 Windows 11에서 16개, Ubuntu 24.04에서 17개 검사를 통과했습니다.",
+        "관리 스킬은 95개로 유지하고 HyperFrames를 0.10.79로 갱신했습니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/ai-work-skills/releases/tag/v2026.12.29.1",
+      "status": "release"
+    },
+    {
       "id": "ai-work-skills-v2026-12-27-1",
       "version": "v2026.12.27.1",
       "date": "2026-12-27",
