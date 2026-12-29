@@ -19,7 +19,7 @@ try {
   if (!live) {
     const skin = name => readFileSync(new URL('../docs/blog/tistory-skin/' + name, import.meta.url), 'utf8')
     const page = await browser.newPage()
-    const slot = '<ins class="adsbygoogle" data-ad-format="auto" style="display:block"><div style="width:858px;position:relative;height:280px"><iframe title="fixture" width="858" height="280"></iframe></div></ins>'
+    const slot = '<ins class="adsbygoogle" data-ad-format="auto" style="display:block"><div style="width:858px;position:relative;height:280px"><iframe title="fixture" width="858" height="280" style="position:absolute;left:0;border:0;width:858px;max-width:none"></iframe></div></ins>'
     await page.setContent('<style>' + skin('style.css') + '</style>' + skin('skin.html').match(/<style>[\s\S]*?<\/style>/)[0] +
       '<main class="gx-shell"><div class="article-body"><div class="revenue_unit_wrap"><div class="revenue_unit_item adsense responsive">' +
       slot + '</div></div>' + slot + '</div></main>')

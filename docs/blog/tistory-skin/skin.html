@@ -9,10 +9,11 @@
   <style>
     .post-list ~ .post-summary, .gx-actions .shelf-trigger[hidden] { display:none }
     #journal { scroll-margin-top: 6rem }
-    /* An inline AdSense host can retain its desktop width after its slot shrinks.
-       Allow mobile full-bleed slots and keep the existing iframe width constraint. */
+    /* A responsive ad can retain its old width during rotation. Its iframe sets
+       max-width:none inline, overriding the usual article iframe rule. */
     .article-body ins.adsbygoogle[data-ad-format="auto"]:not(.adsbygoogle-noablate) { max-width:100vw }
     .article-body ins.adsbygoogle[data-ad-format="auto"]:not(.adsbygoogle-noablate) > div { max-width:100% }
+    .article-body ins.adsbygoogle[data-ad-format="auto"]:not(.adsbygoogle-noablate) > div > iframe { max-width:100% !important }
     #journal .pagination:empty { display:none }
     .gx-filtering #journal :is(.post-list,.pagination,.list-heading p:last-child) { visibility:hidden }
   </style>
