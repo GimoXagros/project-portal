@@ -175,3 +175,38 @@ export function mountShelf(trigger, language, catalog) {
   trigger.addEventListener('click', open)
   return { visit, destroy() { trigger.removeEventListener('click', open); dialog.remove() } }
 }
+
+// Shared by the project overview and the journal's article toolbar.
+export function mountReadingSize(group, language) {
+  const key = 'gx-reading-size'
+  const en = language === 'en'
+  const sizes = ['default', 'large', 'larger']
+  const labels = en ? ['Default', 'Large', 'Extra large'] : ['기본', '크게', '더 크게']
+  let selected = 'default'
+  try {
+    const value = localStorage.getItem(key)
+    if (sizes.includes(value)) selected = value
+  } catch { /* The controls still work for the current page. */ }
+
+  group.className = 'reading-size'
+  group.setAttribute('role', 'radiogroup')
+  group.setAttribute('aria-label', en ? 'Text size' : '본문 글자 크기')
+  group.replaceChildren(...sizes.map((size, index) => {
+    const option = document.createElement('label')
+    const radio = document.createElement('input')
+    const sample = document.createElement('span')
+    radio.type = 'radio'
+    radio.name = key
+    radio.value = size
+    radio.checked = selected === size
+    radio.setAttribute('aria-label', labels[index])
+    radio.onchange = () => {
+      try { localStorage.setItem(key, size) } catch { /* Session storage is optional. */ }
+    }
+    sample.textContent = en ? 'A' : '가'
+    sample.setAttribute('aria-hidden', 'true')
+    option.title = (en ? 'Text size · ' : '본문 크기 · ') + labels[index]
+    option.append(radio, sample)
+    return option
+  }))
+}

@@ -160,3 +160,27 @@ body:has(.gx-shelf[open]) { overflow:hidden; }
   .gx-shelf li strong { font-size:.92rem; }
   .shelf-tabs button, .shelf-foot { font-size:.82rem; }
 }
+
+/* Text size changes prose only. Media, ads and controls keep their own dimensions. */
+.intro-section .detail-section-title { align-items:center; flex-flow:row wrap; justify-content:space-between; }
+.post-tools .post-meta { margin-inline-end:auto; }
+.reading-size {
+  display:inline-flex; flex:none; gap:2px; padding:3px; border-radius:26px;
+  border:1px solid var(--line); background:var(--paper,var(--bg)); color:var(--ink,var(--text));
+}
+.reading-size label { display:block; position:relative; cursor:pointer; }
+.reading-size input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0; }
+.reading-size span { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; font-size:14px; font-weight:700; line-height:1; }
+.reading-size [value=large] + span { font-size:18px; }
+.reading-size [value=larger] + span { font-size:22px; }
+.reading-size input:checked + span { background:var(--ink,var(--text)); color:var(--paper-strong,var(--surface)); }
+.reading-size input:focus-visible + span, .reading-size label:hover span { outline:2px solid var(--accent-strong,var(--accent)); outline-offset:1px; }
+:is(.detail-main,.post-detail):has(.reading-size [value=large]:checked) { --text-step:.125rem; }
+:is(.detail-main,.post-detail):has(.reading-size [value=larger]:checked) { --text-step:.25rem; }
+.detail-main:has(.reading-size :checked:not([value=default])) :is(.lead-description,.info-block li,.install-steps p,.credit-card li,.credit-card p,.project-changelog-section article p) {
+  font-size:calc(1rem + var(--text-step));
+}
+.post-detail:has(.reading-size :checked:not([value=default])) .article-body :is(p,li,th,td):not([data-ke-size="size20"]) {
+  font-size:calc(1.0625rem + var(--text-step)); overflow-wrap:anywhere;
+}
+@media (forced-colors:active) { .reading-size input:checked + span { outline:2px solid SelectedItem; outline-offset:-3px; } }

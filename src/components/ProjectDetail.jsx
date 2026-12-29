@@ -5,6 +5,7 @@ import DownloadSection from './DownloadSection'
 import { lazy, useEffect, useRef, useState } from 'react'
 import HashInfo from './HashInfo'
 import ProjectLogo from './ProjectLogo'
+import { mountReadingSize } from '../utils/readingShelf'
 import reading from '../data/reading.json'
 import ShareButton from './ShareButton'
 import ScreenshotGallery from './ScreenshotGallery'
@@ -112,6 +113,13 @@ function ProjectContents({ sections }) {
   </details>
 }
 
+function ReadingSize() {
+  const ref = useRef(null)
+  const { language } = useLanguage()
+  useEffect(() => { mountReadingSize(ref.current, language) }, [language])
+  return <div ref={ref} />
+}
+
 function ProjectNavigation({ projectId }) {
   const { t, language } = useLanguage()
   const projects = [...getLocalizedProjects(language)].sort(compareProjects)
@@ -211,7 +219,7 @@ export default function ProjectDetail({ project, changelog, onBack, onOpenUpdate
         </aside>
       </div>
       <div className="detail-main">
-        <section className="detail-section intro-section" id="overview"><div className="detail-section-title"><h2>{t('프로젝트 개요', 'Project overview')}</h2></div><p className="lead-description">{project.description}</p><ListBlock title={t('핵심 기능', 'Key features')} items={project.features} /></section>
+        <section className="detail-section intro-section" id="overview"><div className="detail-section-title"><h2>{t('프로젝트 개요', 'Project overview')}</h2><ReadingSize /></div><p className="lead-description">{project.description}</p><ListBlock title={t('핵심 기능', 'Key features')} items={project.features} /></section>
         <ScreenshotGallery key={project.id} screenshots={project.screenshots} videos={videos} />
         {patcher && <BrowserPatcher project={project} />}
         {(!patcher || project.downloadEnabled) && <DownloadSection project={project} />}

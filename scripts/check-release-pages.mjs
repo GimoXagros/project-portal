@@ -15,6 +15,22 @@ const base = live ? 'https://gimoxagros.github.io/project-portal/' : server.reso
 let browser
 try {
   browser = await chromium.launch({ channel: 'chrome' })
+  // Simulate Tistory's two inline slot layouts without loading or refreshing real ads.
+  if (!live) {
+    const skin = name => readFileSync(new URL('../docs/blog/tistory-skin/' + name, import.meta.url), 'utf8')
+    const page = await browser.newPage()
+    const slot = '<ins class="adsbygoogle" data-ad-format="auto" style="display:block"><div style="width:858px;position:relative;height:280px"><iframe title="fixture" width="858" height="280"></iframe></div></ins>'
+    await page.setContent('<style>' + skin('style.css') + '</style>' + skin('skin.html').match(/<style>[\s\S]*?<\/style>/)[0] +
+      '<main class="gx-shell"><div class="article-body"><div class="revenue_unit_wrap"><div class="revenue_unit_item adsense responsive">' +
+      slot + '</div></div>' + slot + '</div></main>')
+    for (const width of [1440, 390, 320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      const expected = Math.min(858, await page.locator('.article-body').evaluate(el => el.clientWidth))
+      assert.deepEqual(await page.locator('ins iframe').evaluateAll(frames => frames.map(f => f.offsetWidth)), [expected, expected])
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    }
+    await page.close()
+  }
   for (const width of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } })
     const errors = []
@@ -390,6 +406,17 @@ try {
       await checkTrail('현재 위치', '홈', '프로젝트 목록')
       await checkReading('ko')
       await checkShare('ko')
+      if (project === projects[0]) {
+        const size = page.getByRole('radiogroup', { name: '본문 글자 크기' })
+        const font = () => page.locator('.lead-description').evaluate(p => parseFloat(getComputedStyle(p).fontSize))
+        const initial = await font()
+        await size.getByRole('radio', { name: '기본' }).press('ArrowRight')
+        assert.ok(await font() > initial)
+        await size.getByRole('radio', { name: '더 크게' }).check()
+        assert.ok(await font() >= initial + 4)
+        await size.getByRole('radio', { name: '기본' }).check()
+        assert.equal(await font(), initial)
+      }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), project.id + ' overflow')
       if (project === projects[0]) {
         await trail.getByRole('link', { name: '프로젝트 목록' }).press('Enter')
