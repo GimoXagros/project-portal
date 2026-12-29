@@ -2045,6 +2045,7 @@
       },
       {
         "src": "assets/projects/gba-narikiri3-kor/v1.4/battle.mp4",
+        "previewFirstFrame": true,
         "poster": "assets/projects/gba-narikiri3-kor/v1.4/battle.png",
         "label": "바르바토스전",
         "caption": "v1.4 · 부유 요새에서 스탄, 루티, 리온이 바르바토스와 맞붙습니다. 파이어 스톰과 블리자드에 이어 보스의 반격이 펼쳐집니다. (검수용 합성 세이브)",
