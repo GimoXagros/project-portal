@@ -89,7 +89,8 @@ test('current projects derive the Hero date from the latest release regardless o
   assert.ok(html.includes('최근 업데이트</dt><dd><a href="#/updates">' + projects.map(project => project.lastUpdated).sort().at(-1)))
   assert.equal(html, await render('Hero', { site: { description: 'test' }, projects: [...projects].reverse() }))
   assert.ok(html.includes('<dt>공개 프로젝트</dt><dd>' + projects.length + '</dd>'))
-  assert.equal(projects.length, 7)
+  assert.equal(projects.length, 8)
+  assert.ok(projects.some(project => project.id === 'gba-one-piece-dragon-dream-kor' && project.webPatcher))
 })
 
 test('all projects expose their full public release history from the first recorded point', async () => {

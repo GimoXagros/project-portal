@@ -934,5 +934,13 @@
       "HyperFrames 0.10.63 and 0.10.79 each passed 16 checks on Windows 11 and 17 on Ubuntu 24.04.",
       "The collection still includes 95 skills and now pins HyperFrames to 0.10.79."
     ]
+  },
+  "gba-one-piece-dragon-dream-kor-v0-8": {
+    "title": "v0.8 prerelease · Korean patch for the Japanese edition",
+    "summary": "Recover the crew’s lost memories in Korean. The patch translates dialogue, menus, stage cards and battle effects from the Japanese edition.",
+    "changes": [
+      "Revised 52 skill descriptions and 13 collection entries.",
+      "Moved arrows away from text in long skill lists."
+    ]
   }
 }

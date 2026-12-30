@@ -1,4 +1,5 @@
 {
+  "BIPJ 일본판 원본 SHA-256": "BIPJ Japanese original SHA-256",
   "Nintendo DS·DSi용 Game Boy 계열 에뮬레이터 커스텀 빌드": "Custom Game Boy emulator builds for Nintendo DS and DSi",
   "Game Boy, Game Boy Color와 Super Game Boy 계열을 Nintendo DS·DSi에서 실행하는 에뮬레이터입니다.": "Run Game Boy, Game Boy Color and Super Game Boy software on Nintendo DS and DSi.",
   "GameYob 로고": "GameYob logo",
@@ -450,5 +451,23 @@
   "보스전": "Boss battles",
   "게임 소리 · 0:28": "Game audio · 0:28",
   "v1.2 · 훌리오, 캐로, 민트가 셀시우스, 왈큐레, 다오스와 맞붙습니다. 기술 이름을 외치는 일본어 음성과 전투 효과음이 들립니다.": "v1.2 · Julio, Caro and Mint face Celsius, Valkyrie and Dhaos in three boss battles. The game audio includes Japanese attack calls and combat sound effects.",
-  "Windows 개발자 모드 설정 방법을 안내하고 Ubuntu에서 HyperFrames 두 버전을 자동으로 검사합니다.": "The new guide covers Windows Developer Mode, and automated checks now run on two HyperFrames versions on Ubuntu."
+  "Windows 개발자 모드 설정 방법을 안내하고 Ubuntu에서 HyperFrames 두 버전을 자동으로 검사합니다.": "The new guide covers Windows Developer Mode, and automated checks now run on two HyperFrames versions on Ubuntu.",
+  "코코야시 마을 스테이지 표지": "Cocoyasi Village stage card",
+  "무명의 해안 항로 지도": "Nameless Coast route map",
+  "조로의 기술 선택과 장착 목록": "Zoro’s skill selection and loadout",
+  "에이스의 불꽃 기술 설명": "Ace’s fire ability description",
+  "해먹을 소개하는 도감 항목": "Hammock collection entry",
+  "원피스 드래곤 드림!": "ONE PIECE Dragon Dream!",
+  "루피 일행의 기억을 되찾는 모험을 한국어로 즐길 수 있습니다. 일본판의 대사와 메뉴, 스테이지 표지, 전투 효과를 한글로 옮겼습니다.": "Recover the crew’s lost memories in Korean. The patch translates dialogue, menus, stage cards and battle effects from the Japanese edition.",
+  "v0.8 프리릴리스 · 일본판용 한국어 패치": "v0.8 prerelease · Korean patch for the Japanese edition",
+  "기술 설명 52건과 도감 문구 13건을 다듬었습니다.": "Revised 52 skill descriptions and 13 collection entries.",
+  "긴 기술 목록에서 화살표가 글자를 가리지 않도록 옮겼습니다.": "Moved arrows away from text in long skill lists.",
+  "BIPJ 일본판 원본": "BIPJ Japanese original",
+  "GBA 일본판 전용 한국어 패치 · 프리릴리스": "Korean patch for the Japanese GBA edition · Prerelease",
+  "원본 영어 그래픽 유지 · ROM 크기 16 MiB": "Original English artwork retained · 16 MiB ROM",
+  "일본판 BIPJ 리비전 0 원본 16,777,216바이트": "Unmodified Japanese BIPJ revision 0, 16,777,216 bytes",
+  "mGBA에서 1~11장과 두 차례의 스태프롤을 확인했습니다.": "Tested chapters 1–11 and both credit sequences in mGBA.",
+  "게임 내 저장을 백업하세요. 모든 분기와 100% 수집, GBA·DS 실기 동작은 미검증입니다.": "Back up your saves. Full branch coverage, 100% collection and physical GBA/DS hardware remain unverified.",
+  "한국어화 및 검수": "Korean localization and QA",
+  "갈무리·Noto SIL OFL 1.1 / 달무리 Apache-2.0 / 게임과 이미지 권리는 각 권리자에게 있습니다.": "Galmuri and Noto SIL OFL 1.1 / Dalmoori Apache-2.0 / Game and artwork belong to their respective owners."
 }
