@@ -2774,7 +2774,7 @@
     "releaseUrl": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor/releases/tag/v0.8",
     "issuesUrl": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor/issues",
     "homepage": "",
-    "coverImage": "assets/projects/gba-one-piece-dragon-dream-kor/cover-temp.webp",
+    "coverImage": "assets/projects/gba-one-piece-dragon-dream-kor/logo.png",
     "coverTone": "slate",
     "screenshots": [
       {
@@ -2888,7 +2888,7 @@
     },
     "videos": [],
     "branding": {
-      "logo": "assets/projects/gba-one-piece-dragon-dream-kor/cover-temp.webp",
+      "logo": "assets/projects/gba-one-piece-dragon-dream-kor/logo.png",
       "logoAlt": "원피스 드래곤 드림! 임시 커버",
       "width": 512,
       "height": 512,
