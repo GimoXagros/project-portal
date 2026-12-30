@@ -2774,7 +2774,7 @@
     "releaseUrl": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor/releases/tag/v0.8",
     "issuesUrl": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor/issues",
     "homepage": "",
-    "coverImage": "assets/projects/gba-one-piece-dragon-dream-kor/v0.8/coco.png",
+    "coverImage": "assets/projects/gba-one-piece-dragon-dream-kor/cover-temp.webp",
     "coverTone": "slate",
     "screenshots": [
       {
@@ -2826,7 +2826,8 @@
         "name": "Xagros (Codex)",
         "url": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor"
       },
-      "Galmuri11 · Lee Minseo / Noto Sans KR, Noto Serif KR · Adobe / Dalmoori · RanolP et al."
+      "Galmuri11 · Lee Minseo / Noto Sans KR, Noto Serif KR · Adobe / Dalmoori · RanolP et al.",
+      "패키지 그림을 바탕으로 AI로 재구성한 임시 커버입니다."
     ],
     "license": "갈무리·Noto SIL OFL 1.1 / 달무리 Apache-2.0 / 게임과 이미지 권리는 각 권리자에게 있습니다.",
     "hashes": [
@@ -2885,6 +2886,15 @@
         }
       ]
     },
-    "videos": []
+    "videos": [],
+    "branding": {
+      "logo": "assets/projects/gba-one-piece-dragon-dream-kor/cover-temp.webp",
+      "logoAlt": "원피스 드래곤 드림! 임시 커버",
+      "width": 512,
+      "height": 512,
+      "accent": "#984109",
+      "accentSoft": "#ffebcf",
+      "accentDark": "#ffbd79"
+    }
   }
 ]
