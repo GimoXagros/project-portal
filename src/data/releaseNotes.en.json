@@ -942,5 +942,14 @@
       "Revised 52 skill descriptions and 13 collection entries.",
       "Moved arrows away from text in long skill lists."
     ]
+  },
+  "gba-one-piece-dragon-dream-kor-v0-8a": {
+    "title": "v0.8a prerelease · Korean title logo and bilingual credits",
+    "summary": "The title logo is now in Korean. The endings of chapters 10 and 11 show the names of 69 contributors in Korean alongside their original spellings.",
+    "changes": [
+      "Both sizes of the title logo retain the seahorse and red DD motif.",
+      "Long names span two lines and some affiliations are abbreviated. Some roles and affiliations remain in Japanese.",
+      "All 35 main story segments replayed in mGBA produced the same end saves as v0.8."
+    ]
   }
 }

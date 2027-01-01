@@ -3,6 +3,22 @@
   "displayName": "원피스 드래곤 드림!",
   "entries": [
     {
+      "id": "gba-one-piece-dragon-dream-kor-v0-8a",
+      "version": "v0.8a",
+      "date": "2027-01-01",
+      "title": "v0.8a 프리릴리스 · 한글 타이틀과 스태프롤 이름 병기",
+      "summary": "한글 타이틀 로고를 적용하고 10장과 11장 엔딩에 제작진 69명의 한글 이름과 원명을 함께 표기했습니다.",
+      "changes": [
+        "큰 타이틀과 축소 타이틀 모두 해마와 붉은 DD 장식을 살렸습니다.",
+        "긴 이름은 두 줄로 나누고 일부 소속은 줄였습니다. 직책과 소속에는 일본어가 남아 있습니다.",
+        "mGBA에서 본선 35개 구간을 재생한 결과, 각 구간의 종료 저장이 v0.8과 일치했습니다."
+      ],
+      "releaseUrl": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor/releases/tag/v0.8a",
+      "status": "prerelease",
+      "devNoteUrl": "",
+      "devNoteEnUrl": ""
+    },
+    {
       "id": "gba-one-piece-dragon-dream-kor-v0-8",
       "version": "v0.8",
       "date": "2026-12-30",

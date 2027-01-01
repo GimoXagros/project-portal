@@ -471,5 +471,10 @@
   "한국어화 및 검수": "Korean localization and QA",
   "갈무리·Noto SIL OFL 1.1 / 달무리 Apache-2.0 / 게임과 이미지 권리는 각 권리자에게 있습니다.": "Galmuri and Noto SIL OFL 1.1 / Dalmoori Apache-2.0 / Game and artwork belong to their respective owners.",
   "원피스 드래곤 드림! 한국어판 커버": "ONE PIECE Dragon Dream! Korean patch cover",
-  "일본판 패키지 원화에 한글 타이틀을 더한 비공식 커버입니다. 배경 제작과 가려진 삽화 일부의 복원에 AI를 활용했습니다.": "This unofficial cover combines the original Japanese box art with the Korean title logo. AI was used to create the background and restore parts of the artwork obscured on the box."
+  "일본판 패키지 원화에 한글 타이틀을 더한 비공식 커버입니다. 배경 제작과 가려진 삽화 일부의 복원에 AI를 활용했습니다.": "This unofficial cover combines the original Japanese box art with the Korean title logo. AI was used to create the background and restore parts of the artwork obscured on the box.",
+  "v0.8a 프리릴리스 · 한글 타이틀과 스태프롤 이름 병기": "v0.8a prerelease · Korean title logo and bilingual credits",
+  "한글 타이틀 로고를 적용하고 10장과 11장 엔딩에 제작진 69명의 한글 이름과 원명을 함께 표기했습니다.": "The title logo is now in Korean. The endings of chapters 10 and 11 show the names of 69 contributors in Korean alongside their original spellings.",
+  "큰 타이틀과 축소 타이틀 모두 해마와 붉은 DD 장식을 살렸습니다.": "Both sizes of the title logo retain the seahorse and red DD motif.",
+  "긴 이름은 두 줄로 나누고 일부 소속은 줄였습니다. 직책과 소속에는 일본어가 남아 있습니다.": "Long names span two lines and some affiliations are abbreviated. Some roles and affiliations remain in Japanese.",
+  "mGBA에서 본선 35개 구간을 재생한 결과, 각 구간의 종료 저장이 v0.8과 일치했습니다.": "All 35 main story segments replayed in mGBA produced the same end saves as v0.8."
 }

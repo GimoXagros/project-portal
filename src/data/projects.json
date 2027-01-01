@@ -2758,7 +2758,7 @@
     "id": "gba-one-piece-dragon-dream-kor",
     "demo": false,
     "title": "원피스 드래곤 드림!",
-    "titleOriginal": "ONE PIECE Dragon Dream! · v0.8",
+    "titleOriginal": "ONE PIECE Dragon Dream! · v0.8a",
     "subtitle": "GBA 일본판 전용 한국어 패치 · 프리릴리스",
     "description": "루피 일행의 기억을 되찾는 모험을 한국어로 즐길 수 있습니다. 일본판의 대사와 메뉴, 스테이지 표지, 전투 효과를 한글로 옮겼습니다.",
     "type": "korean-patch",
@@ -2766,12 +2766,12 @@
       "Game Boy Advance"
     ],
     "status": "beta",
-    "version": "v0.8",
+    "version": "v0.8a",
     "releasePolicy": "latest-prerelease",
-    "releaseDate": "2026-12-30",
-    "lastUpdated": "2026-12-30",
+    "releaseDate": "2027-01-01",
+    "lastUpdated": "2027-01-01",
     "repository": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor",
-    "releaseUrl": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor/releases/tag/v0.8",
+    "releaseUrl": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor/releases/tag/v0.8a",
     "issuesUrl": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor/issues",
     "homepage": "",
     "coverImage": "assets/projects/gba-one-piece-dragon-dream-kor/logo.png",
@@ -2799,8 +2799,9 @@
       }
     ],
     "features": [
-      "기술 설명 52건과 도감 문구 13건을 다듬었습니다.",
-      "긴 기술 목록에서 화살표가 글자를 가리지 않도록 옮겼습니다."
+      "한글 타이틀 로고를 적용하고 10장과 11장 엔딩에 제작진 69명의 한글 이름과 원명을 함께 표기했습니다.",
+      "큰 타이틀과 축소 타이틀 모두 해마와 붉은 DD 장식을 살렸습니다.",
+      "긴 이름은 두 줄로 나누고 일부 소속은 줄였습니다. 직책과 소속에는 일본어가 남아 있습니다."
     ],
     "scope": [
       "원본 영어 그래픽 유지 · ROM 크기 16 MiB"
@@ -2836,12 +2837,12 @@
         "value": "39cae145234d7d72f528ddfc29d80a11c3c274179481b399259f91eefe5e8e54"
       },
       {
-        "label": "BIPJ-KO-RC20.bps SHA-256",
-        "value": "25f791136718f54b1c496d75418fcb29b8932461f05bf8b16bd1700f608d817d"
+        "label": "BIPJ-KO-RC21.bps SHA-256",
+        "value": "8ea56e5d69126c9d140c2fffe4941bcad5822b3b104cb664ac4842932bf0775c"
       },
       {
-        "label": "gba-one-piece-dragon-dream-kor-v0.8.gba SHA-256",
-        "value": "40cdd223d2431ec96e97a9b0c6f38a1d983170da31dc8fb27deeab1d0da55651"
+        "label": "gba-one-piece-dragon-dream-kor-v0.8a.gba SHA-256",
+        "value": "4d3dd2aa4aa02d6789c82fbf253c5ada3de70a67bf826ced0f4e6d9dc6a3aa2a"
       }
     ],
     "tags": [
@@ -2857,8 +2858,33 @@
       "engine": "RomPatcher.js",
       "engineVersion": "v3.2.1",
       "format": "BPS",
-      "defaultVersion": "v0.8",
+      "defaultVersion": "v0.8a",
       "versions": [
+        {
+          "version": "v0.8a",
+          "prerelease": true,
+          "releaseDate": "2027-01-01",
+          "releaseUrl": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor/releases/tag/v0.8a",
+          "title": "v0.8a 프리릴리스 · 한글 타이틀과 스태프롤 이름 병기",
+          "summary": "한글 타이틀 로고를 적용하고 10장과 11장 엔딩에 제작진 69명의 한글 이름과 원명을 함께 표기했습니다.",
+          "source": {
+            "label": "BIPJ 일본판 원본",
+            "size": 16777216,
+            "sha256": "39cae145234d7d72f528ddfc29d80a11c3c274179481b399259f91eefe5e8e54"
+          },
+          "patch": {
+            "filename": "BIPJ-KO-RC21.bps",
+            "path": "patches/gba-one-piece-dragon-dream-kor/v0.8a/BIPJ-KO-RC21.bps",
+            "url": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor/releases/download/v0.8a/BIPJ-KO-RC21.bps",
+            "size": 1054013,
+            "sha256": "8ea56e5d69126c9d140c2fffe4941bcad5822b3b104cb664ac4842932bf0775c"
+          },
+          "output": {
+            "filename": "gba-one-piece-dragon-dream-kor-v0.8a.gba",
+            "size": 16777216,
+            "sha256": "4d3dd2aa4aa02d6789c82fbf253c5ada3de70a67bf826ced0f4e6d9dc6a3aa2a"
+          }
+        },
         {
           "version": "v0.8",
           "prerelease": true,
