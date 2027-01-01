@@ -68,7 +68,6 @@
   {"id": "28", "title": "소담의 버스 장면은 Threads 원문을 인용하고 한글날 프롬프트는 공개한 이유", "date": "2026-10-09", "lang": "ko", "category": "AI 콘텐츠 제작 가이드", "tags": ["AI프롬프트", "콘텐츠제작", "한글날"]},
   {"id": "27", "title": "미니어처 카페 영상, 첫날 조회수로 컵 손잡이의 효과를 알 수 있을까", "date": "2026-10-09", "lang": "ko", "category": "AI 콘텐츠 제작 가이드", "tags": ["AI영상", "SNS운영기록", "소담"]},
   {"id": "26", "title": "소담의 얼굴 참조 사진에 함께 담긴 베이지 카디건", "date": "2026-10-09", "lang": "ko", "category": "AI 콘텐츠 제작 가이드", "tags": ["AI이미지", "소담", "얼굴일관성"]},
-  {"id": "25", "title": "기존 글 한 편을 다듬고 Instagram·Threads 문구까지", "date": "2026-10-06", "lang": "ko", "category": "콘텐츠 제작 기록", "tags": ["SNS문구", "글편집", "편집예시"]},
   {"id": "24", "title": "소담 니트 룩북을 Instagram에는 ‘핑크+차콜’, Threads에는 ‘핑크와 차콜’로 쓴 이유", "date": "2026-10-06", "lang": "ko", "category": "AI 콘텐츠 제작 가이드", "tags": ["룩북", "소담", "스레드", "인스타그램"]},
   {"id": "23", "title": "Project Portal과 GitHub의 최신 버전이 다르면 무엇을 확인할까", "date": "2026-10-02", "lang": "ko", "category": "개발 기록", "tags": ["Project Portal", "검증", "데이터무결성", "릴리스"]},
   {"id": "22", "title": "Project Portal 웹 패처가 해시까지 맞는 결과를 버리는 이유", "date": "2026-10-02", "lang": "ko", "category": "개발 기록", "tags": ["Blob URL", "Project Portal", "비동기", "웹 패처"]},
