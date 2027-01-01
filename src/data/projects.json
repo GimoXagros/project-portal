@@ -2827,7 +2827,7 @@
         "url": "https://github.com/GimoXagros/gba-one-piece-dragon-dream-kor"
       },
       "Galmuri11 · Lee Minseo / Noto Sans KR, Noto Serif KR · Adobe / Dalmoori · RanolP et al.",
-      "패키지 그림을 바탕으로 AI로 재구성한 임시 커버입니다."
+      "일본판 패키지 일러스트와 한글 타이틀 로고를 사용했습니다. 금빛 배경은 AI로 제작했습니다."
     ],
     "license": "갈무리·Noto SIL OFL 1.1 / 달무리 Apache-2.0 / 게임과 이미지 권리는 각 권리자에게 있습니다.",
     "hashes": [
@@ -2889,9 +2889,9 @@
     "videos": [],
     "branding": {
       "logo": "assets/projects/gba-one-piece-dragon-dream-kor/logo.png",
-      "logoAlt": "원피스 드래곤 드림! 임시 커버",
-      "width": 512,
-      "height": 512,
+      "logoAlt": "원피스 드래곤 드림! 한국어판 커버",
+      "width": 1080,
+      "height": 1080,
       "accent": "#984109",
       "accentSoft": "#ffebcf",
       "accentDark": "#ffbd79"
